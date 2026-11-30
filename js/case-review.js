@@ -553,7 +553,8 @@
       (TENURE_SUM[lang][answers.tenure] ? t('with ', 'con ') + TENURE_SUM[lang][answers.tenure] + t(' of employment', ' de antigüedad') : '') + (size ? t(' at a company of ', ' en una empresa de ') + size + t(' employees', ' empleados') : ''),
       pay
     ].filter(Boolean).join(', ');
-    out.push(profile.charAt(0).toUpperCase() + profile.slice(1) + '.');
+    const first = profile.replace(', with ', ' with ').replace(', con ', ' con ');
+    out.push(first.charAt(0).toUpperCase() + first.slice(1) + '.');
 
     const claims = CLAIMS.filter(c => answers.whatHappened.some(v => !/^(Other|Otro)\b/.test(v) && c[0].test(v))).map(c => es ? c[2] : c[1]);
     const when = TIMING_SUM[lang][answers.incidentTiming];
