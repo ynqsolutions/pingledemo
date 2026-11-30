@@ -497,83 +497,86 @@
     return label + '\n\n' + caseSummary(lang);
   }
 
-  // ---- Office email summary: a short plain-language read of the lead, then
-  // pointers from their "anything else" note. Written from fixed sentences (no
-  // outside service), in the language of the page the visitor used. ----
+  // ---- Office email summary: the facts they submitted and whether to put the
+  // lead first. No advice or legal reading. The note is only tagged with the
+  // topics it mentions (never what happened), since fixed rules cannot tell
+  // "I reported it" from "I wish I had". In the language of the visitor's page.
   const CLAIMS = [ // [matches the chosen option (EN or ES), English, Spanish]
-    [/fired|laid off|despedid/i, 'termination', 'despido'],
-    [/demoted|degradad/i, 'unfair discipline', 'disciplina injusta'],
+    [/fired|laid off|despedid/i, 'being fired or laid off', 'haber sido despedido o cesado'],
+    [/demoted|degradad/i, 'unfair demotion or write-ups', 'degradación o amonestaciones injustas'],
     [/harass|acosad/i, 'harassment or discrimination', 'acoso o discriminación'],
-    [/not paid|no se me pag/i, 'unpaid wages', 'pago incorrecto'],
+    [/not paid|no se me pag/i, 'incorrect pay', 'pago incorrecto'],
     [/misclassif|clasificad/i, 'misclassification', 'clasificación incorrecta'],
-    [/leave|licencia/i, 'medical or family leave', 'licencia médica o familiar'],
-    [/severance|indemnizaci/i, 'severance agreement', 'acuerdo de indemnización']
+    [/leave|licencia/i, 'a medical or family leave issue', 'un problema con licencia médica o familiar'],
+    [/severance|indemnizaci/i, 'a severance agreement', 'un acuerdo de indemnización']
   ];
-  const NOTE_THEMES = [ // [words to look for, [EN topic, EN question], [ES topic, ES question]]
-    [/report|complain|told (my|the|a|our) |\bHR\b|human resources|report[eé]|quej|denunci|recursos humanos/i,
-      ['reporting or complaining about a problem', 'who they told, when, and whether it was in writing'], ['haber reportado o reclamado un problema', 'a quién se lo dijeron, cuándo y si fue por escrito']],
-    [/pregnan|maternity|embaraz|maternidad/i,
-      ['pregnancy', 'when the employer learned of it and what changed afterward'], ['un embarazo', 'cuándo se enteró el empleador y qué cambió después']],
-    [/disab|injur|medical|surgery|doctor|sick|discapac|lesi[oó]n|m[eé]dic|cirug|enferm/i,
-      ['a health condition or injury', 'what the employer was told and whether any accommodation or leave was requested'], ['una condición de salud o lesión', 'qué se le dijo al empleador y si se pidió una adaptación o licencia']],
-    [/harass|sexual|touch|comment|joke|slur|acos|toc[oó]|comentario|burla|insult/i,
-      ['conduct or comments by someone at work', 'who was involved, how often it happened, and who saw it'], ['conducta o comentarios de alguien en el trabajo', 'quién participó, con qué frecuencia y quién lo vio']],
-    [/discriminat|racis|\brace\b|\bage\b|gender|religio|\bgay\b|trans|discrimin|\braza\b|\bedad\b|g[eé]nero|religi/i,
-      ['unequal treatment', 'how others in a similar position were treated'], ['trato desigual', 'cómo trataron a otras personas en una situación parecida']],
-    [/overtime|unpaid|paycheck|wage|paid|\bbreaks?\b|lunch|horas extra|sin pago|sueldo|salario|pagad|descanso|almuerzo/i,
-      ['pay or breaks', 'the hours worked, how long it went on, and whether time records exist'], ['pago o descansos', 'las horas trabajadas, por cuánto tiempo y si hay registros']],
-    [/performance|write[- ]?up|written up|warning|desempe|amonest|advertencia/i,
-      ['performance or discipline', 'what reason the employer gave and what is in writing'], ['desempeño o disciplina', 'qué razón dio el empleador y qué consta por escrito']],
-    [/threat|retaliat|amenaz|represali/i,
-      ['threats or retaliation', 'what was said, by whom, and when'], ['amenazas o represalias', 'qué se dijo, quién lo dijo y cuándo']]
+  const NOTE_TOPICS = [ // [words to look for, English, Spanish]
+    [/terminat|fired|let go|laid off|despid|despedid|cesad/i, 'termination', 'despido'],
+    [/time ?keeping|time ?clock|time ?card|time ?sheet|time entr|clock(ed)? (in|out)|reloj|registro de horas|marcar/i, 'timekeeping', 'registro de horas'],
+    [/polic(y|ies)|violat|pol[ií]tica|infracci/i, 'a company policy', 'una política de la empresa'],
+    [/\bHR\b|human resources|recursos humanos/i, 'HR', 'Recursos Humanos'],
+    [/manager|supervisor|director|\bboss\b|management|gerente|jefe|direcci/i, 'management', 'la gerencia'],
+    [/meeting|reuni[oó]n/i, 'a meeting', 'una reunión'],
+    [/report|complain|quej|denunci|report[eé]/i, 'reporting or complaints', 'reportes o quejas'],
+    [/false (claim|accusation|allegation)|allegation|accus|falsa|acusa/i, 'allegations', 'acusaciones'],
+    [/pregnan|maternity|embaraz|maternidad/i, 'pregnancy', 'embarazo'],
+    [/disab|injur|medical|surgery|doctor|\bsick|discapac|lesi[oó]n|m[eé]dic|cirug|enferm/i, 'health or injury', 'salud o lesión'],
+    [/leave|\bFMLA\b|\bCFRA\b|licencia/i, 'leave', 'licencia'],
+    [/harass|sexual|acos/i, 'harassment', 'acoso'],
+    [/discriminat|racis|\brace\b|\bage\b|gender|religio|discrimin|\braza\b|\bedad\b|g[eé]nero|religi/i, 'discrimination', 'discriminación'],
+    [/overtime|unpaid|paycheck|\bwages?\b|horas extra|sin pago|sueldo|salario/i, 'pay or wages', 'pago o salario'],
+    [/\b(meal|rest|lunch) ?breaks?\b|descanso|almuerzo/i, 'breaks', 'descansos'],
+    [/threat|retaliat|amenaz|represali/i, 'threats or retaliation', 'amenazas o represalias']
   ];
-  const SHORT_GAP = /\b(\d+|a|one|two|three|few|couple( of)?)\s+(days?|weeks?)\s+(later|after)|\b(next day|same day|right after)\b|(d[ií]as?|semanas?)\s+despu[eé]s|al d[ií]a siguiente/i;
+  const TENURE_SUM = {
+    en: { 'lt6m': 'less than 6 months', '6-12m': '6 months to 1 year', '1-2y': '1 to 2 years', '2-5y': '2 to 5 years', '5-10y': '5 to 10 years', '10y+': 'more than 10 years' },
+    es: { 'lt6m': 'menos de 6 meses', '6-12m': '6 meses a 1 año', '1-2y': '1 a 2 años', '2-5y': '2 a 5 años', '5-10y': '5 a 10 años', '10y+': 'más de 10 años' }
+  };
+  const TIMING_SUM = {
+    en: { 'last-month': 'within the last month', '1-6-months': '1 to 6 months ago', '6-12-months': '6 to 12 months ago', '1-3-years': '1 to 3 years ago', 'over-3-years': 'more than 3 years ago' },
+    es: { 'last-month': 'en el último mes', '1-6-months': 'hace 1 a 6 meses', '6-12-months': 'hace 6 a 12 meses', '1-3-years': 'hace 1 a 3 años', 'over-3-years': 'hace más de 3 años' }
+  };
   function joinList(list, and){ return list.length < 2 ? (list[0] || '') : list.slice(0, -1).join(', ') + ' ' + and + ' ' + list[list.length - 1]; }
   function caseSummary(lang){
-    const es = lang === 'es', strong = answers.outcome === 'strong', t = (en, sp) => es ? sp : en;
-    const claims = CLAIMS.filter(c => answers.whatHappened.some(v => c[0].test(v) && !/^(Other|Otro)\b/.test(v))).map(c => es ? c[2] : c[1]);
-    const topic = joinList(claims.slice(0, 3), t('and', 'y'));
+    const es = lang === 'es', t = (en, sp) => es ? sp : en, and = t('and', 'y');
     const out = [];
-    out.push(strong
-      ? (topic ? t('This looks like a promising matter involving ' + topic + '.', 'Este parece un asunto prometedor relacionado con ' + topic + '.')
-               : t('This looks like a promising workplace matter.', 'Este parece un asunto laboral prometedor.'))
-      : (topic ? t('There may be a claim here involving ' + topic + ', though it needs a closer look first.', 'Puede haber un reclamo relacionado con ' + topic + ', aunque primero requiere una revisión más cuidadosa.')
-               : t('There may be a workplace claim here, though it needs a closer look first.', 'Puede haber un reclamo laboral, aunque primero requiere una revisión más cuidadosa.')));
+    const size = { '1-4': '1–4', '5-14': '5–14', '15-49': '15–49', '50+': t('50 or more', '50 o más') }[answers.companySize];
+    let pay = '';
+    if(answers.payType === 'hourly' && Number(answers.hourly) > 0) pay = t('earning about $', 'con un pago de aproximadamente $') + Math.round(annualFromHourly() / 1000) + 'K' + t(' a year', ' al año');
+    else if(answers.payType === 'salary' && answers.salary){
+      const range = { 'under-50k': t('under $50K', 'menos de $50K'), '50-70k': '$50K–$70K', '70-100k': '$70K–$100K', '100-150k': '$100K–$150K', '150-200k': '$150K–$200K', 'over-200k': t('over $200K', 'más de $200K') }[answers.salary];
+      pay = t('with a salary of ', 'con un salario de ') + range;
+    } else if(answers.payType === 'prefer-not') pay = t('who did not share pay', 'que no indicó su pago');
 
-    // The main concerns, most pressing first; otherwise what works in its favor.
-    const concerns = [];
-    if(answers.workingWithAttorney === 'yes') concerns.push(t('Another attorney is already involved, so confirm that status before discussing the facts.', 'Ya hay otro abogado involucrado, así que confirme esa situación antes de hablar de los hechos.'));
-    if(answers.incidentTiming === 'over-3-years') concerns.push(t('The events are older, so check filing deadlines right away.', 'Los hechos no son recientes, así que revise los plazos de inmediato.'));
-    if(answers.inCalifornia === 'no') concerns.push(t('The work was outside California, which may affect whether the firm can help.', 'El trabajo fue fuera de California, lo que puede afectar si la firma puede ayudar.'));
-    if(answers.stillEmployed === 'yes') concerns.push(t('They are still on the job, so protecting them from retaliation and preserving evidence come first.', 'Todavía están en el empleo, así que lo primero es protegerlos contra represalias y conservar las pruebas.'));
-    if(answers.tenure === 'lt6m' || answers.tenure === '6-12m') concerns.push(t('Their time with the company was fairly short, which may limit the available records.', 'Estuvieron poco tiempo en la empresa, lo que puede limitar los registros disponibles.'));
-    if(answers.companySize === '1-4') concerns.push(t('The employer is very small, so check which protections apply.', 'El empleador es muy pequeño, así que revise qué protecciones aplican.'));
-    if(strong){
-      out.push(t('They had an established history with the employer, which gives something to measure the employer’s explanation against.', 'Tenían una trayectoria establecida con el empleador, lo que permite contrastar la explicación de la empresa.'));
-      out.push(t('Timing and location do not appear to be obstacles.', 'El momento y el lugar no parecen ser obstáculos.'));
-    }
-    concerns.slice(0, 2).forEach(c => out.push(c));
-    if(payBand() === 'mid' && out.length < 4) out.push(t('Weigh the likely recovery against the work involved, based on their pay level.', 'Compare la posible recuperación con el trabajo necesario, según su nivel de pago.'));
+    const profile = [
+      t(answers.inCalifornia === 'no' ? 'a worker outside California' : 'a California worker', answers.inCalifornia === 'no' ? 'una persona que trabajó fuera de California' : 'una persona que trabajó en California'),
+      (TENURE_SUM[lang][answers.tenure] ? t('with ', 'con ') + TENURE_SUM[lang][answers.tenure] + t(' of employment', ' de antigüedad') : '') + (size ? t(' at a company of ', ' en una empresa de ') + size + t(' employees', ' empleados') : ''),
+      pay
+    ].filter(Boolean).join(', ');
+    out.push((answers.outcome === 'strong' ? t('This lead should be prioritized: ', 'Este caso debe tener prioridad: ') : t('This lead is standard priority: ', 'Este caso tiene prioridad estándar: ')) + profile.replace(', with ', ' with ').replace(', con ', ' con ') + '.');
 
-    const noProof = !answers.documentation.length || answers.documentation.some(v => /none|ninguno/i.test(v));
-    out.push(noProof
-      ? t('They have no supporting records yet, so ask what they can still gather.', 'Todavía no tienen pruebas, así que pregunte qué pueden reunir.')
-      : t('They report having supporting material, which could help establish what happened.', 'Indican que tienen material de apoyo, lo que podría ayudar a demostrar lo ocurrido.'));
-    // Keep to 3-5 sentences: the opening and the evidence line always stay.
-    const body = out.length > 5 ? out.slice(0, 4).concat(out[out.length - 1]) : out;
-    if(body.length < 3) body.splice(1, 0, answers.filedWithAgency === 'yes'
-      ? t('They have already filed with an agency, so get a copy and note its deadlines.', 'Ya presentaron una queja ante una agencia, así que pida una copia y anote los plazos.')
-      : t('Nothing suggests an agency filing yet, so there is room to advise them early.', 'No parece haber una queja ante una agencia, así que hay margen para orientarlos a tiempo.'));
+    const claims = CLAIMS.filter(c => answers.whatHappened.some(v => !/^(Other|Otro)\b/.test(v) && c[0].test(v))).map(c => es ? c[2] : c[1]);
+    const when = TIMING_SUM[lang][answers.incidentTiming];
+    out.push(t('They report ', 'Reportan ') + (claims.length ? joinList(claims, and) : t('a workplace issue', 'un problema laboral'))
+      + (when ? ' ' + when : '') + (answers.stillEmployed === 'yes' ? t(', and still work there', ' y todavía trabajan allí') : t(' and no longer work there', ' y ya no trabajan allí')) + '.');
 
-    return body.join(' ') + '\n\n' + t('From their note: ', 'De su nota: ') + noteReading(es);
+    const filed = answers.filedWithAgency === 'yes', atty = answers.workingWithAttorney === 'yes';
+    out.push(t((filed ? 'They have filed with an agency' : 'They have not filed with an agency') + (atty ? ' and already have another attorney.' : ' and have no other attorney.'),
+               (filed ? 'Han presentado una queja ante una agencia' : 'No han presentado queja ante una agencia') + (atty ? ' y ya tienen otro abogado.' : ' y no tienen otro abogado.')));
+
+    const docs = answers.documentation.filter(v => !/none|ninguno/i.test(v)).map(v => v.toLowerCase());
+    out.push(docs.length
+      ? t('They report having ', 'Indican que tienen ') + joinList(docs, and) + '.'
+      : t('They report no supporting documents yet.', 'Indican que todavía no tienen documentos de apoyo.'));
+
+    return out.join(' ') + '\n\n' + t('From their note: ', 'De su nota: ') + noteTopics(es);
   }
-  function noteReading(es){
+  function noteTopics(es){
     const note = (answers.anythingElse || '').trim(), t = (en, sp) => es ? sp : en;
     if(!note) return t('No additional details provided.', 'No agregaron más detalles.');
-    const found = NOTE_THEMES.filter(x => x[0].test(note)).slice(0, 2).map(x => es ? x[2] : x[1]);
-    const gap = SHORT_GAP.test(note) ? t(' It also points to a short gap between events, which may matter.', ' También señala poco tiempo entre los hechos, lo cual puede ser importante.') : '';
-    if(!found.length) return t('Their note does not fit a common pattern, so read it in full below.', 'Su nota no sigue un patrón común, así que léala completa más abajo.') + gap;
-    return t('It touches on ', 'Menciona ') + joinList(found.map(f => f[0]), t('and', 'y')) + '.' + gap + t(' Ask ', ' Pregunte ') + found.map(f => f[1]).join(t('; also ', '; además, ')) + '.';
+    const found = NOTE_TOPICS.filter(x => x[0].test(note)).map(x => es ? x[2] : x[1]);
+    return found.length ? t('Mentions ', 'Menciona ') + joinList(found, t('and', 'y')) + '.'
+      : t('No common topic detected; the full note is below.', 'No se detectó un tema común; la nota completa está más abajo.');
   }
 
   function submitCaseReview(e){
