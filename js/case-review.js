@@ -497,8 +497,8 @@
     return label + '\n\n' + caseSummary(lang);
   }
 
-  // ---- Office email summary: the facts they submitted and whether to put the
-  // lead first. No advice or legal reading. The note is only tagged with the
+  // ---- Office email summary: the facts they submitted (the priority label sits
+  // above it, so the summary does not repeat it). No advice or legal reading. The note is only tagged with the
   // topics it mentions (never what happened), since fixed rules cannot tell
   // "I reported it" from "I wish I had". In the language of the visitor's page.
   const CLAIMS = [ // [matches the chosen option (EN or ES), English, Spanish]
@@ -553,7 +553,7 @@
       (TENURE_SUM[lang][answers.tenure] ? t('with ', 'con ') + TENURE_SUM[lang][answers.tenure] + t(' of employment', ' de antigüedad') : '') + (size ? t(' at a company of ', ' en una empresa de ') + size + t(' employees', ' empleados') : ''),
       pay
     ].filter(Boolean).join(', ');
-    out.push((answers.outcome === 'strong' ? t('This lead should be prioritized: ', 'Este caso debe tener prioridad: ') : t('This lead is standard priority: ', 'Este caso tiene prioridad estándar: ')) + profile.replace(', with ', ' with ').replace(', con ', ' con ') + '.');
+    out.push(profile.charAt(0).toUpperCase() + profile.slice(1) + '.');
 
     const claims = CLAIMS.filter(c => answers.whatHappened.some(v => !/^(Other|Otro)\b/.test(v) && c[0].test(v))).map(c => es ? c[2] : c[1]);
     const when = TIMING_SUM[lang][answers.incidentTiming];
