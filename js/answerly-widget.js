@@ -2,8 +2,7 @@
 //
 // This is the vendor's embed snippet, moved out of an inline <script> and
 // into this file so the site's Content-Security-Policy doesn't have to
-// allow inline scripts just to bootstrap it (same approach as
-// js/behold-widget.js). The snippet itself is unchanged: it appends a
+// allow inline scripts just to bootstrap it. The snippet itself is unchanged: it appends a
 // <script src="https://fcdn.answerly.io/fn.js"> tag carrying the account's
 // companyId, which fn.js then reads back off that tag via [data-companyId].
 //
