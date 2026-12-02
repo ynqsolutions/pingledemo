@@ -31,6 +31,7 @@ SITE_DIR = os.path.dirname(os.path.abspath(__file__))
 TEAM_JSON = "content/team.json"
 SETTLEMENTS_JSON = "content/settlements.json"
 ANNOUNCEMENT_JSON = "content/announcement.json"
+REVIEWS_JSON = "content/reviews.json"
 ABOUT_HTML = "about.html"
 RESULTS_HTML = "results-and-testimonials.html"
 
@@ -228,6 +229,33 @@ def inject_tickers(settlements):
     return count
 
 
+# Star rating and review count, shown in the home and city page heroes and on
+# the case review page (English and Spanish). One value, edited in the admin.
+HERO_RATING_RE = re.compile(r'(<span>)[0-9.]+ / 5(<i class="trust-dot" aria-hidden="true"></i>)(?:[0-9]+\+ reviews|más de [0-9]+ reseñas)(</span>)')
+CR_RATING_RE = re.compile(r'(<span class="cr-stat-num">)[0-9.]+(<span class="cr-stat-of"> / 5</span></span>\s*<span class="cr-stat-label">)(?:[0-9]+\+ reviews|más de [0-9]+ reseñas)(</span>)')
+
+
+def inject_rating(reviews):
+    item = (reviews.get("items") or [{}])[0]
+    rating, count = str(item.get("rating", "")).strip(), str(item.get("count", "")).strip().rstrip("+")
+    if not re.fullmatch(r"[0-5](\.[0-9])?", rating) or not re.fullmatch(r"[0-9]{1,6}", count):
+        print(f"generate_cms_sections.py: WARNING invalid rating {rating!r} / count {count!r} in {REVIEWS_JSON}, left pages unchanged")
+        return 0
+    pages = 0
+    for filepath in sorted(glob.glob("*.html")):
+        with open(filepath, encoding="utf-8") as f:
+            html = f.read()
+        label = f"más de {count} reseñas" if filepath.endswith("-es.html") else f"{count}+ reviews"
+        new_html = HERO_RATING_RE.sub(lambda m: m.group(1) + rating + " / 5" + m.group(2) + label + m.group(3), html)
+        new_html = CR_RATING_RE.sub(lambda m: m.group(1) + rating + m.group(2) + label + m.group(3), new_html)
+        if new_html != html:
+            with open(filepath, "w", encoding="utf-8") as f:
+                f.write(new_html)
+        if HERO_RATING_RE.search(new_html) or CR_RATING_RE.search(new_html):
+            pages += 1
+    return pages
+
+
 def inject_banner_everywhere(announcement):
     messages_en = announcement.get("messages_en") or [{
         "message": announcement.get("message_en", ""),
@@ -274,11 +302,14 @@ def main():
     ok2 = inject(RESULTS_HTML, SETTLEMENT_GRID_RE, settlement_tiles)
     banner_count = inject_banner_everywhere(announcement)
     ticker_count = inject_tickers(settlements)
+    with open(REVIEWS_JSON, encoding="utf-8") as f:
+        rating_count = inject_rating(json.load(f))
 
     print(f"generate_cms_sections.py: wrote {len(team_cards)} team card(s) into {ABOUT_HTML}" if ok1 else "")
     print(f"generate_cms_sections.py: wrote {len(settlement_tiles)} settlement tile(s) into {RESULTS_HTML}" if ok2 else "")
     print(f"generate_cms_sections.py: wrote promo banner into {banner_count} page(s)")
     print(f"generate_cms_sections.py: wrote results ticker into {ticker_count} page(s)")
+    print(f"generate_cms_sections.py: rating and review count on {rating_count} page(s)")
 
 
 if __name__ == "__main__":

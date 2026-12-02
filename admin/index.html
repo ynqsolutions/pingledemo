@@ -1322,6 +1322,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter"><rect x="4" y="4" width="16" height="16"/><path d="M8 4v16M12 4v16M16 4v16M4 8h16M4 12h16M4 16h16"/></svg>
         Settlements
       </a>
+      <a href="#reviews" data-view="reviews">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
+        Reviews &amp; Rating
+      </a>
       <a href="#team" data-view="team">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter"><rect x="8.5" y="3.5" width="7" height="7"/><path d="M4.5 20.5V17l3.5-3h8l3.5 3v3.5"/></svg>
         Legal Team
@@ -1423,6 +1427,7 @@
       <!-- ================= EDITORS (rendered by script) ================= -->
       <section class="view" data-view="banner" data-editor="banner"></section>
       <section class="view" data-view="settlements" data-editor="settlements"></section>
+      <section class="view" data-view="reviews" data-editor="reviews"></section>
       <section class="view" data-view="team" data-editor="team"></section>
       <section class="view" data-view="blog" id="blogView"></section>
       <section class="view" data-view="ai-crawlers" id="aiCrawlersView"></section>
@@ -1496,6 +1501,20 @@
       },
       summary: function(it){ return [it.amount, it.classification].filter(Boolean).join(' — '); },
       blank: function(){ return { amount: '', classification: '', occupation: '', photo: '', location: '', description: '' }; }
+    },
+    reviews: {
+      title: 'Reviews & Rating', noun: 'rating',
+      desc: 'The star rating and review count shown at the top of the home page, every city page and the case review page, in English and Spanish. Use your current Google figures; the count shows as 300+ (más de 300 reseñas).',
+      file: 'content/reviews.json', commit: 'Update rating and review count via admin dashboard',
+      lists: [ { key: 'items', label: null, min: 1, max: 1 } ],
+      fields: [
+        { name: 'rating', label: 'Star rating (out of 5)', type: 'text', required: true, hint: 'e.g. 4.9. One decimal place, 0 to 5.' },
+        { name: 'count', label: 'Number of reviews', type: 'text', required: true, hint: 'Whole number, e.g. 300. Shown with a + after it. Round down, never up.' }
+      ],
+      order: ['rating', 'count'],
+      summary: function(it){ return (it.rating || '?') + ' / 5 \u00b7 ' + (it.count || '?') + '+ reviews'; },
+      note: function(){ return 'Shown on 16 pages'; },
+      blank: function(){ return { rating: '', count: '' }; }
     },
     team: {
       title: 'Legal Team', noun: 'member',
@@ -1993,7 +2012,7 @@
   }
   // Activity table: content changes (from git) or AI visits, searchable, paged.
   function changeKind(msg){ return /^upload/i.test(msg) ? ['Uploaded', 'blue'] : /^(remove|delete)/i.test(msg) ? ['Removed', 'red'] : /draft/i.test(msg) ? ['Draft', 'amber'] : /publish|post/i.test(msg) ? ['Published', 'green'] : ['Saved', 'green']; }
-  function changeSection(msg){ var m = msg.toLowerCase(); return /banner|announcement/.test(m) ? 'Banner' : /settlement|result/.test(m) ? 'Settlements' : /team|member|polaroid|photo/.test(m) ? 'Legal Team' : /post|blog|article/.test(m) ? 'Blog' : /page\(s\) updated|page dates/.test(m) ? 'Page dates' : 'Content'; }
+  function changeSection(msg){ var m = msg.toLowerCase(); return /banner|announcement/.test(m) ? 'Banner' : /settlement|result/.test(m) ? 'Settlements' : /rating|review count/.test(m) ? 'Reviews' : /team|member|polaroid|photo/.test(m) ? 'Legal Team' : /post|blog|article/.test(m) ? 'Blog' : /page\(s\) updated|page dates/.test(m) ? 'Page dates' : 'Content'; }
   function renderDashTable(){
     var tbl = $('#ovTable'), foot = $('#ovFoot'), tabsHost = $('#ovTabs'); if(!tbl) return;
     tabsHost.innerHTML = '';
@@ -2144,6 +2163,8 @@
         def.fields.forEach(function(f){
           var v = String(item[f.name] == null ? '' : item[f.name]).trim(), k = list.key + ':' + i + ':' + f.name;
           if(f.required && !v){ errors[k] = 'Required'; ok = false; }
+          else if(def === COLLECTIONS.reviews && f.name === 'rating' && !/^[0-5](\.\d)?$/.test(v)){ errors[k] = 'Use a number like 4.9'; ok = false; }
+          else if(def === COLLECTIONS.reviews && f.name === 'count' && !/^\d{1,6}$/.test(v)){ errors[k] = 'Whole number only, e.g. 300'; ok = false; }
           else if(f.type === 'email' && v && !/^\S+@\S+\.\S+$/.test(v)){ errors[k] = 'Enter a valid email'; ok = false; }
           else if(f.type === 'select' && v && f.options.indexOf(v) < 0){ errors[k] = 'Choose one of the listed options'; ok = false; }
         });
@@ -2291,6 +2312,9 @@
       var total = items.reduce(function(s, it){ return s + parseAmount(it.amount); }, 0);
       chips = [ { label: 'Tiles', value: m ? items.length : '\u2014' }, { label: 'Total shown', value: m ? money(total) : '\u2014' } ];
       art = artSettlements(items);
+    } else if(key === 'reviews'){
+      var rv = m && m.items && m.items[0] || {};
+      chips = [ { label: 'Rating', value: m ? (rv.rating || '\u2014') + ' / 5' : '\u2014' }, { label: 'Reviews', value: m ? (rv.count || '\u2014') + '+' : '\u2014' } ];
     } else if(key === 'team'){
       var members = m ? (m.members || []) : [];
       chips = [ { label: 'Members', value: m ? members.length : '\u2014' }, { label: 'Attorneys', value: m ? members.filter(function(x){ return /attorney|partner/i.test(x.title || ''); }).length : '\u2014' } ];
@@ -4941,7 +4965,7 @@
   }
 
   // ---- Routing (hash) ----
-  var VIEW_TITLES = { overview: 'Dashboard', banner: 'Announcement Banner', settlements: 'Settlements', team: 'Legal Team', blog: 'Blog Posts', 'ai-crawlers': 'AI Visibility', 'search-updates': 'Search Updates', 'google-ads': 'Google Ads', 'nap': 'NAP Checker' };
+  var VIEW_TITLES = { overview: 'Dashboard', banner: 'Announcement Banner', settlements: 'Settlements', reviews: 'Reviews & Rating', team: 'Legal Team', blog: 'Blog Posts', 'ai-crawlers': 'AI Visibility', 'search-updates': 'Search Updates', 'google-ads': 'Google Ads', 'nap': 'NAP Checker' };
   var currentView = null, currentHash = null;
   function route(){
     var raw = (location.hash || '#overview').slice(1), parts = raw.split('/'), key = parts[0], sub = parts.slice(1).join('/');
