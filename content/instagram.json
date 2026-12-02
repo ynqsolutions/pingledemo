@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "photo": "assets/instagram/post-1.jpg",
+      "link": "https://www.instagram.com/reel/DY0mPKLuieV/",
+      "label_en": "Fired if you live in an evacuation zone? California laws may protect you",
+      "label_es": "¿Despedido si vive en una zona de evacuación? Las leyes de California pueden protegerle"
+    },
+    {
+      "photo": "assets/instagram/post-2.jpg",
+      "link": "https://www.instagram.com/p/DYx5Fp5D0aD/",
+      "label_en": "Garden Grove chemical incident: what a federal agency declaration means",
+      "label_es": "Incidente químico en Garden Grove: qué significa una declaración federal"
+    },
+    {
+      "photo": "assets/instagram/post-3.jpg",
+      "link": "https://www.instagram.com/p/DYvi04Aui43/",
+      "label_en": "A message from Corey A. Pingle to the Garden Grove and Stanton community",
+      "label_es": "Un mensaje de Corey A. Pingle a la comunidad de Garden Grove y Stanton"
+    },
+    {
+      "photo": "assets/instagram/post-4.jpg",
+      "link": "https://www.instagram.com/p/C_6CdjcxAZx/",
+      "label_en": "Practice areas: misclassification, wrongful termination, wage and hour, discrimination, sexual harassment, severance negotiation",
+      "label_es": "Áreas de práctica: clasificación incorrecta, despido injustificado, salarios y horas, discriminación, acoso sexual, negociación de indemnización"
+    },
+    {
+      "photo": "assets/instagram/post-5.jpg",
+      "link": "https://www.instagram.com/p/C_2Hpr7RRWv/",
+      "label_en": "Corey A. Pingle: Justice delayed is justice denied",
+      "label_es": "Corey A. Pingle: Justicia tardía es justicia denegada"
+    },
+    {
+      "photo": "assets/instagram/post-6.jpg",
+      "link": "https://www.instagram.com/reel/C4Mawbop1Ot/",
+      "label_en": "Time theft: don't work for free",
+      "label_es": "Robo de tiempo: no trabaje gratis"
+    }
+  ]
+}

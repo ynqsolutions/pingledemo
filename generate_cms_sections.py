@@ -32,6 +32,7 @@ TEAM_JSON = "content/team.json"
 SETTLEMENTS_JSON = "content/settlements.json"
 ANNOUNCEMENT_JSON = "content/announcement.json"
 REVIEWS_JSON = "content/reviews.json"
+INSTAGRAM_JSON = "content/instagram.json"
 ABOUT_HTML = "about.html"
 RESULTS_HTML = "results-and-testimonials.html"
 
@@ -256,6 +257,49 @@ def inject_rating(reviews):
     return pages
 
 
+INSTA_GRID_RE = re.compile(r'(<ul class="insta-grid">\n)(.*?)(\n      </ul>)', re.S)
+INSTA_LINK_RE = re.compile(r"https://(www\.)?instagram\.com/[A-Za-z0-9_./?=&-]+")
+INSTA_PHOTO_RE = re.compile(r"assets/[A-Za-z0-9_./-]+\.(jpg|jpeg|png|webp|gif)", re.I)
+
+
+def inject_instagram(data):
+    """Write the Instagram thumbnail grid (content/instagram.json) into every
+    page that has one. Bad links or photo paths leave the pages unchanged."""
+    items = data.get("items") or []
+    for it in items:
+        if not INSTA_LINK_RE.fullmatch(str(it.get("link", "")).strip()) or not INSTA_PHOTO_RE.fullmatch(str(it.get("photo", "")).strip()):
+            print(f"generate_cms_sections.py: WARNING invalid Instagram post {it!r} in {INSTAGRAM_JSON}, left pages unchanged")
+            return 0
+    if not items:
+        return 0
+
+    def render(es):
+        rows = []
+        for it in items:
+            label = (it.get("label_es") if es else it.get("label_en")) or it.get("label_en") or ""
+            aria = ("Ver en Instagram" if es else "View on Instagram") + (": " + label.strip() if label.strip() else "")
+            rows.append(
+                f'        <li><a href="{escape(it["link"].strip())}" target="_blank" rel="noopener" aria-label="{escape(aria)}">'
+                f'<img src="{escape(it["photo"].strip())}" alt="" width="400" height="400" loading="lazy" decoding="async"></a></li>'
+            )
+        return "\n".join(rows)
+
+    en, es = render(False), render(True)
+    pages = 0
+    for filepath in sorted(glob.glob("*.html")):
+        with open(filepath, encoding="utf-8") as f:
+            html = f.read()
+        if not INSTA_GRID_RE.search(html):
+            continue
+        body = es if filepath.endswith("-es.html") else en
+        new_html = INSTA_GRID_RE.sub(lambda m: m.group(1) + body + m.group(3), html)
+        if new_html != html:
+            with open(filepath, "w", encoding="utf-8") as f:
+                f.write(new_html)
+        pages += 1
+    return pages
+
+
 def inject_banner_everywhere(announcement):
     messages_en = announcement.get("messages_en") or [{
         "message": announcement.get("message_en", ""),
@@ -304,12 +348,15 @@ def main():
     ticker_count = inject_tickers(settlements)
     with open(REVIEWS_JSON, encoding="utf-8") as f:
         rating_count = inject_rating(json.load(f))
+    with open(INSTAGRAM_JSON, encoding="utf-8") as f:
+        insta_count = inject_instagram(json.load(f))
 
     print(f"generate_cms_sections.py: wrote {len(team_cards)} team card(s) into {ABOUT_HTML}" if ok1 else "")
     print(f"generate_cms_sections.py: wrote {len(settlement_tiles)} settlement tile(s) into {RESULTS_HTML}" if ok2 else "")
     print(f"generate_cms_sections.py: wrote promo banner into {banner_count} page(s)")
     print(f"generate_cms_sections.py: wrote results ticker into {ticker_count} page(s)")
     print(f"generate_cms_sections.py: rating and review count on {rating_count} page(s)")
+    print(f"generate_cms_sections.py: Instagram grid on {insta_count} page(s)")
 
 
 if __name__ == "__main__":

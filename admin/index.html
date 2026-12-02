@@ -1326,6 +1326,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
         Reviews &amp; Rating
       </a>
+      <a href="#instagram" data-view="instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>
+        Instagram
+      </a>
       <a href="#team" data-view="team">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="miter"><rect x="8.5" y="3.5" width="7" height="7"/><path d="M4.5 20.5V17l3.5-3h8l3.5 3v3.5"/></svg>
         Legal Team
@@ -1428,6 +1432,7 @@
       <section class="view" data-view="banner" data-editor="banner"></section>
       <section class="view" data-view="settlements" data-editor="settlements"></section>
       <section class="view" data-view="reviews" data-editor="reviews"></section>
+      <section class="view" data-view="instagram" data-editor="instagram"></section>
       <section class="view" data-view="team" data-editor="team"></section>
       <section class="view" data-view="blog" id="blogView"></section>
       <section class="view" data-view="ai-crawlers" id="aiCrawlersView"></section>
@@ -1515,6 +1520,32 @@
       summary: function(it){ return (it.rating || '?') + ' / 5 \u00b7 ' + (it.count || '?') + '+ reviews'; },
       note: function(){ return 'Shown on 16 pages'; },
       blank: function(){ return { rating: '', count: '' }; }
+    },
+    instagram: {
+      title: 'Instagram', noun: 'post',
+      desc: 'The six Instagram thumbnails in the "Follow along on Instagram" section on the home page, every city page, About and Contact, in English and Spanish, in the order shown. Each one opens its post on Instagram. Square images look best.',
+      file: 'content/instagram.json', commit: 'Update Instagram thumbnails via admin dashboard',
+      lists: [ { key: 'items', label: null, min: 6, max: 6 } ],
+      fields: [
+        { name: 'photo', label: 'Thumbnail', type: 'photo', required: true, span: 2, folder: 'assets/instagram', uploadFolder: 'assets/instagram', hint: 'Square image, at least 400 x 400. A screenshot of the post works.' },
+        { name: 'link', label: 'Instagram post link', type: 'text', required: true, span: 2, hint: 'Copy the link from the post on Instagram, e.g. https://www.instagram.com/p/ABC123/' },
+        { name: 'label_en', label: 'Short description (English)', type: 'text', required: false, span: 2, hint: 'Read aloud by screen readers. A few words about the post.' },
+        { name: 'label_es', label: 'Short description (Spanish)', type: 'text', required: false, span: 2, hint: 'Same, in Spanish, for the Spanish pages.' }
+      ],
+      order: ['photo', 'link', 'label_en', 'label_es'],
+      groups: [
+        { title: 'Thumbnail', note: 'The image shown in the grid.', fields: ['photo'] },
+        { title: 'Post', note: 'Where the thumbnail links to.', fields: ['link'] },
+        { title: 'Description', note: 'For screen readers. Not shown on the page.', fields: ['label_en', 'label_es'] }
+      ],
+      compact: {
+        amount: function(it){ return 'Post'; },
+        title: function(it){ return it.label_en || 'New post'; },
+        meta: function(it){ return it.link ? it.link.replace(/^https?:\/\/(www\.)?/, '') : 'Add the post link'; },
+        photo: function(it){ return it.photo; }
+      },
+      summary: function(it){ return it.label_en || it.link; },
+      blank: function(){ return { photo: '', link: '', label_en: '', label_es: '' }; }
     },
     team: {
       title: 'Legal Team', noun: 'member',
@@ -2012,7 +2043,7 @@
   }
   // Activity table: content changes (from git) or AI visits, searchable, paged.
   function changeKind(msg){ return /^upload/i.test(msg) ? ['Uploaded', 'blue'] : /^(remove|delete)/i.test(msg) ? ['Removed', 'red'] : /draft/i.test(msg) ? ['Draft', 'amber'] : /publish|post/i.test(msg) ? ['Published', 'green'] : ['Saved', 'green']; }
-  function changeSection(msg){ var m = msg.toLowerCase(); return /banner|announcement/.test(m) ? 'Banner' : /settlement|result/.test(m) ? 'Settlements' : /rating|review count/.test(m) ? 'Reviews' : /team|member|polaroid|photo/.test(m) ? 'Legal Team' : /post|blog|article/.test(m) ? 'Blog' : /page\(s\) updated|page dates/.test(m) ? 'Page dates' : 'Content'; }
+  function changeSection(msg){ var m = msg.toLowerCase(); return /banner|announcement/.test(m) ? 'Banner' : /settlement|result/.test(m) ? 'Settlements' : /rating|review count/.test(m) ? 'Reviews' : /instagram/.test(m) ? 'Instagram' : /team|member|polaroid|photo/.test(m) ? 'Legal Team' : /post|blog|article/.test(m) ? 'Blog' : /page\(s\) updated|page dates/.test(m) ? 'Page dates' : 'Content'; }
   function renderDashTable(){
     var tbl = $('#ovTable'), foot = $('#ovFoot'), tabsHost = $('#ovTabs'); if(!tbl) return;
     tabsHost.innerHTML = '';
@@ -2165,6 +2196,7 @@
           if(f.required && !v){ errors[k] = 'Required'; ok = false; }
           else if(def === COLLECTIONS.reviews && f.name === 'rating' && !/^[0-5](\.\d)?$/.test(v)){ errors[k] = 'Use a number like 4.9'; ok = false; }
           else if(def === COLLECTIONS.reviews && f.name === 'count' && !/^\d{1,6}$/.test(v)){ errors[k] = 'Whole number only, e.g. 300'; ok = false; }
+          else if(def === COLLECTIONS.instagram && f.name === 'link' && !/^https:\/\/(www\.)?instagram\.com\/[A-Za-z0-9_.\/?=&-]+$/.test(v)){ errors[k] = 'Paste the full Instagram post link, starting with https://www.instagram.com/'; ok = false; }
           else if(f.type === 'email' && v && !/^\S+@\S+\.\S+$/.test(v)){ errors[k] = 'Enter a valid email'; ok = false; }
           else if(f.type === 'select' && v && f.options.indexOf(v) < 0){ errors[k] = 'Choose one of the listed options'; ok = false; }
         });
@@ -2315,6 +2347,9 @@
     } else if(key === 'reviews'){
       var rv = m && m.items && m.items[0] || {};
       chips = [ { label: 'Rating', value: m ? (rv.rating || '\u2014') + ' / 5' : '\u2014' }, { label: 'Reviews', value: m ? (rv.count || '\u2014') + '+' : '\u2014' } ];
+    } else if(key === 'instagram'){
+      var posts = m ? (m.items || []) : [];
+      chips = [ { label: 'Posts', value: m ? posts.length : '\u2014' }, { label: 'Pages', value: '18' } ];
     } else if(key === 'team'){
       var members = m ? (m.members || []) : [];
       chips = [ { label: 'Members', value: m ? members.length : '\u2014' }, { label: 'Attorneys', value: m ? members.filter(function(x){ return /attorney|partner/i.test(x.title || ''); }).length : '\u2014' } ];
@@ -4965,7 +5000,7 @@
   }
 
   // ---- Routing (hash) ----
-  var VIEW_TITLES = { overview: 'Dashboard', banner: 'Announcement Banner', settlements: 'Settlements', reviews: 'Reviews & Rating', team: 'Legal Team', blog: 'Blog Posts', 'ai-crawlers': 'AI Visibility', 'search-updates': 'Search Updates', 'google-ads': 'Google Ads', 'nap': 'NAP Checker' };
+  var VIEW_TITLES = { overview: 'Dashboard', banner: 'Announcement Banner', settlements: 'Settlements', reviews: 'Reviews & Rating', instagram: 'Instagram', team: 'Legal Team', blog: 'Blog Posts', 'ai-crawlers': 'AI Visibility', 'search-updates': 'Search Updates', 'google-ads': 'Google Ads', 'nap': 'NAP Checker' };
   var currentView = null, currentHash = null;
   function route(){
     var raw = (location.hash || '#overview').slice(1), parts = raw.split('/'), key = parts[0], sub = parts.slice(1).join('/');
