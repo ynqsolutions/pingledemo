@@ -416,6 +416,9 @@
       </label>
     `;
 
+    const isEs = (document.documentElement.lang || 'en').toLowerCase().indexOf('es') === 0;
+    const responseNote = `<p class="cr-response-note" style="font-size:14px; color:var(--ink-soft); margin-top:14px;">${isEs ? 'Procuramos responder en un día hábil.' : 'We aim to respond within one business day.'}</p>`;
+
     const strongHtml = `
       <div class="cr-badge-row">
         <span class="cr-result-badge cr-badge-strong">Likely a strong case</span>
@@ -423,6 +426,7 @@
       <h2>Based on your answers, <em>this looks worth pursuing.</em></h2>
       <p>Nothing here rules your case out, and several of your answers are exactly the kind of thing employment attorneys look for. The next step is a free, no-obligation conversation with our office to go over the details and what your options actually look like.</p>
       ${consentHtml}
+      ${responseNote}
       <div class="cr-result-actions">
         <button type="button" class="btn btn-gold" id="crRequestConsult" disabled>Request a Consultation</button>
         <button type="button" class="cr-restart-link" id="crRestart">Restart Review</button>
@@ -437,6 +441,7 @@
       <h2>Your situation has <em>some complicating factors</em> &mdash; but that doesn't rule it out.</h2>
       <p>One or more of your answers can change your options or timeline. That doesn't mean there's no case. It just means an attorney needs to look at the specifics before anyone can say for sure.</p>
       ${consentHtml}
+      ${responseNote}
       <div class="cr-result-actions">
         <button type="button" class="btn btn-gold" id="crRequestConsult" disabled>Request a Consultation</button>
         <button type="button" class="cr-restart-link" id="crRestart">Restart Review</button>
@@ -616,7 +621,9 @@
         if(window.bumpConsultCounter) window.bumpConsultCounter();
         resultContent.innerHTML = `
           <h2>Thank you, ${escapeHtml(answers.fullName.split(' ')[0] || '')}. <em>We've got your details.</em></h2>
-          <p>Someone from our office will reach out to ${escapeHtml(answers.phone)} or ${escapeHtml(answers.email)} shortly to schedule your free consultation.</p>
+          <p>${(document.documentElement.lang || 'en').toLowerCase().indexOf('es') === 0
+            ? `Alguien de nuestra oficina se comunicará con usted al ${escapeHtml(answers.phone)} o ${escapeHtml(answers.email)} para programar su consulta gratuita. Procuramos responder en un día hábil.`
+            : `Someone from our office will reach out to ${escapeHtml(answers.phone)} or ${escapeHtml(answers.email)} to schedule your free consultation. We aim to respond within one business day.`}</p>
           <div class="cr-result-actions">
             <a href="index.html" class="btn btn-navy">Back to Home</a>
           </div>
