@@ -40,6 +40,29 @@ RESULTS_HTML = "results-and-testimonials.html"
 # truncate at the first one found instead of the grid's real end.
 TEAM_GRID_RE = re.compile(r'(<!-- CMS:TEAM:START -->)(.*?)(<!-- CMS:TEAM:END -->)', re.S)
 SETTLEMENT_GRID_RE = re.compile(r'(<!-- CMS:SETTLEMENTS:START -->)(.*?)(<!-- CMS:SETTLEMENTS:END -->)', re.S)
+# The scrolling results strip under the hero of the home page and every city home
+# page (English and Spanish), rebuilt from the same settlements data as the Results
+# page so no page can show different amounts.
+TICKER_RE = re.compile(r'(<div class="ticker-track">\n)(.*?)(\n  </div>\n</div>)', re.S)
+TICKER_PAGES = ["index", "fountain-valley", "beverly-hills", "san-bernardino", "san-diego", "san-francisco", "sacramento"]
+TICKER_ES = {
+    "wage and hour": "acuerdo por salarios y horas",
+    "wrongful termination": "acuerdo por despido injustificado",
+    "misclassification": "acuerdo por clasificación errónea",
+    "severance negotiation": "negociación de indemnización",
+    "severance": "acuerdo de indemnización",
+    "discrimination": "acuerdo por discriminación",
+    "workplace discrimination": "acuerdo por discriminación laboral",
+    "disability discrimination": "acuerdo por discriminación por discapacidad",
+    "harassment": "acuerdo por acoso",
+    "sexual harassment": "acuerdo por acoso sexual",
+    "retaliation": "acuerdo por represalias",
+    "unpaid wages": "acuerdo por salarios no pagados",
+    "unpaid overtime": "acuerdo por horas extra no pagadas",
+    "paga": "acuerdo PAGA",
+    "family leave": "acuerdo por licencia familiar",
+    "medical leave": "acuerdo por licencia médica",
+}
 BANNER_RE = re.compile(r'(<!-- CMS:BANNER:START -->\n)(.*?)(\n<!-- CMS:BANNER:END -->)', re.S)
 
 
@@ -167,6 +190,44 @@ def inject(filepath, pattern, rendered_items):
     return True
 
 
+def ticker_label(classification, es):
+    c = classification.strip()
+    key = c.lower()
+    if es:
+        return TICKER_ES.get(key, "acuerdo: " + c)
+    # "Severance Negotiation" reads as-is; everything else is a settlement.
+    return key if re.search(r"negotiation|agreement|verdict|settlement", key) else key + " settlement"
+
+
+def render_ticker(settlements, es):
+    items = [f'    <span><b>{escape(i.get("amount", ""))}</b> {escape(ticker_label(i.get("classification", ""), es))}</span>'
+             for i in settlements if i.get("amount")]
+    items.append('    <span><b>Sin Ganar, No Hay Honorarios</b> garantizado</span>' if es
+                 else '    <span><b>No Win, No Fee</b> Guarantee</span>')
+    # Listed twice so the strip can scroll in a seamless loop.
+    return "\n".join(items + items)
+
+
+def inject_tickers(settlements):
+    count = 0
+    for page in TICKER_PAGES:
+        for filepath in (page + ".html", page + "-es.html"):
+            if not os.path.isfile(filepath):
+                continue
+            with open(filepath, encoding="utf-8") as f:
+                html = f.read()
+            ticker = render_ticker(settlements, filepath.endswith("-es.html"))
+            new_html, n = TICKER_RE.subn(lambda m: m.group(1) + ticker + m.group(3), html, count=1)
+            if not n:
+                print(f"generate_cms_sections.py: WARNING ticker not found in {filepath}, skipping")
+                continue
+            if new_html != html:
+                with open(filepath, "w", encoding="utf-8") as f:
+                    f.write(new_html)
+            count += 1
+    return count
+
+
 def inject_banner_everywhere(announcement):
     messages_en = announcement.get("messages_en") or [{
         "message": announcement.get("message_en", ""),
@@ -212,10 +273,12 @@ def main():
     ok1 = inject(ABOUT_HTML, TEAM_GRID_RE, team_cards)
     ok2 = inject(RESULTS_HTML, SETTLEMENT_GRID_RE, settlement_tiles)
     banner_count = inject_banner_everywhere(announcement)
+    ticker_count = inject_tickers(settlements)
 
     print(f"generate_cms_sections.py: wrote {len(team_cards)} team card(s) into {ABOUT_HTML}" if ok1 else "")
     print(f"generate_cms_sections.py: wrote {len(settlement_tiles)} settlement tile(s) into {RESULTS_HTML}" if ok2 else "")
     print(f"generate_cms_sections.py: wrote promo banner into {banner_count} page(s)")
+    print(f"generate_cms_sections.py: wrote results ticker into {ticker_count} page(s)")
 
 
 if __name__ == "__main__":
