@@ -30,8 +30,9 @@
   const cursor = document.getElementById('crGuideCursor');
   const step9Textarea = document.getElementById('crAnythingElse');
 
-  const MESSAGE_DEFAULT = "Keep going! You're doing great so far. Just need a little more information.";
-  const MESSAGE_STEP_9 = "This is helpful information! Just a couple more questions until you're finished.";
+  const IS_ES = (document.documentElement.lang || 'en').toLowerCase().indexOf('es') === 0;
+  const MESSAGE_DEFAULT = IS_ES ? "¡Siga así! Va muy bien. Solo necesitamos un poco más de información." : "Keep going! You're doing great so far. Just need a little more information.";
+  const MESSAGE_STEP_9 = IS_ES ? "¡Esta información es muy útil! Solo faltan un par de preguntas para terminar." : "This is helpful information! Just a couple more questions until you're finished.";
   const IDLE_MS = 15000;
   const STEP_9_WORD_THRESHOLD = 15;
   const TYPE_SPEED = 26;
