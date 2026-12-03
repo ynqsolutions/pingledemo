@@ -1640,3 +1640,49 @@ document.querySelectorAll('.footer-newsletter').forEach(form => {
     setTimeout(go, SLIDE_MS + 400);
   }, true);
 })();
+
+// ============ In-article links ("In This Article") ============
+// Land each section's title just below the sticky header. The browser's
+// own anchor jump aims at the section box with no header offset, and lazy
+// images / the sidebar blocks moved in between sections on smaller screens
+// can shift the page mid-scroll, so aim at the title and re-aim once the
+// scroll settles. Also handles opening a post with #pt-N in the URL.
+(function(){
+  const toc = document.querySelector('.blog-toc');
+  if(!toc) return;
+  const header = document.querySelector('.site-header');
+  function targetY(id){
+    const sec = document.getElementById(id);
+    if(!sec) return null;
+    // the title, or the section number badge when it sits above the title (phones)
+    const parts = [sec.querySelector('.blog-sign-num'), sec.querySelector('h2')].filter(Boolean);
+    const top = parts.length ? Math.min.apply(null, parts.map(function(el){ return el.getBoundingClientRect().top; })) : sec.getBoundingClientRect().top;
+    const offset = (header ? header.offsetHeight : 0) + 16;
+    return Math.max(0, top + window.scrollY - offset);
+  }
+  function aim(id, smooth){
+    const y = targetY(id);
+    if(y !== null) window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'instant' });
+  }
+  function aimAndSettle(id){
+    aim(id, true);
+    let timer = null;
+    const done = function(){ window.removeEventListener('scroll', onScroll); aim(id, false); };
+    const onScroll = function(){ clearTimeout(timer); timer = setTimeout(done, 140); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  toc.addEventListener('click', function(e){
+    const a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    if(!document.getElementById(id)) return;
+    e.preventDefault();
+    history.pushState(null, '', '#' + id);
+    aimAndSettle(id);
+  });
+  const initial = decodeURIComponent(location.hash.slice(1));
+  if(initial && /^pt-\d+$/.test(initial) && document.getElementById(initial)){
+    window.addEventListener('load', function(){ aimAndSettle(initial); });
+  }
+})();
