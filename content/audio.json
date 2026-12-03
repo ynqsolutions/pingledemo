@@ -12,7 +12,8 @@
   },
   "monthly_character_cap": 900000,
   "usage": {
-    "2026-11": 575728
+    "2026-11": 575728,
+    "2026-12": 6492
   },
   "posts": [
     {
@@ -1370,6 +1371,23 @@
         "en": {
           "sec": 270,
           "v": "472c1bdd"
+        }
+      }
+    },
+    {
+      "slug": "blog-personal-assistant-hurt-sick-fired-california",
+      "tags": [
+        "personal-assistant",
+        "firing",
+        "discrimination"
+      ],
+      "label": {
+        "en": "Personal assistant hurt or fired"
+      },
+      "audio": {
+        "en": {
+          "sec": 389,
+          "v": "f9b1221b"
         }
       }
     }
