@@ -1664,13 +1664,32 @@ document.querySelectorAll('.footer-newsletter').forEach(form => {
     const y = targetY(id);
     if(y !== null) window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'instant' });
   }
+  // Smooth-scroll to the section, then keep re-aiming (instantly) until the
+  // page stops changing height, for up to 4 seconds. Lazy images are loaded
+  // right away so the page settles quickly. Any wheel, touch or key input
+  // from the visitor stops the re-aiming.
+  let run = 0;
   function aimAndSettle(id){
+    const mine = ++run;
+    let stopped = false;
+    const stop = function(){ stopped = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach(function(ev){ window.addEventListener(ev, stop, { passive: true, once: true }); });
+    document.querySelectorAll('img[loading="lazy"]').forEach(function(img){ img.loading = 'eager'; });
     aim(id, true);
-    let timer = null;
-    const done = function(){ window.removeEventListener('scroll', onScroll); aim(id, false); };
-    const onScroll = function(){ clearTimeout(timer); timer = setTimeout(done, 140); };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    const started = Date.now();
+    let lastY = -1, still = 0, good = 0;
+    (function check(){
+      if(stopped || mine !== run || Date.now() - started > 4000) return;
+      const y = window.scrollY;
+      still = Math.abs(y - lastY) < 1 ? still + 1 : 0;
+      lastY = y;
+      if(still >= 2){
+        const want = targetY(id);
+        if(want !== null && Math.abs(y - want) > 2){ aim(id, false); good = 0; }
+        else if(++good >= 5) return;
+      }
+      setTimeout(check, 80);
+    })();
   }
   toc.addEventListener('click', function(e){
     const a = e.target.closest('a[href^="#"]');
