@@ -2337,10 +2337,11 @@
     var base = (dot > 0 ? name.slice(0, dot) : name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'photo';
     return { base: base, ext: (dot > 0 ? name.slice(dot) : '').toLowerCase() };
   }
-  // PNG and JPG uploads are converted to WebP in the browser (and capped at 2400px on the long side)
-  // before they are sent, which keeps the site fast. GIFs and files already in WebP go up as they are,
-  // and if the converted file would not be smaller (or the browser can't make WebP) the original is used.
-  var MAX_IMAGE_SIDE = 2400;
+  // PNG and JPG uploads are shrunk in the browser (1600px on the long side at most) before they are sent,
+  // which keeps the site fast: to WebP where the browser can make it, otherwise (Safari) to JPG, or a
+  // smaller PNG when the picture has transparency. GIFs and WebP go up as they are, and the original is
+  // kept if shrinking would not make it smaller.
+  var MAX_IMAGE_SIDE = 1600;
   function fmtBytes(n){ return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
   function optimizeImage(file){
     if(!/\.(png|jpe?g)$/i.test(file.name)) return Promise.resolve(null);
@@ -2350,10 +2351,17 @@
         try {
           var sc = Math.min(1, MAX_IMAGE_SIDE / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
           c.width = Math.max(1, Math.round(im.naturalWidth * sc)); c.height = Math.max(1, Math.round(im.naturalHeight * sc));
-          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-          c.toBlob(function(b){
+          var ctx = c.getContext('2d');
+          ctx.drawImage(im, 0, 0, c.width, c.height);
+          var done = function(blob){
             URL.revokeObjectURL(url);
-            resolve(b && b.type === 'image/webp' && (b.size < file.size * 0.9 || sc < 1) ? b : null);
+            resolve(blob && (blob.size < file.size * 0.9 || sc < 1) && blob.size < file.size ? blob : null);
+          };
+          c.toBlob(function(w){
+            if(w && w.type === 'image/webp') return done(w);
+            var clear = false, px = ctx.getImageData(0, 0, c.width, c.height).data;
+            for(var i = 3; i < px.length; i += 4){ if(px[i] < 250){ clear = true; break; } }
+            c.toBlob(done, clear ? 'image/png' : 'image/jpeg', 0.85);
           }, 'image/webp', 0.85);
         } catch (e) { URL.revokeObjectURL(url); resolve(null); }
       };
@@ -2367,7 +2375,7 @@
     var parts = safeFilename(file.name);
     return optimizeImage(file).then(function(opt){
       var src = opt || file;
-      if(opt) parts = { base: parts.base, ext: '.webp' };
+      if(opt) parts = { base: parts.base, ext: opt.type === 'image/webp' ? '.webp' : opt.type === 'image/jpeg' ? '.jpg' : '.png' };
       if(info){ info.before = file.size; info.after = src.size; info.converted = !!opt; }
       return new Promise(function(resolve, reject){
         var reader = new FileReader();
