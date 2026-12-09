@@ -579,8 +579,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .video-frame{
   position:relative;
   width:100%;
-  aspect-ratio:3 / 4;
-  max-height:640px;
+  aspect-ratio:3 / 4.12;
+  max-height:660px;
   border-radius:12px;
   overflow:hidden;
   background:var(--navy-950);
@@ -626,7 +626,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background:rgba(10,15,30,0.8);
 }
 .video-card .snap-footer{
-  padding:12px 6px 4px;
+  margin-top:0;
+  padding:9px 6px 1px;
 }
 
 
@@ -6203,3 +6204,10 @@ p.article-published{ margin-top:10px; font-size:12px !important; line-height:1.4
   .blog-meta:has(.bm-upd){ flex-direction:column; align-items:center; }
   .blog-meta:has(.bm-upd) .bm-item::before{ display:none; }
 }
+
+/* Set by js/main.js on phones, where the hero video card is sized to end just above the sticky call bar. */
+.hero-media-form.hero-fit{ padding-top:10px; padding-bottom:10px; }
+.hero-media-form.hero-fit .video-card{ margin-top:0; }
+.hero-media-form.hero-fit #homeHeroVideoCard{ margin-top:0; }
+/* Shorter phone frames crop mostly from the top, so the captions stay above the buttons. */
+.hero-media-form.hero-fit .video-frame video{ object-position:50% 68%; }

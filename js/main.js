@@ -1753,3 +1753,34 @@ document.querySelectorAll('.insta-grid').forEach(row => {
   // A drag must not also open the post.
   row.addEventListener('click', e => { if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 });
+
+// Phones: size the hero video so its card ends just above the Call Now / Free Case Review bar.
+(function(){
+  const frame = document.getElementById('heroVideoFrame');
+  const bar = document.querySelector('.mobile-sticky-cta');
+  const media = frame && frame.closest('.hero-media-form');
+  const card = frame && frame.closest('.video-card');
+  const header = document.querySelector('header');
+  if(!media || !card || !bar) return;
+  let lastWidth = 0;
+  function fit(){
+    lastWidth = window.innerWidth;
+    const phone = getComputedStyle(bar).display !== 'none';
+    media.classList.toggle('hero-fit', phone);
+    frame.style.height = frame.style.aspectRatio = frame.style.maxHeight = '';
+    if(!phone) return;
+    const pad = parseFloat(getComputedStyle(media).paddingTop);
+    let top = media.getBoundingClientRect().top + window.scrollY;
+    // Where the video isn't the first thing on the page, fit it under the header instead.
+    if(top > window.innerHeight * 0.4) top = header ? header.offsetHeight : 0;
+    const around = card.offsetHeight - frame.offsetHeight;
+    const height = window.innerHeight - top - pad - around - bar.offsetHeight - 10;
+    frame.style.aspectRatio = 'auto';
+    frame.style.maxHeight = 'none';
+    frame.style.height = Math.round(Math.max(300, Math.min(height, 640))) + 'px';
+  }
+  fit();
+  window.addEventListener('load', fit);
+  // Height alone changes as a phone's toolbar slides away; refit only when the width does, so the video doesn't jump while scrolling.
+  window.addEventListener('resize', () => { if(window.innerWidth !== lastWidth) fit(); });
+})();
