@@ -1710,3 +1710,22 @@ document.querySelectorAll('.footer-newsletter').forEach(form => {
     window.addEventListener('load', function(){ aimAndSettle(initial); });
   }
 })();
+
+// Footer signature: tap or click the mark to show the credit, tap elsewhere or press Escape to hide it.
+(function(){
+  const mark = document.querySelector('.ynq-mark');
+  if(!mark) return;
+  const button = mark.querySelector('.ynq-button');
+  function close(){
+    mark.classList.remove('open');
+    button.setAttribute('aria-expanded', 'false');
+    if(mark.contains(document.activeElement)) document.activeElement.blur();
+  }
+  button.addEventListener('click', () => {
+    if(mark.classList.contains('open')) return close();
+    mark.classList.add('open');
+    button.setAttribute('aria-expanded', 'true');
+  });
+  document.addEventListener('click', e => { if(!mark.contains(e.target)) close(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+})();

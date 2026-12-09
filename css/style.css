@@ -1815,16 +1815,25 @@ footer a:hover{ color:var(--white); }
   color:rgba(255,255,255,0.5);
 }
 .footer-bottom .legal-links{ display:flex; gap:20px; flex-wrap:wrap; }
-.footer-credit{
-  margin-top:10px;
-  padding-top:10px;
-  border-top:1px solid rgba(255,255,255,0.08);
-  text-align:left;
-  font-size:11.5px;
-  color:rgba(255,255,255,0.35);
+/* "Managed and built by YNQ Solutions" signature: a small mark between two hairlines that opens to the
+   credit on hover, keyboard focus or tap. */
+.ynq-signature{ display:flex; align-items:center; gap:12px; width:100%; margin-top:10px; }
+.ynq-line{ flex:1; height:1px; background:rgba(255,255,255,0.09); }
+.ynq-mark{ display:flex; align-items:center; color:#687493; transition:color .35s ease; }
+.ynq-button{ display:grid; place-items:center; min-width:44px; min-height:44px; padding:0 6px; background:none; border:0; color:inherit; cursor:pointer; }
+.ynq-button svg{ display:block; width:19px; height:auto; }
+.ynq-credit{ display:grid; grid-template-columns:0fr; opacity:0; transition:grid-template-columns .45s ease, opacity .35s ease; }
+.ynq-credit > div{ overflow:hidden; white-space:nowrap; visibility:hidden; }
+.ynq-credit a{ display:inline-block; padding:8px 0 8px 5px; font-size:11.5px; color:inherit; text-decoration:none; }
+.ynq-mark.open, .ynq-mark:focus-within{ color:#d5bd87; }
+.ynq-mark.open .ynq-credit, .ynq-mark:focus-within .ynq-credit{ grid-template-columns:1fr; opacity:1; }
+.ynq-mark.open .ynq-credit > div, .ynq-mark:focus-within .ynq-credit > div{ visibility:visible; }
+@media (hover:hover){
+  .ynq-mark:hover{ color:#d5bd87; }
+  .ynq-mark:hover .ynq-credit{ grid-template-columns:1fr; opacity:1; }
+  .ynq-mark:hover .ynq-credit > div{ visibility:visible; }
 }
-.footer-credit a{ color:rgba(255,255,255,0.45); }
-.footer-credit a:hover{ color:var(--gold-400); }
+@media (prefers-reduced-motion:reduce){ .ynq-mark, .ynq-credit{ transition:none; } }
 
 /* ================= MOBILE STICKY CTA ================= */
 .mobile-sticky-cta{

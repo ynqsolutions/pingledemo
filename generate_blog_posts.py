@@ -243,6 +243,16 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
         <a href="sitemap.html">Sitemap</a>
       </div>
     </div>
+    <div class="ynq-signature">
+      <span class="ynq-line"></span>
+      <div class="ynq-mark">
+        <button type="button" class="ynq-button" aria-label="Website by YNQ Solutions" aria-expanded="false">
+          <svg viewBox="147 233 723 534" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M147 233H244L309 403 375 233H477V448L413 365 356 519V767H261V519ZM446 500L554 642V233H799V695L870 767H446ZM647 314V696H706V314Z"/></svg>
+        </button>
+        <div class="ynq-credit"><div><a href="https://ynqsolutions.com" target="_blank" rel="noopener">Managed and built by YNQ Solutions</a></div></div>
+      </div>
+      <span class="ynq-line"></span>
+    </div>
   </div>
 </footer>
 
