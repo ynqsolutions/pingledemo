@@ -1630,7 +1630,35 @@
   // A photo uploaded in this session isn't live at its real address until Netlify finishes the next
   // deploy, so every thumbnail uses the local copy of the file until then (otherwise it shows gray).
   var localPreviews = {};
-  function previewSrc(path){ if(!path) return ''; var k = String(path).replace(/^\/+/, ''); return localPreviews[k] || '/' + k; }
+  // Also kept for 45 minutes in this browser as a small copy, so the thumbnail still shows after a page reload
+  // while the new photo is not live yet.
+  var THUMB_TTL = 45 * 60000;
+  function previewSrc(path){
+    if(!path) return '';
+    var k = String(path).replace(/^\/+/, '');
+    if(localPreviews[k]) return localPreviews[k];
+    try {
+      var raw = localStorage.getItem('plthumb:' + k);
+      if(raw){ var o = JSON.parse(raw); if(o && o.d && Date.now() - o.t < THUMB_TTL) return o.d; localStorage.removeItem('plthumb:' + k); }
+    } catch (e) {}
+    // The ?p=1 matters: a missing file's 404 is cached by the browser for a year, so a photo requested
+    // before it was live would stay broken at its plain address even after the deploy finishes.
+    return '/' + k + '?p=1';
+  }
+  function saveThumb(path, blobUrl){
+    var im = new Image();
+    im.onload = function(){
+      try {
+        var sc = Math.min(1, 360 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(im.width * sc)); c.height = Math.max(1, Math.round(im.height * sc));
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        var data = c.toDataURL('image/webp', 0.82);
+        for(var i = localStorage.length - 1; i >= 0; i--){ var key = localStorage.key(i); if(key && key.indexOf('plthumb:') === 0){ try { if(Date.now() - JSON.parse(localStorage.getItem(key)).t > THUMB_TTL) localStorage.removeItem(key); } catch (e) { localStorage.removeItem(key); } } }
+        localStorage.setItem('plthumb:' + String(path).replace(/^\/+/, ''), JSON.stringify({ t: Date.now(), d: data }));
+      } catch (e) {}
+    };
+    im.src = blobUrl;
+  }
   function escapeHtml(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function todayISO(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function relTime(iso){
@@ -2609,7 +2637,7 @@
       preview.style.backgroundImage = 'url("' + blobUrl + '")'; // instant preview, before the upload even starts
       uploadBtn.disabled = true; msg.className = 'photo-msg'; msg.textContent = 'Uploading ' + file.name + '… keep this page open.';
       thumb.classList.remove('is-done', 'is-failed'); thumb.classList.add('is-uploading'); uploadsInFlight++; uploadsChanged();
-      uploadPhoto(file, f.uploadFolder).then(function(path){ localPreviews[String(path).replace(/^\/+/, '')] = blobUrl; setPath(path, true, blobUrl); thumb.classList.add('is-done'); msg.className = 'photo-msg is-ok'; msg.textContent = '✓ Uploaded. Now click Save to use it on the site. After saving, the live site shows it in a minute or two.'; })
+      uploadPhoto(file, f.uploadFolder).then(function(path){ localPreviews[String(path).replace(/^\/+/, '')] = blobUrl; saveThumb(path, blobUrl); setPath(path, true, blobUrl); thumb.classList.add('is-done'); msg.className = 'photo-msg is-ok'; msg.textContent = '✓ Uploaded. Now click Save to use it on the site. After saving, the live site shows it in a minute or two.'; })
         .catch(function(err){ thumb.classList.add('is-failed'); msg.className = 'photo-msg is-error'; msg.textContent = 'Upload failed: ' + err.message; URL.revokeObjectURL(blobUrl); var cur = pathInput.value; preview.style.backgroundImage = cur ? 'url("' + previewSrc(cur) + '")' : ''; preview.classList.toggle('is-empty', !cur); if(!cur) preview.textContent = 'No photo'; })
         .then(function(){ thumb.classList.remove('is-uploading'); uploadsInFlight--; uploadsChanged(); uploadBtn.disabled = readOnly; fileInput.value = ''; });
     });
