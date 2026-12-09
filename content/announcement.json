@@ -7,6 +7,10 @@
     {
       "message": "Now Accepting Wrongful Termination Cases",
       "link": "case-review.html"
+    },
+    {
+      "message": "Receive a severance? Let us review it",
+      "link": "https://www.pinglelaw.com/go/nr73sa"
     }
   ],
   "messages_es": [
@@ -17,6 +21,10 @@
     {
       "message": "Ahora Aceptamos Casos de Despido Injustificado",
       "link": "case-review-es.html"
+    },
+    {
+      "message": "¿Recibió una indemnización? Le ayudamos a revisarla",
+      "link": "https://www.pinglelaw.com/go/36q4cn"
     }
   ]
 }
