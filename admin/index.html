@@ -2335,15 +2335,44 @@
     var base = (dot > 0 ? name.slice(0, dot) : name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'photo';
     return { base: base, ext: (dot > 0 ? name.slice(dot) : '').toLowerCase() };
   }
-  function uploadPhoto(file, folder){
+  // PNG and JPG uploads are converted to WebP in the browser (and capped at 2400px on the long side)
+  // before they are sent, which keeps the site fast. GIFs and files already in WebP go up as they are,
+  // and if the converted file would not be smaller (or the browser can't make WebP) the original is used.
+  var MAX_IMAGE_SIDE = 2400;
+  function fmtBytes(n){ return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+  function optimizeImage(file){
+    if(!/\.(png|jpe?g)$/i.test(file.name)) return Promise.resolve(null);
+    return new Promise(function(resolve){
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function(){
+        try {
+          var sc = Math.min(1, MAX_IMAGE_SIDE / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(im.naturalWidth * sc)); c.height = Math.max(1, Math.round(im.naturalHeight * sc));
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          c.toBlob(function(b){
+            URL.revokeObjectURL(url);
+            resolve(b && b.type === 'image/webp' && (b.size < file.size * 0.9 || sc < 1) ? b : null);
+          }, 'image/webp', 0.85);
+        } catch (e) { URL.revokeObjectURL(url); resolve(null); }
+      };
+      im.onerror = function(){ URL.revokeObjectURL(url); resolve(null); };
+      im.src = url;
+    });
+  }
+  function uploadPhoto(file, folder, info){
     if(!IMAGE_EXT.test(file.name)) return Promise.reject(new Error('Choose a PNG, JPG, WEBP, or GIF image.'));
     if(file.size > MAX_UPLOAD_BYTES) return Promise.reject(new Error('That image is over 8 MB. Please use a smaller file.'));
     var parts = safeFilename(file.name);
-    return new Promise(function(resolve, reject){
-      var reader = new FileReader();
-      reader.onload = function(){ resolve(String(reader.result).split(',')[1]); };
-      reader.onerror = function(){ reject(new Error('Couldn\'t read that file.')); };
-      reader.readAsDataURL(file);
+    return optimizeImage(file).then(function(opt){
+      var src = opt || file;
+      if(opt) parts = { base: parts.base, ext: '.webp' };
+      if(info){ info.before = file.size; info.after = src.size; info.converted = !!opt; }
+      return new Promise(function(resolve, reject){
+        var reader = new FileReader();
+        reader.onload = function(){ resolve(String(reader.result).split(',')[1]); };
+        reader.onerror = function(){ reject(new Error('Couldn\'t read that file.')); };
+        reader.readAsDataURL(src);
+      });
     }).then(function(b64){
       var path = folder + '/' + parts.base + parts.ext;
       return repoGetFile(path).then(function(existing){
@@ -2637,7 +2666,8 @@
       preview.style.backgroundImage = 'url("' + blobUrl + '")'; // instant preview, before the upload even starts
       uploadBtn.disabled = true; msg.className = 'photo-msg'; msg.textContent = 'Uploading ' + file.name + '… keep this page open.';
       thumb.classList.remove('is-done', 'is-failed'); thumb.classList.add('is-uploading'); uploadsInFlight++; uploadsChanged();
-      uploadPhoto(file, f.uploadFolder).then(function(path){ localPreviews[String(path).replace(/^\/+/, '')] = blobUrl; saveThumb(path, blobUrl); setPath(path, true, blobUrl); thumb.classList.add('is-done'); msg.className = 'photo-msg is-ok'; msg.textContent = '✓ Uploaded. Now click Save to use it on the site. After saving, the live site shows it in a minute or two.'; })
+      var upInfo = {};
+      uploadPhoto(file, f.uploadFolder, upInfo).then(function(path){ localPreviews[String(path).replace(/^\/+/, '')] = blobUrl; saveThumb(path, blobUrl); setPath(path, true, blobUrl); thumb.classList.add('is-done'); msg.className = 'photo-msg is-ok'; msg.textContent = '✓ Uploaded' + (upInfo.converted ? ' and optimized (' + fmtBytes(upInfo.before) + ' to ' + fmtBytes(upInfo.after) + ')' : '') + '. Now click Save to use it on the site. After saving, the live site shows it in a minute or two.'; })
         .catch(function(err){ thumb.classList.add('is-failed'); msg.className = 'photo-msg is-error'; msg.textContent = 'Upload failed: ' + err.message; URL.revokeObjectURL(blobUrl); var cur = pathInput.value; preview.style.backgroundImage = cur ? 'url("' + previewSrc(cur) + '")' : ''; preview.classList.toggle('is-empty', !cur); if(!cur) preview.textContent = 'No photo'; })
         .then(function(){ thumb.classList.remove('is-uploading'); uploadsInFlight--; uploadsChanged(); uploadBtn.disabled = readOnly; fileInput.value = ''; });
     });
