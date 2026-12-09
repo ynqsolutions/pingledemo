@@ -1627,7 +1627,10 @@
   function fmt(n){ return Number(n).toLocaleString(); }
   function utf8ToB64(str){ return btoa(unescape(encodeURIComponent(str))); }
   function b64ToUtf8(b64){ return decodeURIComponent(escape(atob(String(b64).replace(/\n/g, '')))); }
-  function previewSrc(path){ return path ? '/' + String(path).replace(/^\/+/, '') : ''; }
+  // A photo uploaded in this session isn't live at its real address until Netlify finishes the next
+  // deploy, so every thumbnail uses the local copy of the file until then (otherwise it shows gray).
+  var localPreviews = {};
+  function previewSrc(path){ if(!path) return ''; var k = String(path).replace(/^\/+/, ''); return localPreviews[k] || '/' + k; }
   function escapeHtml(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function todayISO(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function relTime(iso){
@@ -2586,8 +2589,6 @@
       if(!previewOverride){ thumb.classList.remove('is-done', 'is-failed'); }
       preview.classList.toggle('is-empty', !v); preview.textContent = v ? '' : 'No photo';
       preview.style.backgroundImage = v ? 'url("' + (previewOverride || previewSrc(v)) + '")' : '';
-      if(localPreviewUrl && localPreviewUrl !== previewOverride){ URL.revokeObjectURL(localPreviewUrl); }
-      localPreviewUrl = previewOverride || null;
     }
     var controls = el('div', { class: 'photo-controls' }), row = el('div', { class: 'photo-row' });
     if(f.folder && !readOnly){
@@ -2608,7 +2609,7 @@
       preview.style.backgroundImage = 'url("' + blobUrl + '")'; // instant preview, before the upload even starts
       uploadBtn.disabled = true; msg.className = 'photo-msg'; msg.textContent = 'Uploading ' + file.name + '… keep this page open.';
       thumb.classList.remove('is-done', 'is-failed'); thumb.classList.add('is-uploading'); uploadsInFlight++; uploadsChanged();
-      uploadPhoto(file, f.uploadFolder).then(function(path){ setPath(path, true, blobUrl); thumb.classList.add('is-done'); msg.className = 'photo-msg is-ok'; msg.textContent = '✓ Uploaded. Now click Save to use it on the site. After saving, the live site shows it in a minute or two.'; })
+      uploadPhoto(file, f.uploadFolder).then(function(path){ localPreviews[String(path).replace(/^\/+/, '')] = blobUrl; setPath(path, true, blobUrl); thumb.classList.add('is-done'); msg.className = 'photo-msg is-ok'; msg.textContent = '✓ Uploaded. Now click Save to use it on the site. After saving, the live site shows it in a minute or two.'; })
         .catch(function(err){ thumb.classList.add('is-failed'); msg.className = 'photo-msg is-error'; msg.textContent = 'Upload failed: ' + err.message; URL.revokeObjectURL(blobUrl); var cur = pathInput.value; preview.style.backgroundImage = cur ? 'url("' + previewSrc(cur) + '")' : ''; preview.classList.toggle('is-empty', !cur); if(!cur) preview.textContent = 'No photo'; })
         .then(function(){ thumb.classList.remove('is-uploading'); uploadsInFlight--; uploadsChanged(); uploadBtn.disabled = readOnly; fileInput.value = ''; });
     });
