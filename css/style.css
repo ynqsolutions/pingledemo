@@ -6212,5 +6212,10 @@ p.article-published{ margin-top:10px; font-size:12px !important; line-height:1.4
 /* Shorter phone frames crop mostly from the top, so the captions stay above the buttons. */
 .hero-media-form.hero-fit .video-frame video{ object-position:50% 68%; }
 /* Set by js/main.js on desktop, where the video card is sized to end level with the rating row. */
-.hero-media-form.hero-wide{ align-items:flex-start; padding:32px 32px 0; }
+.hero-media-form.hero-wide{ align-items:flex-start; padding-left:32px; padding-right:32px; }
+/* The headline stays with its eyebrow at the top; the rest spreads down to the video's bottom line. */
+.hero-copy.hero-wide-copy{ display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; }
+.hero-copy.hero-wide-copy > .eyebrow{ align-self:flex-start; }
+.hero-copy.hero-wide-copy > .sub, .hero-copy.hero-wide-copy > .hero-ctas, .hero-copy.hero-wide-copy > .hero-trust{ margin-top:auto; }
+.hero-copy.hero-wide-copy > :last-child{ margin-bottom:0; }
 .hero-media-form.hero-wide .video-card{ transform:none; animation:none; }

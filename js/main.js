@@ -1785,37 +1785,47 @@ document.querySelectorAll('.insta-grid').forEach(row => {
   window.addEventListener('resize', () => { if(window.innerWidth !== lastWidth) fit(); });
 })();
 
-// Desktop (two-column hero): widen the video card and end it level with the bottom of the star rating / guarantee row.
+// Desktop (two-column hero): the text and the video card share one top and one bottom line, with equal
+// space above and below, filling the first screen where it fits.
 (function(){
   const frame = document.getElementById('heroVideoFrame');
   const grid = frame && frame.closest('.hero-grid');
-  const trust = grid && grid.querySelector('.hero-copy .hero-trust');
+  const copy = grid && grid.querySelector('.hero-copy');
   const media = frame && frame.closest('.hero-media-form');
   const card = frame && frame.closest('.video-card');
   const video = frame && frame.querySelector('video');
-  if(!trust || !media || !card || !video) return;
+  if(!copy || !media || !card || !video) return;
   const header = document.querySelector('.header-inner');
   const twoColumns = window.matchMedia('(min-width:1081px)');
   function fit(){
     media.classList.remove('hero-wide');
+    copy.classList.remove('hero-wide-copy');
     grid.style.minHeight = card.style.maxWidth = video.style.objectPosition = '';
+    copy.style.paddingTop = copy.style.paddingBottom = media.style.paddingTop = media.style.paddingBottom = '';
     if(header) header.style.paddingRight = '';
-    if(!twoColumns.matches) { if(!media.classList.contains('hero-fit')) frame.style.height = frame.style.aspectRatio = frame.style.maxHeight = ''; return; }
-    frame.style.height = frame.style.aspectRatio = frame.style.maxHeight = '';
-    // Keep the row as tall as it already is, so the text column doesn't move when the card gets shorter.
-    grid.style.minHeight = grid.offsetHeight + 'px';
+    if(!media.classList.contains('hero-fit')) frame.style.height = frame.style.aspectRatio = frame.style.maxHeight = '';
+    if(!twoColumns.matches) return;
     media.classList.add('hero-wide');
+    copy.classList.add('hero-wide-copy');
+    const top = grid.getBoundingClientRect().top + window.scrollY;
+    const screen = Math.min(window.innerHeight - top, 840);
+    const space = Math.round(Math.max(28, Math.min(52, screen * 0.06)));
+    copy.style.paddingTop = copy.style.paddingBottom = media.style.paddingTop = media.style.paddingBottom = space + 'px';
+    // With the video out of the way, the row is as short as the text allows.
+    frame.style.aspectRatio = 'auto';
+    frame.style.maxHeight = 'none';
+    frame.style.height = '100px';
+    grid.style.minHeight = '0';
+    const row = Math.max(copy.offsetHeight, screen);
+    grid.style.minHeight = row + 'px';
     const around = card.offsetHeight - frame.offsetHeight;
-    const height = Math.round(trust.getBoundingClientRect().bottom - card.getBoundingClientRect().top - around);
-    if(height < 360) return;
+    const height = Math.round(row - space * 2 - around);
     const side = card.offsetWidth - frame.offsetWidth;
     const style = getComputedStyle(media);
     const room = media.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     // No wider than the footage can go without cutting off the presenter's head or the captions.
     const width = Math.min(room, Math.round(height * 0.88) + side);
     card.style.maxWidth = width + 'px';
-    frame.style.aspectRatio = 'auto';
-    frame.style.maxHeight = 'none';
     frame.style.height = height + 'px';
     const footage = (width - side) * 16 / 9;
     if(footage > height) video.style.objectPosition = '50% ' + Math.min(100, Math.round(footage * 0.16 / (footage - height) * 100)) + '%';
