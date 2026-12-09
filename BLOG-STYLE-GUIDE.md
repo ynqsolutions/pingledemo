@@ -32,14 +32,14 @@ How blog posts are written and built on this site. Follow it exactly so every po
 
 ## 2. Article structure (top to bottom)
 1. **Hero:** back link to `resources.html`, one category tag (`resource-article-tag`), `<h1>`, one-sentence subtitle (`blog-sub`), the two pill buttons (Free Consultation, Contact Us).
-2. **Byline row:** "By Corey A. Pingle, Esq." / "Employment Law Attorney" with `assets/Pingle_HS_Cutout.png`, and `<p class="blog-meta"><span class="bm-item bm-date">Month D, YYYY</span><span class="bm-item bm-read">N min read</span></p>` (Spanish: `D de mes de YYYY` and `N min de lectura`; when a post is really changed the build shows "N min read · Updated <date>" beside the author and moves the original date under the disclaimer as "Published <date>").
+2. **Byline row:** "By Corey A. Pingle, Esq." / "Employment Law Attorney" with `assets/Pingle_HS_Cutout.webp`, and `<p class="blog-meta"><span class="bm-item bm-date">Month D, YYYY</span><span class="bm-item bm-read">N min read</span></p>` (Spanish: `D de mes de YYYY` and `N min de lectura`; when a post is really changed the build shows "N min read · Updated <date>" beside the author and moves the original date under the disclaimer as "Published <date>").
 3. **Hero photo, always:** an Unsplash photo in `article-inline-image` (`https://images.unsplash.com/photo-ID?auto=format&fit=crop&w=1400&q=80`) with descriptive alt text. Verify the URL returns 200 before using it.
 4. **TL;DR** (`.tldr` with `.tldr-label`): 2-4 sentences, the direct answer.
 5. **"In This Article"** table of contents (`.blog-toc`), numbered, anchors `#pt-1`, `#pt-2`...
 6. **Intro paragraph(s):** why this matters, what the post covers.
 7. **Share block** (`.blog-share`) directly under the TL;DR, table of contents and intro paragraph, before the first numbered section. Previous / Next stay at the very bottom.
 8. **Numbered sections** (`.blog-sign` with `.blog-sign-num` and an `<h2>`; ids `pt-N`). 5-6 sections. Each is short paragraphs; use bullets only for real lists.
-9. **Example boxes** (`.blog-example` with `assets/Pingle_HS_Thinking.png`, `<strong>Example</strong>`): a concrete two-to-three sentence scenario in one or two sections.
+9. **Example boxes** (`.blog-example` with `assets/Pingle_HS_Thinking.webp`, `<strong>Example</strong>`): a concrete two-to-three sentence scenario in one or two sections.
 10. **Definitions and Did You Know:** first use of a legal or technical term is a glossary button: `<button type="button" class="glossary-term" data-term="Term" data-def="One or two plain sentences.">term</button>`. The site JS shows the "Did You Know?" popup. Use 2-4 per post. This is the only Did You Know format: tips and facts are also underlined glossary terms inside the text, with the tip in `data-def`. Do not create other callout or pill styles for them.
 11. **"What to do" section** last: concrete next steps, ending with a soft pointer to the Free Case Review (never pushy).
 12. **Disclaimer** (`.article-disclaimer`): general educational purposes, not legal advice, no attorney-client relationship, and no guarantee of any outcome (for career-advice posts, also that following the tips does not guarantee a job or offer).

@@ -4,7 +4,7 @@
       "amount": "$195K",
       "classification": "Wage and Hour",
       "occupation": "Auto Mechanic",
-      "photo": "assets/cutouts/pingle-2.png",
+      "photo": "assets/cutouts/pingle-2.webp",
       "location": "Fountain Valley, CA",
       "description": "An auto mechanic recovered unpaid overtime and missed meal and rest break premiums after being required to work through breaks during busy shifts."
     },
@@ -12,7 +12,7 @@
       "amount": "$50K",
       "classification": "Wage and Hour",
       "occupation": "Server",
-      "photo": "assets/cutouts/pinglebriggs-1.png?v=2",
+      "photo": "assets/cutouts/pinglebriggs-1.webp?v=2",
       "location": "San Diego, CA",
       "description": "A restaurant server recovered unpaid wages after a tip pooling arrangement improperly diverted tips to non-tipped employees."
     },
@@ -20,7 +20,7 @@
       "amount": "$30K",
       "classification": "Wrongful Termination",
       "occupation": "Bartender",
-      "photo": "assets/cutouts/pingle-hat.png",
+      "photo": "assets/cutouts/pingle-hat.webp",
       "location": "Beverly Hills, CA",
       "description": "A bartender was terminated shortly after reporting a scheduling dispute to management, with the employer's stated reason failing to match the documented timeline."
     },
@@ -28,7 +28,7 @@
       "amount": "$75K",
       "classification": "Wrongful Termination",
       "occupation": "Medical Professional",
-      "photo": "assets/cutouts/briggs-1.png",
+      "photo": "assets/cutouts/briggs-1.webp",
       "location": "San Bernardino, CA",
       "description": "A medical professional was terminated after requesting a medical leave accommodation, in violation of California's job-protected leave laws."
     },
@@ -36,7 +36,7 @@
       "amount": "$55K",
       "classification": "Misclassification",
       "occupation": "Software Engineer",
-      "photo": "assets/cutouts/pinglebriggs-1.png?v=2",
+      "photo": "assets/cutouts/pinglebriggs-1.webp?v=2",
       "location": "San Francisco, CA",
       "description": "A software engineer misclassified as an independent contractor recovered unpaid overtime and benefits after being reclassified as an employee."
     },
@@ -44,7 +44,7 @@
       "amount": "$60K",
       "classification": "Severance Negotiation",
       "occupation": "Executive",
-      "photo": "assets/cutouts/pingle-2.png",
+      "photo": "assets/cutouts/pingle-2.webp",
       "location": "Sacramento, CA",
       "description": "A departing executive's severance offer was renegotiated after review revealed the release language was broader than legally required."
     }

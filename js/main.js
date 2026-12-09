@@ -638,7 +638,7 @@ if(backToTop){
   const popup = document.createElement('div');
   popup.className = 'glossary-popup';
   const esPage = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
-  popup.innerHTML = '<button type="button" class="glossary-close" aria-label="' + (esPage ? 'Cerrar definici\u00f3n' : 'Close definition') + '">&times;</button><div class="glossary-popup-head"><img src="assets/Pingle_HS_Thinking.png" alt="" class="glossary-popup-photo"><span class="glossary-popup-tag">' + (esPage ? '\u00bfSab\u00eda Que?' : 'Did You Know?') + '</span></div><strong></strong><span class="glossary-popup-text"></span>';
+  popup.innerHTML = '<button type="button" class="glossary-close" aria-label="' + (esPage ? 'Cerrar definici\u00f3n' : 'Close definition') + '">&times;</button><div class="glossary-popup-head"><img src="assets/Pingle_HS_Thinking.webp" alt="" class="glossary-popup-photo"><span class="glossary-popup-tag">' + (esPage ? '\u00bfSab\u00eda Que?' : 'Did You Know?') + '</span></div><strong></strong><span class="glossary-popup-text"></span>';
   document.body.appendChild(popup);
 
   const titleEl = popup.querySelector('strong');
@@ -978,7 +978,7 @@ if(backToTop){
   const frames = [0, 1, 2, 3].map(c => ({ x: -c * FRAME.w, y: 0 }));
 
   dancers.forEach(dancer => {
-    dancer.style.backgroundImage = "url('assets/Animations/character_lasso_sway.png')";
+    dancer.style.backgroundImage = "url('assets/Animations/character_lasso_sway.webp')";
     dancer.style.backgroundSize = '768px 512px';
     dancer.style.width = FRAME.w + 'px';
     dancer.style.height = FRAME.h + 'px';
