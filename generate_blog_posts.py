@@ -34,8 +34,14 @@ import sys
 SITE_DIR = os.path.dirname(os.path.abspath(__file__))
 BLOG_CONTENT_DIR = os.path.join(SITE_DIR, "content", "blog")
 
-CSS_VERSION = "323"
-JS_VERSION = "95"
+def _asset_version(name):
+    """The ?v= number index.html currently uses for a css/js file."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html"), encoding="utf-8") as f:
+        return re.search(re.escape(name) + r"\?v=(\d+)", f.read()).group(1)
+
+
+CSS_VERSION = _asset_version("style.css")
+JS_VERSION = _asset_version("main.js")
 
 # Ad promos an editor can pick from the CMS "Ad" dropdown (admin/config.yml).
 # Add new options here as more promos get built.

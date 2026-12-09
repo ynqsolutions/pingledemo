@@ -37,10 +37,16 @@ SITE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_FILE = "rss.html"
 PAGE_FILE_PATTERN = "rss-page-{n}.html"
 ARCHIVE_FILE = "content/rss-archive.json"
-CSS_VERSION = "309"
-JS_VERSION = "87"
-A11Y_CSS_VERSION = "12"
-A11Y_JS_VERSION = "15"
+def _asset_version(name):
+    """The ?v= number index.html currently uses for a css/js file."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html"), encoding="utf-8") as f:
+        return re.search(re.escape(name) + r"\?v=(\d+)", f.read()).group(1)
+
+
+CSS_VERSION = _asset_version("style.css")
+JS_VERSION = _asset_version("main.js")
+A11Y_CSS_VERSION = _asset_version("a11y-widget.css")
+A11Y_JS_VERSION = _asset_version("a11y-widget.js")
 FETCH_TIMEOUT = 12
 USER_AGENT = "PingleLawSite/1.0 (+https://www.pinglelaw.com)"
 # Keeps each page fast and gives search engines more distinct, indexable

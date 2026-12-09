@@ -1729,3 +1729,27 @@ document.querySelectorAll('.footer-newsletter').forEach(form => {
   document.addEventListener('click', e => { if(!mark.contains(e.target)) close(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
 })();
+
+// Instagram row: touch screens scroll it natively; this adds dragging with a mouse.
+document.querySelectorAll('.insta-grid').forEach(row => {
+  let startX = 0, startLeft = 0, down = false, moved = false;
+  const mark = () => row.classList.toggle('is-scrollable', row.scrollWidth > row.clientWidth + 1);
+  mark();
+  window.addEventListener('resize', mark);
+  row.addEventListener('dragstart', e => e.preventDefault());
+  row.addEventListener('pointerdown', e => {
+    moved = false;
+    if(e.pointerType !== 'mouse' || e.button !== 0) return;
+    down = true; startX = e.clientX; startLeft = row.scrollLeft;
+  });
+  window.addEventListener('pointermove', e => {
+    if(!down) return;
+    if(Math.abs(e.clientX - startX) > 5){ moved = true; row.classList.add('is-dragging'); }
+    if(moved) row.scrollLeft = startLeft - (e.clientX - startX);
+  });
+  const up = () => { down = false; row.classList.remove('is-dragging'); };
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+  // A drag must not also open the post.
+  row.addEventListener('click', e => { if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+});
