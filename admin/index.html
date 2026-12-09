@@ -221,6 +221,16 @@
   .photo-row input[type="file"]{ display:none; }
   .photo-path input{ font-size:12.5px !important; color:var(--muted) !important; font-family:ui-monospace, SFMono-Regular, Menlo, monospace !important; padding:10px 14px !important; }
   .photo-msg{ font-size:12px; color:var(--muted); }
+  .photo-msg.is-ok{ color:#1F7A5C; font-weight:500; }
+  /* Upload state on the thumbnail: spinner while uploading, green check when it is in, red x if it failed. */
+  .photo-thumb{ position:relative; flex:none; width:fit-content; height:fit-content; }
+  .photo-state{ position:absolute; inset:0; display:none; align-items:center; justify-content:center; border-radius:var(--r-field); pointer-events:none; }
+  .photo-thumb.is-uploading .photo-state{ display:flex; background:rgba(17,24,39,.5); }
+  .photo-thumb.is-uploading .photo-state::after{ content:""; width:28px; height:28px; border-radius:50%; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; animation:photoSpin .8s linear infinite; }
+  .photo-thumb.is-failed .photo-state{ display:flex; background:rgba(179,38,30,.55); color:#fff; font-size:30px; font-weight:700; }
+  .photo-thumb.is-failed .photo-state::after{ content:"\2715"; }
+  .photo-thumb.is-done::after{ content:"\2713"; position:absolute; right:5px; bottom:5px; width:22px; height:22px; border-radius:50%; background:#1F7A5C; color:#fff; font-size:13px; font-weight:700; display:grid; place-items:center; box-shadow:0 0 0 2px #fff; }
+  @keyframes photoSpin{ to{ transform:rotate(360deg); } }
   .photo-msg.is-error{ color:var(--danger); }
   .add-row{ margin-top:12px; }
   .empty-state{ padding:34px; text-align:center; color:var(--muted); background:var(--card); border-radius:var(--r-card); border:1.5px dashed var(--line-strong); }
@@ -2555,8 +2565,10 @@
 
   function renderPhoto(readOnly, f, value, onChange){
     var wrap = el('div', { class: 'photo' });
+    var thumb = el('div', { class: 'photo-thumb' });
     var preview = el('div', { class: 'photo-preview' + (value ? '' : ' is-empty'), text: value ? '' : 'No photo' });
     if(value) preview.style.backgroundImage = 'url("' + previewSrc(value) + '")';
+    thumb.appendChild(preview); thumb.appendChild(el('div', { class: 'photo-state', 'aria-hidden': 'true' }));
     var msg = el('div', { class: 'photo-msg' });
     var pathInput = el('input', { type: 'text', disabled: readOnly, placeholder: 'assets/…', spellcheck: 'false', oninput: function(e){ setPath(e.target.value, false); } });
     pathInput.value = value;
@@ -2571,6 +2583,7 @@
     var localPreviewUrl = null;
     function setPath(v, syncInput, previewOverride){
       onChange(v); if(syncInput) pathInput.value = v;
+      if(!previewOverride){ thumb.classList.remove('is-done', 'is-failed'); }
       preview.classList.toggle('is-empty', !v); preview.textContent = v ? '' : 'No photo';
       preview.style.backgroundImage = v ? 'url("' + (previewOverride || previewSrc(v)) + '")' : '';
       if(localPreviewUrl && localPreviewUrl !== previewOverride){ URL.revokeObjectURL(localPreviewUrl); }
@@ -2593,17 +2606,21 @@
       var blobUrl = URL.createObjectURL(file);
       preview.classList.remove('is-empty'); preview.textContent = '';
       preview.style.backgroundImage = 'url("' + blobUrl + '")'; // instant preview, before the upload even starts
-      uploadBtn.disabled = true; msg.className = 'photo-msg'; msg.textContent = 'Uploading ' + file.name + '…';
-      uploadPhoto(file, f.uploadFolder).then(function(path){ setPath(path, true, blobUrl); msg.textContent = 'Uploaded. Save to use it on the site. The new photo will take a minute or two to show on the live site itself after saving, once the next deploy finishes.'; })
-        .catch(function(err){ msg.className = 'photo-msg is-error'; msg.textContent = err.message; URL.revokeObjectURL(blobUrl); if(value) preview.style.backgroundImage = 'url("' + previewSrc(value) + '")'; })
-        .then(function(){ uploadBtn.disabled = readOnly; fileInput.value = ''; });
+      uploadBtn.disabled = true; msg.className = 'photo-msg'; msg.textContent = 'Uploading ' + file.name + '… keep this page open.';
+      thumb.classList.remove('is-done', 'is-failed'); thumb.classList.add('is-uploading'); uploadsInFlight++; uploadsChanged();
+      uploadPhoto(file, f.uploadFolder).then(function(path){ setPath(path, true, blobUrl); thumb.classList.add('is-done'); msg.className = 'photo-msg is-ok'; msg.textContent = '✓ Uploaded. Now click Save to use it on the site. After saving, the live site shows it in a minute or two.'; })
+        .catch(function(err){ thumb.classList.add('is-failed'); msg.className = 'photo-msg is-error'; msg.textContent = 'Upload failed: ' + err.message; URL.revokeObjectURL(blobUrl); var cur = pathInput.value; preview.style.backgroundImage = cur ? 'url("' + previewSrc(cur) + '")' : ''; preview.classList.toggle('is-empty', !cur); if(!cur) preview.textContent = 'No photo'; })
+        .then(function(){ thumb.classList.remove('is-uploading'); uploadsInFlight--; uploadsChanged(); uploadBtn.disabled = readOnly; fileInput.value = ''; });
     });
     row.appendChild(uploadBtn); row.appendChild(fileInput);
     controls.appendChild(row); controls.appendChild(el('div', { class: 'photo-path' }, [ pathInput ])); controls.appendChild(msg);
-    wrap.appendChild(preview); wrap.appendChild(controls);
+    wrap.appendChild(thumb); wrap.appendChild(controls);
     return wrap;
   }
 
+  // Photos still uploading: Save stays disabled until they finish, so a half-uploaded photo can't be saved without.
+  var uploadsInFlight = 0;
+  function uploadsChanged(){ Object.keys(editors).forEach(function(k){ try { renderStatus(editors[k]); } catch (e) {} }); }
   function renderStatus(ed){
     var status = ed.root.querySelector('[data-role="status"]'), save = ed.root.querySelector('[data-role="save"]');
     if(!status || !save) return;
@@ -2615,7 +2632,7 @@
     else if(ed.dirty){ cls += ' is-warn'; text = 'Unsaved changes'; }
     else { text = 'Saved'; }
     status.className = cls; status.textContent = text;
-    save.disabled = ed.readOnly || ed.busy || !ed.dirty || !!ed.loadError;
+    save.disabled = ed.readOnly || ed.busy || !ed.dirty || !!ed.loadError || uploadsInFlight > 0;
   }
 
   // ---- Blog posts ----
