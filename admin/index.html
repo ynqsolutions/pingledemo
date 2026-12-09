@@ -2363,13 +2363,10 @@
   }
   function uploadPhoto(file, folder, info){
     if(!IMAGE_EXT.test(file.name)) return Promise.reject(new Error('Choose a PNG, JPG, WEBP, or GIF image.'));
-    // JPG and PNG are shrunk before sending, so large camera originals are fine; the 8 MB cap applies to what is actually sent.
-    var inputMax = /\.(png|jpe?g)$/i.test(file.name) ? 40 * 1024 * 1024 : MAX_UPLOAD_BYTES;
-    if(file.size > inputMax) return Promise.reject(new Error('That image is over ' + Math.round(inputMax / 1048576) + ' MB. Please use a smaller file.'));
+    if(file.size > MAX_UPLOAD_BYTES) return Promise.reject(new Error('That image is over 8 MB. Please use a smaller file.'));
     var parts = safeFilename(file.name);
     return optimizeImage(file).then(function(opt){
       var src = opt || file;
-      if(src.size > MAX_UPLOAD_BYTES) throw new Error('That image is over 8 MB and could not be shrunk here. Please use a smaller file.');
       if(opt) parts = { base: parts.base, ext: '.webp' };
       if(info){ info.before = file.size; info.after = src.size; info.converted = !!opt; }
       return new Promise(function(resolve, reject){
