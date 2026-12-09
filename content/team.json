@@ -5,21 +5,25 @@
       "title": "Founding Partner",
       "email": "info@pinglelaw.com",
       "photo": "assets/uploads/corey-hs1-polaroid.png",
-      "bio": "Corey founded the firm to give employees the same level of representation employers use against them. He has recovered millions for California workers in wrongful termination, discrimination, and wage disputes."
+      "bio": "Corey founded the firm to give employees the same level of representation employers use against them. He has recovered millions for California workers in wrongful termination, discrimination, and wage disputes.",
+      "bio_es": "Corey fundó el bufete para darles a los empleados el mismo nivel de representación que los empleadores usan en su contra. Ha recuperado millones para trabajadores de California en casos de despido injustificado, discriminación y disputas salariales."
     },
     {
       "name": "Matthew Briggs",
       "title": "Partner",
       "email": "info@pinglelaw.com",
       "photo": "assets/uploads/matthew-hs1-polaroid.png",
-      "bio": "Matthew focuses on litigation strategy and case development, building the evidence and legal groundwork behind every client's claim from day one through resolution."
+      "bio": "Matthew focuses on litigation strategy and case development, building the evidence and legal groundwork behind every client's claim from day one through resolution.",
+      "bio_es": "Matthew se enfoca en la estrategia de litigio y el desarrollo de casos, construyendo la evidencia y los fundamentos legales detrás del reclamo de cada cliente desde el primer día hasta la resolución."
     },
     {
       "name": "Anna Pogosyan",
       "title": "Attorney",
       "email": "info@pinglelaw.com",
       "photo": "assets/uploads/anna-hs1-polaroid-20261209-1307.png",
-      "bio": "Anna works directly with clients from intake through resolution, making sure every question is answered and every detail of the case is handled with care."
+      "bio": "Anna works directly with clients from intake through resolution, making sure every question is answered and every detail of the case is handled with care.",
+      "bio_es": "Anna trabaja directamente con los clientes desde la admisión hasta la resolución, asegurándose de que se responda cada pregunta y de que cada detalle del caso se maneje con cuidado.",
+      "title_es": "Abogada"
     },
     {
       "name": "Nicolas Lindsay-Dial",
@@ -40,7 +44,8 @@
       "title": "Administrative Assistant",
       "email": "",
       "photo": "assets/uploads/leah-hs1-polaroid.png",
-      "bio": ""
+      "bio": "",
+      "title_es": "Asistente Administrativa"
     },
     {
       "name": "Lucy",

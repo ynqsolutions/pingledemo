@@ -1570,16 +1570,18 @@
       lists: [ { key: 'members', label: null, min: 0, max: null } ],
       fields: [
         { name: 'name', label: 'Name', type: 'text', required: true },
-        { name: 'title', label: 'Title', type: 'text', required: true, hint: 'e.g. Founding Partner, Attorney, Administrative Assistant' },
+        { name: 'title', label: 'Title', type: 'text', required: true, hint: 'e.g. Founding Partner, Attorney, Administrative Assistant. Titles with Attorney or Partner are listed under Attorneys; all others under Staff.' },
+        { name: 'title_es', label: 'Title in Spanish', type: 'text', required: false, hint: 'Optional, e.g. Abogada. Leave blank to translate common titles automatically.' },
         { name: 'email', label: 'Email', type: 'email', required: false, span: 2, hint: 'Leave blank to hide the email icon.' },
         { name: 'photo', label: 'Photo', type: 'photo', required: true, span: 2, folder: null, uploadFolder: 'assets/uploads' },
-        { name: 'bio', label: 'Bio', type: 'textarea', required: false, span: 2, hint: 'Leave blank to hide the flip-to-read-bio card.' }
+        { name: 'bio', label: 'Bio', type: 'textarea', required: false, span: 2, hint: 'Leave blank to hide the flip-to-read-bio card.' },
+        { name: 'bio_es', label: 'Bio in Spanish', type: 'textarea', required: false, span: 2, hint: 'Shown on the Spanish About page. Leave blank to show no bio there.' }
       ],
-      order: ['name', 'title', 'email', 'photo', 'bio'],
+      order: ['name', 'title', 'title_es', 'email', 'photo', 'bio', 'bio_es'],
       groups: [
-        { title: 'Person', note: 'Name and role as shown on the About page.', fields: ['name', 'title', 'email'] },
+        { title: 'Person', note: 'Name and role as shown on the About page.', fields: ['name', 'title', 'title_es', 'email'] },
         { title: 'Photo', note: 'The polaroid-style portrait.', fields: ['photo'] },
-        { title: 'Bio', note: 'Attorneys only - shown when the card flips.', fields: ['bio'] }
+        { title: 'Bio', note: 'Attorneys only - shown when the card flips.', fields: ['bio', 'bio_es'] }
       ],
       preview: 'team',
       compact: {

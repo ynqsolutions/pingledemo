@@ -34,6 +34,19 @@ ANNOUNCEMENT_JSON = "content/announcement.json"
 REVIEWS_JSON = "content/reviews.json"
 INSTAGRAM_JSON = "content/instagram.json"
 ABOUT_HTML = "about.html"
+ABOUT_ES_HTML = "about-es.html"
+
+# Anyone whose (English) title matches this is listed under Attorneys; everyone else under Staff.
+ATTORNEY_RE = re.compile(r"\b(attorney|partner|counsel|lawyer)\b", re.I)
+# Spanish titles used when a member has no "title_es" of their own.
+TITLES_ES = {
+    "founding partner": "Socio Fundador",
+    "partner": "Socio",
+    "attorney": "Abogado/a",
+    "intake specialist": "Especialista de Admisión",
+    "administrative assistant": "Asistente de Administración",
+    "marketing": "Mercadotecnia",
+}
 RESULTS_HTML = "results-and-testimonials.html"
 
 # Matches strictly between the CMS:*:START/END comment markers, not the
@@ -68,15 +81,44 @@ TICKER_ES = {
 BANNER_RE = re.compile(r'(<!-- CMS:BANNER:START -->\n)(.*?)(\n<!-- CMS:BANNER:END -->)', re.S)
 
 
-def render_team_card(member):
+def render_team(members, es=False):
+    """The About page team grid: attorneys first, then staff, each under its
+    own heading and in the order set in the admin."""
+    attorneys = [m for m in members if ATTORNEY_RE.search(m.get("title", ""))]
+    staff = [m for m in members if m not in attorneys]
+    blocks = []
+    for heading, group, kind in (("Abogados" if es else "Attorneys", attorneys, "is-attorney"),
+                                 ("Equipo de Apoyo" if es else "Staff", staff, "is-staff")):
+        if group:
+            blocks.append(f'      <h3 class="team-group-title">{heading}</h3>')
+            blocks.extend(render_team_card(m, es, kind) for m in group)
+    return blocks
+
+
+def render_team_card(member, es=False, kind=""):
     name = escape(member.get("name", ""))
-    title = escape(member.get("title", ""))
+    title = member.get("title", "")
+    if es:
+        title = member.get("title_es") or TITLES_ES.get(title.strip().lower(), title)
+    title = escape(title)
     photo = escape(member.get("photo", ""))
     email = member.get("email", "")
-    bio = member.get("bio", "")
+    bio = member.get("bio_es" if es else "bio", "")
+    flip_label = f"Voltear para leer la biografía de {name}" if es else f"Flip to read {name}'s attorney bio"
+    close_label = "Cerrar biografía" if es else "Close bio"
+    mail_label = f"Enviar correo a {name}" if es else f"Email {name}"
+    more_label = "Biografía del Abogado" if es else "Attorney Bio"
+    card = f"team-card {kind}".strip()
+
+    email_html = ""
+    if email:
+        email_html = f'''
+        <a href="mailto:{escape(email)}" class="team-card-email" aria-label="{mail_label}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </a>'''
 
     if not bio:
-        return f'''      <div class="team-card">
+        return f'''      <div class="{card}">
         <div class="polaroid-flip">
           <div class="polaroid-flip-inner">
             <div class="polaroid-face polaroid-front">
@@ -85,31 +127,24 @@ def render_team_card(member):
           </div>
         </div>
         <span class="team-card-title">{title}</span>
-        <span class="team-card-name">{name}</span>
+        <span class="team-card-name">{name}</span>{email_html}
       </div>'''
 
-    email_html = ""
-    if email:
-        email_html = f'''
-        <a href="mailto:{escape(email)}" class="team-card-email" aria-label="Email {name}">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
-        </a>'''
-
-    return f'''      <div class="team-card">
-        <div class="polaroid-flip" data-flippable tabindex="0" role="button" aria-label="Flip to read {name}'s attorney bio">
+    return f'''      <div class="{card}">
+        <div class="polaroid-flip" data-flippable tabindex="0" role="button" aria-label="{flip_label}">
           <div class="polaroid-flip-inner">
             <div class="polaroid-face polaroid-front">
               <img src="{photo}" alt="{name}, {title}" loading="lazy" decoding="async">
             </div>
             <div class="polaroid-face polaroid-back">
-              <button type="button" class="polaroid-close" data-flip-close aria-label="Close bio">&times;</button>
+              <button type="button" class="polaroid-close" data-flip-close aria-label="{close_label}">&times;</button>
               <p>{escape(bio)}</p>
             </div>
           </div>
         </div>
         <span class="team-card-title">{title}</span>
         <span class="team-card-name">{name}</span>{email_html}
-        <button type="button" class="team-card-readmore" data-flip-trigger>Attorney Bio</button>
+        <button type="button" class="team-card-readmore" data-flip-trigger>{more_label}</button>
       </div>'''
 
 
@@ -339,10 +374,10 @@ def main():
     with open(ANNOUNCEMENT_JSON, encoding="utf-8") as f:
         announcement = json.load(f)
 
-    team_cards = [render_team_card(m) for m in team]
     settlement_tiles = [render_settlement_tile(i) for i in settlements]
 
-    ok1 = inject(ABOUT_HTML, TEAM_GRID_RE, team_cards)
+    ok1 = inject(ABOUT_HTML, TEAM_GRID_RE, render_team(team))
+    inject(ABOUT_ES_HTML, TEAM_GRID_RE, render_team(team, es=True))
     ok2 = inject(RESULTS_HTML, SETTLEMENT_GRID_RE, settlement_tiles)
     banner_count = inject_banner_everywhere(announcement)
     ticker_count = inject_tickers(settlements)
