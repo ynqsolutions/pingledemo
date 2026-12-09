@@ -1,11 +1,19 @@
 {
   "messages_en": [
     {
+      "message": "✨ Happy Holidays ✨",
+      "link": "https://www.pinglelaw.com/schedule-consultation"
+    },
+    {
       "message": "Now Accepting Wrongful Termination Cases",
       "link": "case-review.html"
     }
   ],
   "messages_es": [
+    {
+      "message": "✨ ¡Felices fiestas! ✨",
+      "link": "https://www.pinglelaw.com/schedule-consultation"
+    },
     {
       "message": "Ahora Aceptamos Casos de Despido Injustificado",
       "link": "case-review-es.html"
