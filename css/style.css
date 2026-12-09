@@ -18,17 +18,18 @@
   --font-body:"Inter", sans-serif;
 
   --container: 1240px;
-  /* Left/right edge for the header and home hero. 32px up to ~2200px wide; on larger monitors it grows so the logo and hero text stay in a centered column instead of hugging the left screen edge. */
-  --edge-x: max(32px, calc((100vw - 2200px) / 2 + 32px));
+  /* Left edge for the header and home hero text. */
+  --edge-x: 32px;
   /* Right edge for the header: lines up with the right edge of the home hero video card (the card is centered in the right 45% of the screen and is at most 480px wide). */
   --edge-r: max(40px, calc(22.5% - 240px));
 }
 
 *{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; max-width:100%; }
+/* The page is capped at 1920px and centered; on wider monitors the sides show the navy that matches the header, footer and hero panel. */
+html{ scroll-behavior:smooth; max-width:100%; background:var(--navy-950); }
 body{
-  margin:0;
-  max-width:100%;
+  margin:0 auto;
+  max-width:min(100%, 1920px);
   overflow-x:hidden;
   background:var(--paper);
   color:var(--ink);
@@ -401,6 +402,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   font-size:clamp(28px, 4.4vw, 62px);
   line-height:0.86;
 }
+/* At the 1920px page cap the hero text column is a little narrower than the 62px headline needs, so trim it to keep the first line unbroken. */
+@media (min-width:1900px){ .hero-copy h1.hero-h1-big{ font-size:57px; } }
 .hero-copy h1 em{
   font-style:italic;
   color:var(--gold-500);
