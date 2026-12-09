@@ -386,7 +386,7 @@ def main():
     with open(INSTAGRAM_JSON, encoding="utf-8") as f:
         insta_count = inject_instagram(json.load(f))
 
-    print(f"generate_cms_sections.py: wrote {len(team_cards)} team card(s) into {ABOUT_HTML}" if ok1 else "")
+    print(f"generate_cms_sections.py: wrote {len(team)} team card(s) into {ABOUT_HTML}" if ok1 else "")
     print(f"generate_cms_sections.py: wrote {len(settlement_tiles)} settlement tile(s) into {RESULTS_HTML}" if ok2 else "")
     print(f"generate_cms_sections.py: wrote promo banner into {banner_count} page(s)")
     print(f"generate_cms_sections.py: wrote results ticker into {ticker_count} page(s)")
