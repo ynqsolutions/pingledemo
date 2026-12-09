@@ -3,63 +3,74 @@
     {
       "name": "Corey A. Pingle",
       "title": "Founding Partner",
+      "title_es": "",
       "email": "info@pinglelaw.com",
-      "photo": "assets/uploads/corey-hs1-polaroid.webp",
+      "photo": "assets/uploads/corey-hs1-polaroid.png",
       "bio": "Corey founded the firm to give employees the same level of representation employers use against them. He has recovered millions for California workers in wrongful termination, discrimination, and wage disputes.",
-      "bio_es": "Corey fundó el bufete para darles a los empleados el mismo nivel de representación que los empleadores usan en su contra. Ha recuperado millones para trabajadores de California en casos de despido injustificado, discriminación y disputas salariales."
+      "bio_es": ""
     },
     {
       "name": "Matthew Briggs",
       "title": "Partner",
+      "title_es": "",
       "email": "info@pinglelaw.com",
-      "photo": "assets/uploads/matthew-hs1-polaroid.webp",
+      "photo": "assets/uploads/matthew-hs1-polaroid.png",
       "bio": "Matthew focuses on litigation strategy and case development, building the evidence and legal groundwork behind every client's claim from day one through resolution.",
-      "bio_es": "Matthew se enfoca en la estrategia de litigio y el desarrollo de casos, construyendo la evidencia y los fundamentos legales detrás del reclamo de cada cliente desde el primer día hasta la resolución."
+      "bio_es": ""
     },
     {
       "name": "Anna Pogosyan",
       "title": "Attorney",
+      "title_es": "",
       "email": "info@pinglelaw.com",
-      "photo": "assets/uploads/anna-pogosyan-polaroid.webp",
+      "photo": "assets/uploads/anna-hs1-polaroid-20261209-1352.png",
       "bio": "Anna works directly with clients from intake through resolution, making sure every question is answered and every detail of the case is handled with care.",
-      "bio_es": "Anna trabaja directamente con los clientes desde la admisión hasta la resolución, asegurándose de que se responda cada pregunta y de que cada detalle del caso se maneje con cuidado.",
-      "title_es": "Abogada"
+      "bio_es": ""
     },
     {
       "name": "Nicolas Lindsay-Dial",
       "title": "Attorney",
+      "title_es": "",
       "email": "",
-      "photo": "assets/uploads/nicolas-hs1-polaroid.webp",
-      "bio": ""
+      "photo": "assets/uploads/nicolas-hs1-polaroid.png",
+      "bio": "",
+      "bio_es": ""
     },
     {
       "name": "Mary",
       "title": "Intake Specialist",
+      "title_es": "",
       "email": "",
-      "photo": "assets/uploads/mary-hs1-polaroid.webp",
-      "bio": ""
+      "photo": "assets/uploads/mary-hs1-polaroid.png",
+      "bio": "",
+      "bio_es": ""
     },
     {
       "name": "Leah",
       "title": "Administrative Assistant",
+      "title_es": "",
       "email": "",
-      "photo": "assets/uploads/leah-hs1-polaroid.webp",
+      "photo": "assets/uploads/leah-hs1-polaroid.png",
       "bio": "",
-      "title_es": "Asistente Administrativa"
+      "bio_es": ""
     },
     {
       "name": "Lucy",
       "title": "Administrative Assistant",
+      "title_es": "",
       "email": "",
-      "photo": "assets/uploads/lucy-hs1-polaroid.webp",
-      "bio": ""
+      "photo": "assets/uploads/lucy-hs1-polaroid.png",
+      "bio": "",
+      "bio_es": ""
     },
     {
       "name": "Daniel",
       "title": "Marketing",
+      "title_es": "",
       "email": "",
-      "photo": "assets/uploads/daniel-hs1-polaroid.webp",
-      "bio": ""
+      "photo": "assets/uploads/daniel-hs1-polaroid.png",
+      "bio": "",
+      "bio_es": ""
     }
   ]
 }
