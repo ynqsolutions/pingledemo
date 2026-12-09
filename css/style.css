@@ -18,8 +18,8 @@
   --font-body:"Inter", sans-serif;
 
   --container: 1240px;
-  /* Left/right edge for the header and home hero. 32px up to ~2200px wide; on larger monitors it grows so the logo and hero text stay in a centered column instead of hugging the left screen edge. */
-  --edge-x: max(32px, calc((100vw - 2200px) / 2 + 32px));
+  /* Left edge for the header and home hero text. */
+  --edge-x: 32px;
   /* Right edge for the header: lines up with the right edge of the home hero video card (the card is centered in the right 45% of the screen and is at most 480px wide). */
   --edge-r: max(40px, calc(22.5% - 240px));
 }
@@ -489,6 +489,25 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   align-items:center;
   justify-content:center;
   padding:40px 40px 56px;
+}
+/* Wide monitors: the header and home hero are held to the same 1440px-wide
+   composition as a standard desktop (logo, hero text and video card keep
+   their usual spacing). Beyond 1440px the paper and navy backgrounds simply
+   extend outward behind it. Nothing here applies at 1440px and below. */
+@media (min-width:1441px){
+  :root{
+    --edge-x: calc((100% - 1440px) / 2 + 32px);
+    --edge-r: calc((100% - 1440px) / 2 + 84px);
+  }
+  .hero{ background:linear-gradient(90deg, var(--paper) calc(50% + 72px), var(--navy-950) calc(50% + 72px)); }
+  .hero::after{
+    content:""; position:absolute; top:0; bottom:0; left:calc(50% + 72px); right:0; z-index:0; pointer-events:none;
+    background:repeating-linear-gradient(115deg, rgba(179,138,60,0.14) 0 2px, transparent 2px 46px);
+  }
+  .hero-grid{ max-width:1440px; margin:0 auto; }
+  .hero-copy{ padding-left:32px; }
+  .hero-media-form{ background:transparent; }
+  .hero-media-form::before{ display:none; }
 }
 .hero-media-form::before{
   background:
@@ -1033,11 +1052,11 @@ section{ padding:96px 0; }
    loop. Repeating within each half (not just doubling the bare 4-badge
    set) keeps the track wider than any real viewport, so there's never
    a gap where the strip runs out of content before the loop wraps. */
-/* On monitors wider than 1920px the two scrolling strips (settlement ticker
-   and vendor badges) fade out toward the edges so they read as a centered
-   1920px strip instead of running across the whole screen. */
+/* On monitors wider than 1920px the vendor badge strip fades out toward the
+   edges so it reads as a centered 1920px strip instead of running across
+   the whole screen. (The blue settlement ticker stays solid.) */
 @media (min-width:1921px){
-  .ticker-bar, .badge-slider{
+  .badge-slider{
     -webkit-mask-image:linear-gradient(to right, transparent calc(50% - 1100px), black calc(50% - 960px), black calc(50% + 960px), transparent calc(50% + 1100px));
     mask-image:linear-gradient(to right, transparent calc(50% - 1100px), black calc(50% - 960px), black calc(50% + 960px), transparent calc(50% + 1100px));
   }
