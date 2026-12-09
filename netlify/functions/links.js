@@ -53,7 +53,7 @@ async function readClicks(store, keys){
 export default async (req) => {
   if(!(await verifyUser(req))) return json({ error: 'Sign in required.' }, 401);
   const url = new URL(req.url);
-  const store = getStore('short-links');
+  const store = getStore({ name: 'short-links', consistency: 'strong' });
   const code = (url.searchParams.get('code') || '').toLowerCase();
 
   if(req.method === 'GET'){

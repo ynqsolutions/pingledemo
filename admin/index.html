@@ -5021,6 +5021,7 @@
   function openLinks(sub){
     SL.code = sub ? sub.toLowerCase() : ''; SL.detail = null;
     if(SL.code){ SL.busy = true; renderLinks(); slApi('GET', '?code=' + encodeURIComponent(SL.code)).then(function(d){ SL.detail = d; }).catch(function(e){ SL.error = e.message; }).then(function(){ SL.busy = false; renderLinks(); }); return; }
+    if(SL.loaded){ renderLinks(); return; }
     SL.busy = true; SL.error = ''; renderLinks();
     slApi('GET').then(function(d){ SL.list = d.links || []; SL.loaded = true; }).catch(function(e){ SL.error = e.message; }).then(function(){ SL.busy = false; renderLinks(); });
   }
@@ -5057,7 +5058,7 @@
     btn.addEventListener('click', function(){
       err.textContent = ''; btn.disabled = true;
       slApi('POST', '', { code: codeIn.value, url: urlIn.value, label: labelIn.value, disabled: off.checked, editing: !!existing })
-        .then(function(d){ toast(existing ? 'Saved.' : 'Created ' + slUrl(d.link.code)); SL.loaded = false; if(existing) openLinks(existing.code); else { openLinks(''); } })
+        .then(function(d){ toast(existing ? 'Saved.' : 'Created ' + slUrl(d.link.code)); if(existing){ SL.loaded = false; openLinks(existing.code); } else { SL.list = SL.list.filter(function(x){ return x.code !== d.link.code; }); SL.list.push(Object.assign({ keyCount: 0, lastKey: '' }, d.link)); SL.loaded = true; SL.error = ''; renderLinks(); } })
         .catch(function(e){ err.textContent = e.message; btn.disabled = false; });
     });
     var f = function(label, input, hint){ return el('div', { class: 'field' }, [ el('label', { text: label }), input, hint ? el('span', { class: 'field-hint', text: hint }) : null ]); };
@@ -5122,7 +5123,7 @@
       el('button', { type: 'button', class: 'btn btn-primary', text: 'Copy link', onclick: function(){ slCopy(slUrl(link.code)); } }),
       el('button', { type: 'button', class: 'btn btn-danger', text: 'Delete', onclick: function(){
         if(!confirm('Delete /go/' + link.code + ' and all of its click history? The link will stop working.')) return;
-        slApi('DELETE', '?code=' + encodeURIComponent(link.code)).then(function(){ toast('Deleted.'); location.hash = '#links'; SL.loaded = false; }).catch(function(e){ toast(e.message, true); });
+        slApi('DELETE', '?code=' + encodeURIComponent(link.code)).then(function(){ toast('Deleted.'); SL.list = SL.list.filter(function(x){ return x.code !== link.code; }); location.hash = '#links'; }).catch(function(e){ toast(e.message, true); });
       } })
     ]);
     root.appendChild(actions);

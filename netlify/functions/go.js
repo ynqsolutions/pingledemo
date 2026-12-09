@@ -48,7 +48,7 @@ export default async (req, context) => {
   const home = new Response(null, { status: 302, headers: { location: '/', 'cache-control': 'no-store' } });
   if(!code || !/^[a-z0-9][a-z0-9_-]{0,40}$/.test(code)) return home;
 
-  const store = getStore('short-links');
+  const store = getStore({ name: 'short-links', consistency: 'strong' });
   const link = await store.get('link/' + code, { type: 'json' }).catch(() => null);
   if(!link || link.disabled || !link.url) return home;
 
