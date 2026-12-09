@@ -1200,28 +1200,33 @@ document.querySelectorAll('.footer-newsletter').forEach(form => {
   });
 });
 
-// Contact page form: same pattern as the newsletter form above.
+// Contact page forms (English and Spanish): same pattern as the newsletter form
+// above. Only a submission the server accepted is reported to Google Analytics
+// as contact_us (imported into Google Ads as a conversion). No form contents are sent.
 (function(){
-  const form = document.querySelector('form[name="contact"]');
+  const form = document.querySelector('form[name="contact"], form[name="contact-es"]');
   if(!form) return;
+  const es = form.getAttribute('name') === 'contact-es';
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const status = form.querySelector('.contact-form-status');
     const submitBtn = form.querySelector('button[type="submit"]');
     const data = Object.fromEntries(new FormData(form).entries());
     if(submitBtn) submitBtn.setAttribute('disabled', 'true');
-    if(status) status.textContent = 'Sending...';
+    if(status) status.textContent = es ? 'Enviando...' : 'Sending...';
     fetch('/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: encodeFormData(data)
     })
-      .then(() => {
-        if(status) status.textContent = 'Thanks, your message has been sent.';
+      .then((res) => {
+        if(!res.ok) throw new Error('status ' + res.status);
+        if(typeof gtag === 'function' && !data['contact-bot-field']) gtag('event', 'contact_us');
+        if(status) status.textContent = es ? 'Gracias, su mensaje ha sido enviado.' : 'Thanks, your message has been sent.';
         form.reset();
       })
       .catch(() => {
-        if(status) status.textContent = 'Something went wrong. Please try again or call us directly.';
+        if(status) status.textContent = es ? 'Algo salió mal. Inténtelo de nuevo o llámenos.' : 'Something went wrong. Please try again or call us directly.';
       })
       .finally(() => {
         if(submitBtn) submitBtn.removeAttribute('disabled');
