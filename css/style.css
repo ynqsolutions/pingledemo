@@ -6211,3 +6211,6 @@ p.article-published{ margin-top:10px; font-size:12px !important; line-height:1.4
 .hero-media-form.hero-fit #homeHeroVideoCard{ margin-top:0; }
 /* Shorter phone frames crop mostly from the top, so the captions stay above the buttons. */
 .hero-media-form.hero-fit .video-frame video{ object-position:50% 68%; }
+/* Set by js/main.js on desktop, where the video card is sized to end level with the rating row. */
+.hero-media-form.hero-wide{ align-items:flex-start; padding:32px 32px 0; }
+.hero-media-form.hero-wide .video-card{ transform:none; animation:none; }

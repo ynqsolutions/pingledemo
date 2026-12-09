@@ -1784,3 +1784,47 @@ document.querySelectorAll('.insta-grid').forEach(row => {
   // Height alone changes as a phone's toolbar slides away; refit only when the width does, so the video doesn't jump while scrolling.
   window.addEventListener('resize', () => { if(window.innerWidth !== lastWidth) fit(); });
 })();
+
+// Desktop (two-column hero): widen the video card and end it level with the bottom of the star rating / guarantee row.
+(function(){
+  const frame = document.getElementById('heroVideoFrame');
+  const grid = frame && frame.closest('.hero-grid');
+  const trust = grid && grid.querySelector('.hero-copy .hero-trust');
+  const media = frame && frame.closest('.hero-media-form');
+  const card = frame && frame.closest('.video-card');
+  const video = frame && frame.querySelector('video');
+  if(!trust || !media || !card || !video) return;
+  const header = document.querySelector('.header-inner');
+  const twoColumns = window.matchMedia('(min-width:1081px)');
+  function fit(){
+    media.classList.remove('hero-wide');
+    grid.style.minHeight = card.style.maxWidth = video.style.objectPosition = '';
+    if(header) header.style.paddingRight = '';
+    if(!twoColumns.matches) { if(!media.classList.contains('hero-fit')) frame.style.height = frame.style.aspectRatio = frame.style.maxHeight = ''; return; }
+    frame.style.height = frame.style.aspectRatio = frame.style.maxHeight = '';
+    // Keep the row as tall as it already is, so the text column doesn't move when the card gets shorter.
+    grid.style.minHeight = grid.offsetHeight + 'px';
+    media.classList.add('hero-wide');
+    const around = card.offsetHeight - frame.offsetHeight;
+    const height = Math.round(trust.getBoundingClientRect().bottom - card.getBoundingClientRect().top - around);
+    if(height < 360) return;
+    const side = card.offsetWidth - frame.offsetWidth;
+    const style = getComputedStyle(media);
+    const room = media.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    // No wider than the footage can go without cutting off the presenter's head or the captions.
+    const width = Math.min(room, Math.round(height * 0.88) + side);
+    card.style.maxWidth = width + 'px';
+    frame.style.aspectRatio = 'auto';
+    frame.style.maxHeight = 'none';
+    frame.style.height = height + 'px';
+    const footage = (width - side) * 16 / 9;
+    if(footage > height) video.style.objectPosition = '50% ' + Math.min(100, Math.round(footage * 0.16 / (footage - height) * 100)) + '%';
+    // The language toggle and phone number end where the video card ends.
+    const phone = header && header.querySelector('.header-phone');
+    if(phone && phone.offsetParent) header.style.paddingRight = Math.max(16, document.documentElement.clientWidth - card.getBoundingClientRect().right) + 'px';
+  }
+  fit();
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
