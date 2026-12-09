@@ -27,6 +27,10 @@ All indexable pages use the same footer (firm blurb + newsletter form, Contact +
 
 Write and build every blog post per `BLOG-STYLE-GUIDE.md` (voice, structure, Spanish twin, Resources card, review checklist).
 
+## AI-generated media
+
+The hero video presenter and the blog audio voice are AI-generated. Keep the visible notices (`.ai-label` on every page with the hero video, "(AI voice)" on the audio player) and the "Images, Video, Audio, and Artificial Intelligence" section of both disclaimer pages. Any new AI-generated person or voice needs the same kind of notice next to it (California B&P 17610, effective January 1, 2027).
+
 ## New pages checklist
 
 Whenever you add a page (any new `.html` file), update everything that lists pages, in the same change:

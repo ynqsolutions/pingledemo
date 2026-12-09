@@ -60,7 +60,7 @@ TEXT = {
     "en": {
         "group": "Audio version of this article",
         "kicker": "Prefer to listen?",
-        "play": "Play the audio version",
+        "play": "Play the audio version (AI voice)",
         "voice_note": "The audio version of this article uses an AI-generated voice.",
         "more": "Related audio",
         "summary": "In short.",
@@ -69,7 +69,7 @@ TEXT = {
     "es": {
         "group": "Versión en audio de este artículo",
         "kicker": "¿Prefiere escuchar?",
-        "play": "Reproducir versión en audio",
+        "play": "Reproducir versión en audio (voz de IA)",
         "voice_note": "La versi\u00f3n en audio de este art\u00edculo usa una voz generada por IA.",
         "more": "Audio relacionado",
         "summary": "En resumen.",
