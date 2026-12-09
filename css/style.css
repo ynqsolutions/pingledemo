@@ -2111,12 +2111,11 @@ html.answerly-hidden iframe[placement]{ display:none !important; }
   width:344px;
   text-align:center;
 }
-/* About page team, grouped: attorneys first, then staff on slightly smaller cards. */
+/* About page team, grouped: attorneys first, then staff. Same card size on desktop; staff are two per row on phones. */
 .team-group-title{ flex-basis:100%; margin:20px 0 0; text-align:center; font-family:var(--font-cond); font-size:15px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-500); }
 .team-group-title:first-of-type{ margin-top:0; }
 @media (min-width:1001px){
-  .team-card.is-attorney{ width:268px; }
-  .team-card.is-staff{ width:224px; }
+  .team-card.is-attorney, .team-card.is-staff{ width:268px; }
 }
 @media (max-width:680px){
   .team-card.is-staff{ width:calc(50% - 12px); }
