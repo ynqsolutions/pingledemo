@@ -4,42 +4,56 @@
       "name": "Corey A. Pingle",
       "title": "Founding Partner",
       "email": "info@pinglelaw.com",
-      "photo": "assets/Corey_Polaroid2.jpg",
+      "photo": "assets/uploads/corey-hs1-polaroid.png",
       "bio": "Corey founded the firm to give employees the same level of representation employers use against them. He has recovered millions for California workers in wrongful termination, discrimination, and wage disputes."
     },
     {
       "name": "Matthew Briggs",
       "title": "Partner",
       "email": "info@pinglelaw.com",
-      "photo": "assets/Matthew_Polaroid.jpg",
+      "photo": "assets/uploads/matthew-hs1-polaroid.png",
       "bio": "Matthew focuses on litigation strategy and case development, building the evidence and legal groundwork behind every client's claim from day one through resolution."
     },
     {
       "name": "Anna Pogosyan",
       "title": "Attorney",
       "email": "info@pinglelaw.com",
-      "photo": "assets/uploads/anna-hs1-polaroid.png",
+      "photo": "assets/uploads/anna-hs1-polaroid-20261209-1307.png",
       "bio": "Anna works directly with clients from intake through resolution, making sure every question is answered and every detail of the case is handled with care."
+    },
+    {
+      "name": "Nicolas Lindsay-Dial",
+      "title": "Attorney",
+      "email": "",
+      "photo": "assets/uploads/nicolas-hs1-polaroid.png",
+      "bio": ""
     },
     {
       "name": "Mary",
       "title": "Intake Specialist",
       "email": "",
-      "photo": "assets/uploads/mary-polaroid-rl.jpeg",
+      "photo": "assets/uploads/mary-hs1-polaroid.png",
       "bio": ""
     },
     {
       "name": "Leah",
       "title": "Administrative Assistant",
       "email": "",
-      "photo": "assets/uploads/polaroid-leah-rl.jpeg",
+      "photo": "assets/uploads/leah-hs1-polaroid.png",
       "bio": ""
     },
     {
       "name": "Lucy",
       "title": "Administrative Assistant",
       "email": "",
-      "photo": "assets/uploads/lucy-polaroid.jpeg",
+      "photo": "assets/uploads/lucy-hs1-polaroid.png",
+      "bio": ""
+    },
+    {
+      "name": "Daniel",
+      "title": "Marketing",
+      "email": "",
+      "photo": "assets/uploads/daniel-hs1-polaroid.png",
       "bio": ""
     }
   ]
