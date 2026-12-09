@@ -18,6 +18,8 @@
   --font-body:"Inter", sans-serif;
 
   --container: 1240px;
+  /* Left/right edge for the header and home hero. 32px up to ~2200px wide; on larger monitors it grows so the logo and hero text stay in a centered column instead of hugging the left screen edge. */
+  --edge-x: max(32px, calc((100vw - 2200px) / 2 + 32px));
 }
 
 *{ box-sizing:border-box; }
@@ -208,7 +210,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .header-inner{
   max-width:none;
   display:flex; align-items:center; justify-content:space-between;
-  gap:20px; padding:14px 32px;
+  gap:20px; padding:14px var(--edge-x, 32px);
 }
 .logo{
   font-family:var(--font-cond);
@@ -378,7 +380,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .hero-copy{
   display:flex; flex-direction:column; justify-content:center;
-  padding:64px 56px 64px 32px;
+  padding:64px 56px 64px var(--edge-x, 32px);
   position:relative;
   z-index:2;
   min-width:0;
