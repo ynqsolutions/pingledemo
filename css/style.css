@@ -596,9 +596,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 /* Required notice that the presenter is AI-generated; stays on screen over the video and its poster. */
 .ai-label{
-  position:absolute; left:10px; bottom:12px; max-width:calc(100% - 100px); z-index:4; margin:0;
-  padding:2px 6px; border-radius:5px; background:rgba(10,15,30,0.45); color:rgba(255,255,255,0.85);
-  font-size:9px; line-height:1.35; pointer-events:none;
+  position:absolute; left:10px; bottom:8px; max-width:calc(100% - 100px); z-index:4; margin:0;
+  padding:1px 5px; border-radius:5px; background:rgba(10,15,30,0.45); color:rgba(255,255,255,0.85);
+  font-size:8px; line-height:1.35; pointer-events:none;
 }
 .hero-video-controls{
   position:absolute;
@@ -6210,7 +6210,8 @@ p.article-published{ margin-top:10px; font-size:12px !important; line-height:1.4
 .hero-media-form.hero-fit .video-card{ margin-top:0; }
 .hero-media-form.hero-fit #homeHeroVideoCard{ margin-top:0; }
 /* Shorter phone frames crop mostly from the top, so the captions stay above the buttons. */
-.hero-media-form.hero-fit .video-frame video{ object-position:50% 68%; }
+.hero-media-form.hero-fit .video-frame video,
+.hero-media-form.hero-wide .video-frame video{ object-position:50% 55%; }
 /* Set by js/main.js on desktop, where the video card is sized to end level with the rating row. */
 .hero-media-form.hero-wide{ align-items:flex-start; padding-left:32px; padding-right:32px; }
 /* One text block with even gaps, centred beside the video card. */

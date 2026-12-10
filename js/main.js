@@ -1811,7 +1811,7 @@ document.querySelectorAll('.insta-grid').forEach(row => {
   function fit(){
     media.classList.remove('hero-wide');
     copy.classList.remove('hero-wide-copy');
-    grid.style.minHeight = card.style.maxWidth = video.style.objectPosition = '';
+    grid.style.minHeight = card.style.maxWidth = '';
     copy.style.paddingTop = copy.style.paddingBottom = media.style.paddingTop = media.style.paddingBottom = '';
     if(header) header.style.paddingRight = '';
     if(!media.classList.contains('hero-fit')) frame.style.height = frame.style.aspectRatio = frame.style.maxHeight = '';
@@ -1838,8 +1838,6 @@ document.querySelectorAll('.insta-grid').forEach(row => {
     const width = Math.min(room, Math.round(height * 0.88) + side);
     card.style.maxWidth = width + 'px';
     frame.style.height = height + 'px';
-    const footage = (width - side) * 16 / 9;
-    if(footage > height) video.style.objectPosition = '50% ' + Math.min(100, Math.round(footage * 0.16 / (footage - height) * 100)) + '%';
     // The language toggle and phone number end where the video card ends.
     const phone = header && header.querySelector('.header-phone');
     if(phone && phone.offsetParent) header.style.paddingRight = Math.max(16, document.documentElement.clientWidth - card.getBoundingClientRect().right) + 'px';
