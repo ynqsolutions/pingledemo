@@ -1309,6 +1309,8 @@ document.querySelectorAll('.footer-newsletter').forEach(form => {
   });
   video.addEventListener('play', paint);
   video.addEventListener('pause', paint);
+  // Once through only: scrolling, tapping or the sound button must not restart it. The play button does.
+  video.addEventListener('ended', function(){ userPaused = true; });
   ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'].forEach(function(type){
     video.addEventListener(type, tryPlay);
   });
