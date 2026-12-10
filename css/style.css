@@ -958,48 +958,8 @@ section{ padding:96px 0; }
   overflow:hidden;
   padding:56px 0;
 }
-.steps-connector{
-  position:relative;
-  height:32px;
-  margin-top:44px;
-}
-.steps-connector-line{
-  position:absolute;
-  top:0; left:10%; right:10%;
-  height:2px;
-  background:var(--gold-500);
-  opacity:0.5;
-}
-.steps-connector-branch{
-  position:absolute;
-  top:0;
-  width:2px;
-  height:32px;
-  background:var(--gold-500);
-  opacity:0.5;
-  transform:translateX(-50%);
-}
-.steps-connector-branch::before{
-  content:"";
-  position:absolute;
-  top:-3px; left:50%;
-  width:8px; height:8px;
-  border-radius:50%;
-  background:var(--gold-500);
-  transform:translateX(-50%);
-}
-.steps-connector-branch::after{
-  content:"";
-  position:absolute;
-  bottom:-3px; left:50%;
-  width:6px; height:6px;
-  border-radius:50%;
-  background:var(--gold-500);
-  transform:translateX(-50%);
-}
-
 .steps-grid{
-  margin-top:0;
+  margin-top:44px;
   display:grid;
   grid-template-columns:repeat(5, minmax(0, 1fr));
   gap:20px;
@@ -1038,8 +998,7 @@ section{ padding:96px 0; }
 }
 
 @media (max-width: 1000px){
-  .steps-connector{ display:none; }
-  .steps-grid{ grid-template-columns:repeat(3, minmax(0, 1fr)); margin-top:44px; }
+  .steps-grid{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 620px){
   .steps-grid{ grid-template-columns:1fr; }
@@ -2140,10 +2099,10 @@ html.answerly-hidden iframe[placement]{ display:none !important; }
 @media (min-width:1001px){
   .team-card.is-attorney, .team-card.is-staff{ width:268px; }
 }
-/* Staff cards: a white frame like the attorneys' polaroids, with an initial on a navy band. Same type and email button as above. */
+/* Staff cards: a white frame like the attorneys' polaroids, with an initial on a soft tan band. Same type and email button as above. */
 .team-card.is-staff{ align-self:stretch; background:var(--white); border-radius:4px; box-shadow:0 8px 20px rgba(10,15,39,0.12); padding:10px 10px 20px; }
-.staff-band{ align-self:stretch; height:62px; margin-bottom:34px; background:var(--navy-950); position:relative; }
-.staff-initial{ position:absolute; left:50%; top:28px; transform:translateX(-50%); width:66px; height:66px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--paper); border:3px solid var(--white); font-family:var(--font-display); font-weight:600; font-size:28px; color:var(--navy-950); }
+.staff-band{ align-self:stretch; height:62px; margin-bottom:34px; background:var(--paper-dim); position:relative; }
+.staff-initial{ position:absolute; left:50%; top:28px; transform:translateX(-50%); width:66px; height:66px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--white); border:2px solid var(--paper-line); font-family:var(--font-display); font-weight:600; font-size:28px; color:var(--navy-950); }
 .team-card.is-staff .team-card-title{ margin-top:12px; padding:0 4px; }
 .team-card.is-staff .team-card-email{ margin-top:auto; }
 .team-card.is-staff .team-card-name{ margin-bottom:12px; }
@@ -2515,6 +2474,11 @@ html.answerly-hidden iframe[placement]{ display:none !important; }
   letter-spacing:0;
   text-transform:none;
   color:var(--ink-soft);
+  white-space:nowrap; /* two lines per address: street, then city */
+}
+/* Narrow two-column page: one list column, so the address lines have room. */
+@media (min-width:901px) and (max-width:1240px){
+  .service-area-list{ grid-template-columns:1fr; }
 }
 .service-area-list li::before{
   content:"";

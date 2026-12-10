@@ -98,7 +98,7 @@ def render_team(members, es=False):
 
 
 def render_staff_card(member, es=False, kind="is-staff"):
-    """Staff get an initial on a navy band instead of a photo."""
+    """Staff get an initial on a tan band instead of a photo."""
     raw_name = member.get("name", "").strip()
     name = escape(raw_name)
     title = member.get("title", "")
