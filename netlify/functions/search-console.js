@@ -1,7 +1,7 @@
 // Admin only: Google Search Console numbers for the Website Stats page, using
 // the same service account as the sitemap button (google-sitemap.js).
 //   GET ?from=YYYY-MM-DD&to=YYYY-MM-DD
-import { accessToken } from './google-sitemap.js';
+import { accessToken, seen } from './google-sitemap.js';
 
 async function verifyUser(req){
   const auth = req.headers.get('authorization');
@@ -17,7 +17,7 @@ export default async (req) => {
   const q = new URL(req.url).searchParams, from = q.get('from') || '', to = q.get('to') || '';
   if(!/^\d{4}-\d{2}-\d{2}$/.test(from) || !/^\d{4}-\d{2}-\d{2}$/.test(to)) return Response.json({ error: 'Missing dates.' }, { status: 400 });
   const raw = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
-  if(!raw) return Response.json({ configured: false });
+  if(!raw) return Response.json({ configured: false, error: 'The live site can’t see GOOGLE_SERVICE_ACCOUNT_JSON. ' + seen() });
   try {
     const token = await accessToken(JSON.parse(raw));
     const sites = process.env.GSC_SITE_URL ? [process.env.GSC_SITE_URL] : ['sc-domain:pinglelaw.com', 'https://www.pinglelaw.com/', 'https://pinglelaw.com/'];

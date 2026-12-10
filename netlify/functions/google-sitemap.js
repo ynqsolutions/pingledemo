@@ -21,6 +21,9 @@ async function verifyUser(req){
 
 const b64 = v => Buffer.from(typeof v === 'string' ? v : JSON.stringify(v)).toString('base64url');
 
+// Names only, never values: helps spot a misspelled variable or an empty one.
+export const seen = () => 'Google-related settings it can see: ' + (Object.keys(process.env).filter(k => /google|gsc|service_account/i.test(k)).map(k => '“' + k + '”' + (process.env[k] ? '' : ' (empty)')).join(', ') || 'none') + '.';
+
 export async function accessToken(sa){
   const now = Math.floor(Date.now() / 1000);
   const head = b64({ alg: 'RS256', typ: 'JWT' });
@@ -44,7 +47,7 @@ export default async (req) => {
   const configured = !!raw;
   if(req.method !== 'POST') return Response.json({ last, configured }, { headers: { 'cache-control': 'no-store' } });
 
-  if(!configured) return Response.json({ error: 'Not set up yet. Add GOOGLE_SERVICE_ACCOUNT_JSON in Netlify and make that service account an Owner in Search Console.', configured }, { status: 503 });
+  if(!configured) return Response.json({ error: 'The live site can’t see GOOGLE_SERVICE_ACCOUNT_JSON. ' + seen() + ' Add it in this site’s Netlify environment variables, then redeploy.', configured }, { status: 503 });
   if(last && last.ok && Date.now() - new Date(last.time).getTime() < COOLDOWN_MS){
     const wait = Math.ceil((COOLDOWN_MS - (Date.now() - new Date(last.time).getTime())) / 60000);
     return Response.json({ error: 'Sent recently. Try again in about ' + wait + ' minute' + (wait === 1 ? '' : 's') + '.', last, configured }, { status: 429 });

@@ -3820,7 +3820,7 @@
       el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;' }, [ gOpen, gBtn ])
     ]));
     gCard.appendChild(gStatus);
-    gCard.appendChild(el('p', { class: 'in-note', text: 'One-time setup: create a Google Cloud service account, enable the Search Console API, add the account’s email as an Owner of pinglelaw.com in Search Console, then save its JSON key in Netlify as GOOGLE_SERVICE_ACCOUNT_JSON. Can be sent once every 30 minutes.' }));
+    gCard.appendChild(el('p', { class: 'in-note', text: 'One-time setup: create a Google Cloud service account, enable the Search Console API, add the account’s email as an Owner of pinglelaw.com in Search Console, then save its JSON key in Netlify as GOOGLE_SERVICE_ACCOUNT_JSON and redeploy. Can be sent once every 30 minutes.' }));
     root.appendChild(gCard);
 
     return (wsCard = root);
