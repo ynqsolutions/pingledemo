@@ -89,10 +89,36 @@ def render_team(members, es=False):
     blocks = []
     for heading, group, kind in (("Abogados" if es else "Attorneys", attorneys, "is-attorney"),
                                  ("Equipo de Apoyo" if es else "Staff", staff, "is-staff")):
-        if group:
-            blocks.append(f'      <h3 class="team-group-title">{heading}</h3>')
+        if not group:
+            continue
+        blocks.append(f'      <h3 class="team-group-title">{heading}</h3>')
+        if kind == "is-staff":
+            # Staff are a plain list (name, dotted line, title, email), no photos.
+            rows = "\n".join(render_staff_row(m, es) for m in group)
+            blocks.append(f'      <div class="staff-list">\n{rows}\n      </div>')
+        else:
             blocks.extend(render_team_card(m, es, kind) for m in group)
     return blocks
+
+
+def render_staff_row(member, es=False):
+    name = escape(member.get("name", ""))
+    title = member.get("title", "")
+    if es:
+        title = member.get("title_es") or TITLES_ES.get(title.strip().lower(), title)
+    email = member.get("email", "")
+    mail_label = f"Enviar correo a {name}" if es else f"Email {name}"
+    email_html = ""
+    if email:
+        email_html = f'''
+          <a href="mailto:{escape(email)}" class="staff-email" aria-label="{mail_label}">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          </a>'''
+    return f'''        <div class="staff-row">
+          <span class="staff-name">{name}</span>
+          <span class="staff-dots" aria-hidden="true"></span>
+          <span class="staff-title">{escape(title)}</span>{email_html}
+        </div>'''
 
 
 def render_team_card(member, es=False, kind=""):
