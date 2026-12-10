@@ -6213,12 +6213,12 @@ p.article-published{ margin-top:10px; font-size:12px !important; line-height:1.4
 .hero-media-form.hero-fit .video-frame video{ object-position:50% 68%; }
 /* Set by js/main.js on desktop, where the video card is sized to end level with the rating row. */
 .hero-media-form.hero-wide{ align-items:flex-start; padding-left:32px; padding-right:32px; }
-/* One centred text block with even, moderate gaps; the video card is sized to the same height. */
+/* One text block with even gaps, centred beside the video card. */
 .hero-copy.hero-wide-copy{ display:flex; flex-direction:column; justify-content:center; align-items:stretch; }
-.hero-copy.hero-wide-copy > .eyebrow{ align-self:flex-start; margin:0 0 clamp(22px, 3vh, 32px); }
-.hero-copy.hero-wide-copy > h1{ margin:0 0 clamp(26px, 3.6vh, 38px); }
-.hero-copy.hero-wide-copy > .sub{ margin-top:0; margin-bottom:clamp(28px, 3.8vh, 40px); }
-.hero-copy.hero-wide-copy > .hero-ctas{ margin-top:0; margin-bottom:clamp(30px, 4.2vh, 44px); }
+.hero-copy.hero-wide-copy > .eyebrow{ align-self:flex-start; margin:0 0 clamp(26px, 3.8vh, 40px); }
+.hero-copy.hero-wide-copy > h1{ margin:0 0 clamp(32px, 5vh, 50px); }
+.hero-copy.hero-wide-copy > .sub{ margin-top:0; margin-bottom:clamp(34px, 5.2vh, 52px); }
+.hero-copy.hero-wide-copy > .hero-ctas{ margin-top:0; margin-bottom:clamp(36px, 5.6vh, 58px); }
 .hero-copy.hero-wide-copy > .hero-trust{ margin-top:0; margin-bottom:0; }
 .hero-media-form.hero-wide{ align-items:center; }
 .hero-media-form.hero-wide .video-card{ transform:none; animation:none; }

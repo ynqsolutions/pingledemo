@@ -1785,8 +1785,8 @@ document.querySelectorAll('.insta-grid').forEach(row => {
   window.addEventListener('resize', () => { if(window.innerWidth !== lastWidth) fit(); });
 })();
 
-// Desktop (two-column hero): the video card is sized to the text block beside it, so both share one top
-// and one bottom line, centred with equal space above and below.
+// Desktop (two-column hero): the video card fills the first screen with equal space above and below,
+// and the text block is centred beside it.
 (function(){
   const frame = document.getElementById('heroVideoFrame');
   const grid = frame && frame.closest('.hero-grid');
@@ -1811,15 +1811,15 @@ document.querySelectorAll('.insta-grid').forEach(row => {
     const screen = Math.min(window.innerHeight - top, 840);
     const space = Math.round(Math.max(28, Math.min(52, screen * 0.06)));
     copy.style.paddingTop = copy.style.paddingBottom = media.style.paddingTop = media.style.paddingBottom = space + 'px';
-    // The video card is exactly as tall as the text block, from the eyebrow to the rating row.
-    const first = copy.firstElementChild, last = copy.querySelector('.hero-trust') || copy.lastElementChild;
-    const block = () => last.getBoundingClientRect().bottom - first.getBoundingClientRect().top;
+    // With the video out of the way, the row is as short as the text allows.
     frame.style.aspectRatio = 'auto';
     frame.style.maxHeight = 'none';
     frame.style.height = '100px';
-    grid.style.minHeight = Math.max(screen, block() + space * 2) + 'px';
+    grid.style.minHeight = '0';
+    const row = Math.max(copy.offsetHeight, screen);
+    grid.style.minHeight = row + 'px';
     const around = card.offsetHeight - frame.offsetHeight;
-    const height = Math.round(block() - around);
+    const height = Math.round(row - space * 2 - around);
     const side = card.offsetWidth - frame.offsetWidth;
     const style = getComputedStyle(media);
     const room = media.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
