@@ -128,7 +128,6 @@
         <div class="video-frame" id="heroVideoFrame">
           <video
             class="hero-video"
-            src="assets/hero_home_Main-faststart.mp4"
             poster="assets/hero_home_Main-poster.jpg"
             title="A message from Pingle Law"
             autoplay
@@ -138,6 +137,8 @@
             disablePictureInPicture
             disableRemotePlayback
             controlsList="nodownload noremoteplayback noplaybackrate">
+            <source src="assets/hero_home_mobile.mp4" type="video/mp4" media="(max-width:680px)">
+            <source src="assets/hero_home_Main-faststart.mp4" type="video/mp4">
           </video>
           <p class="ai-label">Incluye una intérprete sintética</p>
           <div class="hero-video-controls">
@@ -680,7 +681,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=116" defer></script>
+<script src="js/main.js?v=117" defer></script>
 
 <script src="js/a11y-widget.js?v=15" defer></script>
 <script src="js/answerly-widget.js?v=3" defer></script>

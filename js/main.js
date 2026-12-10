@@ -1763,6 +1763,16 @@ document.querySelectorAll('.insta-grid').forEach(row => {
   const header = document.querySelector('header');
   if(!media || !card || !bar) return;
   let lastWidth = 0;
+  // Safari's height with its toolbars showing. Unlike innerHeight it is the same on every load, however
+  // far the page was pulled or scrolled when it reloaded.
+  function screenHeight(){
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+    document.body.appendChild(probe);
+    const h = probe.offsetHeight;
+    probe.remove();
+    return h || window.innerHeight;
+  }
   function fit(){
     lastWidth = window.innerWidth;
     const phone = getComputedStyle(bar).display !== 'none';
@@ -1772,9 +1782,10 @@ document.querySelectorAll('.insta-grid').forEach(row => {
     const pad = parseFloat(getComputedStyle(media).paddingTop);
     let top = media.getBoundingClientRect().top + window.scrollY;
     // Where the video isn't the first thing on the page, fit it under the header instead.
-    if(top > window.innerHeight * 0.4) top = header ? header.offsetHeight : 0;
+    const screen = screenHeight();
+    if(top > screen * 0.4) top = header ? header.offsetHeight : 0;
     const around = card.offsetHeight - frame.offsetHeight;
-    const height = window.innerHeight - top - pad - around - bar.offsetHeight - 10;
+    const height = screen - top - pad - around - bar.offsetHeight - 10;
     frame.style.aspectRatio = 'auto';
     frame.style.maxHeight = 'none';
     frame.style.height = Math.round(Math.max(300, Math.min(height, 640))) + 'px';
