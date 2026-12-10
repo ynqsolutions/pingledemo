@@ -95,7 +95,7 @@ def build_sitemap() -> str:
         except (UnicodeDecodeError, OSError):
             continue
 
-        if is_noindex(html):
+        if is_noindex(html) or html.startswith("google-site-verification:"):
             continue
 
         priority, changefreq = classify(filename)
