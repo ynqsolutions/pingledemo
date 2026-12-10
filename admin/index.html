@@ -666,7 +666,7 @@
   }
   @media (max-width:560px){
     .c-head .item-index{ display:none; }
-    .c-line{ flex-direction:column; gap:0; }
+    .c-line{ flex-direction:column; align-items:stretch; gap:0; }
     .item.is-compact .item-tools .btn-icon{ width:28px; height:28px; }
   }
   @media (prefers-reduced-motion: reduce){ .item.is-compact.is-open .item-body{ animation:none; } .c-chev svg{ transition:none; } }
@@ -1554,6 +1554,7 @@
         { title: 'Post', note: 'Where the thumbnail links to.', fields: ['link'] },
         { title: 'Description', note: 'For screen readers. Not shown on the page.', fields: ['label_en', 'label_es'] }
       ],
+      preview: 'instagram',
       compact: {
         amount: function(it){ return 'Post'; },
         title: function(it){ return it.label_en || 'New post'; },
@@ -2622,6 +2623,8 @@
       ]);
       host.appendChild(tile);
       host.appendChild(el('div', { class: 'pv-back' }, [ el('span', { text: 'Back of tile' }), el('p', { text: item.description || 'Description appears here when the tile is flipped.' }) ]));
+    } else if(kind === 'instagram'){
+      host.appendChild(el('div', { style: 'aspect-ratio:1/1;width:100%;max-width:260px;border-radius:8px;background:#eef0f3 center/cover no-repeat;' + (bg ? 'background-image:' + bg : '') }));
     } else {
       host.appendChild(el('div', { class: 'pv-pola' }, [
         el('div', { class: 'pv-pola-img', style: bg ? 'background-image:' + bg : '' }),
@@ -3007,7 +3010,7 @@
   function applyAiCrawlers(data){
     aiCrawlers.totals = data.totals || {}; aiCrawlers.recent = data.recent || []; aiCrawlers.insight = data.insight || data.recent || []; aiCrawlers.src = { hours: data.hours || {}, utc: data.daily || [] }; aiCrawlers.pagesDaily = data.pagesDaily || {}; aiCrawlers.pagesSince = data.pagesSince || null;
     aiCrawlers.daily = aiLocalDaily(data, isoDay(addLocalDays(new Date(), -29)), isoDay(new Date())); aiCrawlers.pages = data.pages || {};
-    aiCrawlers.hasData = true;
+    aiCrawlers.hasData = true; aiCrawlers.feedCache = {};
   }
   function loadAiCrawlers(force){
     aiCrawlers.loaded = true; aiCrawlers.error = '';
@@ -4236,9 +4239,28 @@
     renderPagesCard();
 
     var feedCard = el('div', { class: 'card' });
-    function renderFeed(){
+    // Newest visits of every type, plus every person and AI Search visit (those
+    // are few, and would otherwise be pushed out by training crawls).
+    function feedMerge(recent, insight){
+      var seen = {}, out = [];
+      (recent || []).concat(insight || []).forEach(function(r){ var k = r.time + r.bot + r.path; if(!seen[k]){ seen[k] = 1; out.push(r); } });
+      return out.sort(function(a, b){ return a.time < b.time ? 1 : -1; });
+    }
+    // Visits for chosen dates are fetched for exactly those days.
+    function feedRange(from, to){
+      var key = from + '|' + to, cache = aiCrawlers.feedCache || (aiCrawlers.feedCache = {}), hit = cache[key];
+      if(hit) return hit;
+      var slot = cache[key] = {}, ms = function(day){ return new Date(day + 'T00:00:00').getTime(); };
+      currentUser().jwt().then(function(t){
+        return fetch(aiStatsUrl(from, to) + '&since=' + ms(from) + '&until=' + ms(addDays(to, 1)), { cache: 'no-store', headers: { Authorization: 'Bearer ' + t } });
+      }).then(function(r){ if(!r.ok) throw new Error('status ' + r.status); return r.json(); })
+        .then(function(d){ slot.list = feedMerge(d.recent, d.insight); }, function(e){ slot.error = e.message; delete cache[key]; })
+        .then(function(){ renderFeed(slot); });
+      return slot;
+    }
+    function renderFeed(done){
       feedCard.innerHTML = '';
-      var all = aiCrawlers.recent || [], dayList = [];
+      var all = feedMerge(aiCrawlers.recent, aiCrawlers.insight), dayList = [];
       all.forEach(function(r){ var d = isoDay(new Date(r.time)); if(dayList.indexOf(d) === -1) dayList.push(d); });
       dayList.sort();
       var oldestDay = dayList[0] || '', newestDay = dayList[dayList.length - 1] || '';
@@ -4251,11 +4273,18 @@
       else if(fDate === '7'){ fFrom = isoDay(addLocalDays(new Date(), -6)); fTo = today; }
       else if(fDate === 'custom'){ fFrom = aiCrawlers.feedFrom || ''; fTo = aiCrawlers.feedTo || ''; if(fFrom && fTo && fFrom > fTo){ var sw = fFrom; fFrom = fTo; fTo = sw; } }
       var filtered = fDate !== 'all' || !!fType;
-      var list = all.filter(function(r){ var d = isoDay(new Date(r.time)); return (!fFrom || d >= fFrom) && (!fTo || d <= fTo) && (!fType || aiTypeOf(r.bot) === fType); });
+      var slot = null;
+      if(fFrom || fTo){
+        var a = fFrom || addDays(today, -89), b = fTo || today;
+        slot = done && done.error && done.key === a + '|' + b ? done : feedRange(a, b);
+        slot.key = a + '|' + b;
+      }
+      var pool = slot ? (slot.list || []) : all;
+      var list = pool.filter(function(r){ var d = isoDay(new Date(r.time)); return (!fFrom || d >= fFrom) && (!fTo || d <= fTo) && (!fType || aiTypeOf(r.bot) === fType); });
       function mkSel(label, opts, val, on){ var sel = el('select', { class: 'pl-type', 'aria-label': label, onchange: function(e){ on(e.target.value); renderFeed(); } }, opts.map(function(o){ return el('option', { value: o[0], text: o[1] }); })); sel.value = val; return sel; }
       feedCard.appendChild(el('div', { class: 'ai-card-head' }, [
-        el('div', {}, [ el('h2', {}, [ 'Live activity', el('small', { text: filtered ? list.length + ' of ' + all.length : all.length + ' recorded' }) ]),
-          el('p', { text: all.length ? 'Itemized visits from ' + shortDate(oldestDay) + ' to ' + shortDate(newestDay) + '. A referer only appears on person searches.' : 'A referer only appears on person searches.' }) ])
+        el('div', {}, [ el('h2', {}, [ 'Live activity', el('small', { text: filtered ? list.length + ' shown' : all.length + ' listed' }) ]),
+          el('p', { text: all.length ? 'Itemized visits from ' + shortDate(oldestDay) + ' to ' + shortDate(newestDay) + '. Person and AI Search visits are all listed; training crawls show the newest only. A referer only appears on person searches.' : 'A referer only appears on person searches.' }) ])
       ]));
       if(all.length){
         feedCard.appendChild(el('div', { class: 'feed-filters' }, [
@@ -4264,12 +4293,12 @@
           filtered ? el('button', { type: 'button', class: 'feed-clear', text: 'Clear', onclick: function(){ aiCrawlers.feedDate = 'all'; aiCrawlers.feedType = ''; aiCrawlers.feedFrom = ''; aiCrawlers.feedTo = ''; renderFeed(); } }) : null
         ]));
         if(fDate === 'custom'){
-          var dIn = function(label, key, val){ return el('label', { class: 'feed-date' }, [ el('span', { text: label }), el('input', { type: 'date', value: val, min: oldestDay, max: newestDay, onchange: function(e){ aiCrawlers[key] = e.target.value; renderFeed(); } }) ]); };
+          var dIn = function(label, key, val){ return el('label', { class: 'feed-date' }, [ el('span', { text: label }), el('input', { type: 'date', value: val, min: addDays(today, -89), max: today, onchange: function(e){ aiCrawlers[key] = e.target.value; renderFeed(); } }) ]); };
           feedCard.appendChild(el('div', { class: 'feed-range' }, [ dIn('From', 'feedFrom', aiCrawlers.feedFrom || oldestDay), el('span', { class: 'feed-dash', text: '→' }), dIn('To', 'feedTo', aiCrawlers.feedTo || newestDay) ]));
         }
       }
       if(!list.length){
-        feedCard.appendChild(el('div', { class: 'empty-state', text: filtered ? 'No logged visits match these filters.' : 'Nothing yet.' }));
+        feedCard.appendChild(el('div', { class: 'empty-state', text: slot && slot.error ? 'Couldn’t load those dates (' + slot.error + ').' : slot && !slot.list ? 'Loading those dates…' : filtered ? 'No logged visits match these filters.' : 'Nothing yet.' }));
         return;
       }
       // Grouped by day (newest first), each visit shows its time of day.
@@ -5145,7 +5174,7 @@
     btn.addEventListener('click', function(){
       err.textContent = ''; btn.disabled = true;
       slApi('POST', '', { code: codeIn.value, url: urlIn.value, label: labelIn.value, disabled: off.checked, editing: !!existing })
-        .then(function(d){ toast(existing ? 'Saved.' : 'Created ' + slUrl(d.link.code)); if(existing){ SL.loaded = false; openLinks(existing.code); } else { SL.list = SL.list.filter(function(x){ return x.code !== d.link.code; }); SL.list.push(Object.assign({ keyCount: 0, lastKey: '' }, d.link)); SL.loaded = true; SL.error = ''; renderLinks(); } })
+        .then(function(d){ toast(existing ? 'Saved.' : 'Created ' + slUrl(d.link.code)); if(existing){ SL.loaded = false; openLinks(existing.code); } else { SL.list = SL.list.filter(function(x){ return x.code !== d.link.code; }); SL.list.push(Object.assign({ siteCount: 0, lastKey: '' }, d.link)); SL.loaded = true; SL.error = ''; renderLinks(); } })
         .catch(function(e){ err.textContent = e.message; btn.disabled = false; });
     });
     var f = function(label, input, hint){ return el('div', { class: 'field' }, [ el('label', { text: label }), input, hint ? el('span', { class: 'field-hint', text: hint }) : null ]); };
@@ -5170,7 +5199,7 @@
     var card = el('div', { class: 'card' }, [ el('h2', { text: 'Your links (' + SL.list.length + ')' }) ]);
     if(!SL.list.length) card.appendChild(el('p', { class: 'empty', text: 'No short links yet. Create your first one above.' }));
     else {
-      var table = el('table', { class: 'ads-table' }, [ el('thead', {}, [ el('tr', {}, [ 'Short link', 'Destination', 'Clicks', 'Last click', '' ].map(function(h){ return el('th', { text: h }); })) ]) ]);
+      var table = el('table', { class: 'ads-table' }, [ el('thead', {}, [ el('tr', {}, [ 'Short link', 'Destination', 'Website clicks', 'Last click', '' ].map(function(h){ return el('th', { text: h }); })) ]) ]);
       var tb = el('tbody'); table.appendChild(tb);
       SL.list.slice().sort(function(a, b){ return (b.created || '') < (a.created || '') ? -1 : 1; }).forEach(function(l){
         var lastMs = l.lastKey ? Number((l.lastKey.split('/')[3] || '').split('-')[0]) : 0;
@@ -5178,7 +5207,7 @@
         var tr = el('tr', { class: 'is-click', tabindex: '0' }, [
           el('td', {}, [ el('a', { href: open, class: 'ads-open', text: '/go/' + l.code }), l.label ? el('div', { class: 'field-hint', text: l.label }) : null, l.disabled ? el('span', { class: 'ads-status', text: 'paused' }) : null ]),
           el('td', { style: 'max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;', text: l.url, title: l.url }),
-          el('td', { text: fmt(l.keyCount || 0) }),
+          el('td', { text: fmt(l.siteCount || 0) }),
           el('td', { text: lastMs ? relTime(new Date(lastMs).toISOString()) : 'Never' }),
           el('td', {}, [ el('button', { type: 'button', class: 'btn', text: 'Copy', onclick: function(e){ e.stopPropagation(); slCopy(slUrl(l.code)); } }) ])
         ]);
@@ -5186,7 +5215,7 @@
         tb.appendChild(tr);
       });
       card.appendChild(el('div', { class: 'ads-table-wrap' }, [ table ]));
-      card.appendChild(el('p', { class: 'field-hint', style: 'margin-top:10px;', text: 'Click totals here include every visit. Open a link to see people-only numbers with bots and link previews separated out.' }));
+      card.appendChild(el('p', { class: 'field-hint', style: 'margin-top:10px;', text: 'Only people who clicked the link on pinglelaw.com are counted. Open a link to also see people who came from email, texts or QR codes.' }));
     }
     root.appendChild(card);
   }
@@ -5200,12 +5229,17 @@
     if(SL.busy){ root.appendChild(el('div', { class: 'card' }, [ el('p', { class: 'empty', text: 'Loading…' }) ])); return; }
     if(!d){ root.appendChild(el('div', { class: 'card' }, [ el('p', { class: 'empty', text: SL.error || 'Link not found.' }) ])); return; }
     var link = d.link, all = d.clicks || [];
-    var humans = all.filter(function(c){ return !c.bot; }), bots = all.length - humans.length;
+    // Website click: marked by the site (c.on); records from before that mark
+    // existed count if they came from a pinglelaw.com page.
+    var onSite = function(c){ return c.on || (c.t < Date.UTC(2026, 11, 11) && c.ref === 'pinglelaw.com'); };
+    var people = all.filter(function(c){ return !c.bot; }), bots = all.length - people.length;
+    var who = SL.who || 'site', humans = who === 'site' ? people.filter(onSite) : people;
     var today = isoDay(new Date()), per = SL.period;
     var from = per === 'all' ? '0000-00-00' : addDays(today, -(Number(per) - 1));
     var inRange = humans.filter(function(c){ return isoDay(new Date(c.t)) >= from; });
     var uniq = {}; inRange.forEach(function(c){ uniq[c.v] = 1; });
     var actions = el('div', { class: 'ads-controls' }, [
+      adsDropdown('Show', [ ['site', 'Website clicks'], ['all', 'All people'] ], who, function(v){ SL.who = v; renderLinks(); }),
       adsDropdown('Period', [ ['7', 'Last 7 days'], ['30', 'Last 30 days'], ['90', 'Last 90 days'], ['all', 'All time'] ], per, function(v){ SL.period = v; renderLinks(); }),
       el('button', { type: 'button', class: 'btn btn-primary', text: 'Copy link', onclick: function(){ slCopy(slUrl(link.code)); } }),
       el('button', { type: 'button', class: 'btn btn-danger', text: 'Delete', onclick: function(){
@@ -5219,12 +5253,13 @@
     var perDay = {}; inRange.forEach(function(c){ var k = isoDay(new Date(c.t)); perDay[k] = (perDay[k] || 0) + 1; });
     var peak = Object.keys(perDay).sort(function(a, b){ return perDay[b] - perDay[a]; })[0];
     root.appendChild(el('div', { class: 'ai-tiles' }, [
-      slTile('Clicks', fmt(inRange.length), 'People only, in this period'),
+      slTile('Clicks', fmt(inRange.length), who === 'site' ? 'People who clicked on the website' : 'All people, in this period'),
       slTile('Unique visitors', fmt(Object.keys(uniq).length), 'Same person counted once per day'),
       slTile('Last click', last ? relTime(new Date(last).toISOString()) : 'Never', last ? new Date(last).toLocaleString() : ''),
       slTile('Best day', peak ? shortDate(peak) : '–', peak ? perDay[peak] + ' click' + (perDay[peak] === 1 ? '' : 's') : ''),
       slTile('All-time clicks', fmt(humans.length), 'Since the link was created'),
-      slTile('Bots & previews', fmt(bots), 'Excluded from the numbers above')
+      slTile('Came from elsewhere', fmt(people.length - people.filter(onSite).length), 'Email, texts, QR codes and older untracked clicks'),
+      slTile('Bots & previews', fmt(bots), 'Never counted')
     ]));
     // Daily bars
     var n = per === 'all' ? Math.min(90, Math.max(7, Math.round((Date.now() - (humans.length ? Math.min.apply(null, humans.map(function(c){ return c.t; })) : Date.now())) / 86400000) + 1)) : Number(per);

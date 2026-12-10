@@ -71,7 +71,17 @@ export default async (req) => {
       if(!l) continue;
       const c = k.slice(5);
       const ckeys = await listKeys(store, 'c/' + c + '/');
-      links.push(Object.assign({ code: c, keyCount: ckeys.length, lastKey: ckeys.length ? ckeys[ckeys.length - 1] : '' }, l));
+      // Count website clicks. Records from before the key suffix are opened to check.
+      const site = ckeys.filter(x => x.endsWith('-w'));
+      const old = ckeys.filter(x => x.split('/')[3].split('-').length < 3).slice(-2000);
+      for(let i = 0; i < old.length; i += 40){
+        await Promise.all(old.slice(i, i + 40).map(async x => {
+          const d = await store.get(x, { type: 'json' }).catch(() => null);
+          if(d && !d.bot && d.ref === 'pinglelaw.com') site.push(x);
+        }));
+      }
+      site.sort();
+      links.push(Object.assign({ code: c, siteCount: site.length, lastKey: site.length ? site[site.length - 1] : '' }, l));
     }
     return json({ links });
   }

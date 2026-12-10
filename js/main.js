@@ -1849,3 +1849,14 @@ document.querySelectorAll('.insta-grid').forEach(row => {
   window.addEventListener('resize', fit);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
+
+// Short links (/go/...): mark a real tap or click on the site, so the admin can
+// count people who clicked a banner and leave out crawlers that follow links.
+(function(){
+  function mark(e){
+    const a = e.isTrusted && !navigator.webdriver && e.target.closest && e.target.closest('a[href*="/go/"]');
+    if(a) document.cookie = 'pl_click=1; max-age=20; path=/go/; SameSite=Lax';
+  }
+  document.addEventListener('click', mark, true);
+  document.addEventListener('auxclick', mark, true);
+})();

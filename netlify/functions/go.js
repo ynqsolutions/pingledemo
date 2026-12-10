@@ -67,9 +67,17 @@ export default async (req, context) => {
     city: (geo.city || '').slice(0, 60),
     v: createHash('sha256').update(ip + '|' + ua + '|' + day).digest('hex').slice(0, 12)
   };
-  if(!ua || BOT_RE.test(ua)) rec.bot = 1;
+  // Not a person: a known bot, a browser pre-loading the link, or a script that
+  // doesn't ask for a web page the way a browser does.
+  const h = name => req.headers.get(name) || '';
+  if(!ua || BOT_RE.test(ua) || req.method !== 'GET' || /prefetch|prerender/i.test(h('sec-purpose') + h('purpose')) ||
+     !/text\/html/i.test(h('accept')) || !h('accept-language')) rec.bot = 1;
+  // Clicked by hand on our own site: js/main.js sets this cookie on a real tap or click.
+  if(!rec.bot && /(?:^|;\s*)pl_click=1/.test(h('cookie'))) rec.on = 1;
 
-  const key = `c/${code}/${day}/${now.getTime()}-${Math.random().toString(36).slice(2, 8)}`;
+  // The last part of the key (w website, p person elsewhere, b bot) lets the
+  // admin's link list count people without opening every record.
+  const key = `c/${code}/${day}/${now.getTime()}-${Math.random().toString(36).slice(2, 8)}-${rec.bot ? 'b' : rec.on ? 'w' : 'p'}`;
   const pending = store.setJSON(key, rec).catch(err => console.log('[go] log error: ' + (err && err.message)));
   if(context && typeof context.waitUntil === 'function') context.waitUntil(pending); else await pending;
 

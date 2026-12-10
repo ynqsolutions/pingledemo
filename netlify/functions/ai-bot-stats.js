@@ -210,6 +210,10 @@ async function gatherData(store, url, lite){
     agg.items.forEach(it => cand.push({ ms: it[0], bot: it[1], path: it[2], referer: it[3] || null }));
   });
   cand.sort((a, b) => b.ms - a.ms);
+  // ?since=&until= (milliseconds) limit the itemized visits to the admin's own
+  // calendar days, before the feed cap, so a busy day can't push them out.
+  const since = Number(url.searchParams.get('since')) || 0, until = Number(url.searchParams.get('until')) || Infinity;
+  if(since || until !== Infinity) cand.splice(0, cand.length, ...cand.filter(c => c.ms >= since && c.ms < until));
   const top = cand.slice(0, MAX_FEED);
   await inChunks(top.filter(c => c.key && REFERER_BOTS.has(c.bot)).slice(0, 100), 25, async c => {
     const v = await Promise.resolve().then(() => store.get(c.key, { type: 'json' })).catch(() => null);
@@ -217,7 +221,7 @@ async function gatherData(store, url, lite){
   });
   const fresh = top.map(c => ({ bot: c.bot, label: LABELS[c.bot] || c.bot, path: c.path, referer: c.referer || null, time: new Date(c.ms).toISOString() }));
   const legacyRecent = ((await store.get('recent', { type: 'json' })) || []).filter(r => inWindow.has(String(r.time || '').slice(0, 10)));
-  const recent = fresh.concat(legacyRecent).slice(0, MAX_FEED);
+  const recent = fresh.concat(legacyRecent.filter(r => { const ms = Date.parse(r.time); return ms >= since && ms < until; })).slice(0, MAX_FEED);
   const insight = lite ? [] : cand.filter(c => INSIGHT_BOTS.has(c.bot)).slice(0, MAX_INSIGHT)
     .map(c => ({ bot: c.bot, label: LABELS[c.bot] || c.bot, path: c.path, referer: c.referer || null, time: new Date(c.ms).toISOString() }))
     .concat(lite ? [] : legacyRecent.filter(r => INSIGHT_BOTS.has(r.bot))).slice(0, MAX_INSIGHT);
@@ -247,7 +251,7 @@ const MEM = new Map();
 async function cachedJson(store, url, lite){
   const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
   const f = isDate(url.searchParams.get('from')) ? url.searchParams.get('from') : '', t = isDate(url.searchParams.get('to')) ? url.searchParams.get('to') : '';
-  const key = 'cache/' + new Date().toISOString().slice(0, 10) + '/' + (lite ? 'l' : 'f') + '/' + f + '/' + t;
+  const key = 'cache/' + new Date().toISOString().slice(0, 10) + '/' + (lite ? 'l' : 'f') + '/' + f + '/' + t + '/' + (Number(url.searchParams.get('since')) || 0) + '-' + (Number(url.searchParams.get('until')) || 0);
   const now = Date.now();
   const m = MEM.get(key);
   if(m && now - m.t < CACHE_MS) return m.body;

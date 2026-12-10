@@ -66,7 +66,9 @@ export default async () => {
     const parsed = keys.map(parseKey).filter(Boolean);
     const agg = aggregate(parsed);
     // Keep the day's individual visits, newest first, as [ms, bot, page, referer].
-    const sorted = parsed.slice().sort((x, y) => y.ms - x.ms).slice(0, MAX_ITEMS_PER_DAY);
+    // Person searches are kept first, so heavy training crawls can't crowd them out.
+    const rank = h => REFERER_BOTS.has(h.bot) ? 1 : 0;
+    const sorted = parsed.slice().sort((x, y) => rank(y) - rank(x) || y.ms - x.ms).slice(0, MAX_ITEMS_PER_DAY).sort((x, y) => y.ms - x.ms);
     const refs = {};
     await inChunks(sorted.filter(h => REFERER_BOTS.has(h.bot)), 25, async h => {
       const v = await Promise.resolve().then(() => store.get(h.key, { type: 'json' })).catch(() => null);
