@@ -2138,21 +2138,15 @@ html.answerly-hidden iframe[placement]{ display:none !important; }
 .team-group-title{ flex-basis:100%; margin:20px 0 0; text-align:center; font-family:var(--font-cond); font-size:15px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-500); }
 .team-group-title:first-of-type{ margin-top:0; }
 @media (min-width:1001px){
-  .team-card.is-attorney{ width:268px; }
+  .team-card.is-attorney, .team-card.is-staff{ width:268px; }
 }
-/* Staff: a plain list with a dotted line from each name to the title. */
-.staff-list{ flex-basis:100%; max-width:760px; margin:-8px auto 0; border-top:1px solid var(--paper-line); }
-.staff-row{ display:flex; align-items:baseline; gap:12px; padding:15px 2px; border-bottom:1px solid var(--paper-line); }
-.staff-name{ font-family:var(--font-display); font-weight:600; font-size:23px; line-height:1.2; color:var(--ink); }
-.staff-dots{ flex:1; min-width:16px; border-bottom:1px dotted #B8A77C; transform:translateY(-4px); }
-.staff-title{ font-family:var(--font-cond); font-weight:700; font-size:13px; letter-spacing:0.13em; text-transform:uppercase; text-align:right; color:#8C6F2C; }
-.staff-email{ align-self:center; flex:none; display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:var(--navy-950); color:var(--paper); transition:background .15s; }
-.staff-email:hover{ background:var(--gold-500); }
-@media (max-width:680px){
-  .staff-row{ gap:9px; }
-  .staff-name{ font-size:20px; }
-  .staff-title{ font-size:12px; letter-spacing:0.1em; }
-}
+/* Staff cards: a white frame like the attorneys' polaroids, with an initial on a navy band. Same type and email button as above. */
+.team-card.is-staff{ align-self:stretch; background:var(--white); border-radius:4px; box-shadow:0 8px 20px rgba(10,15,39,0.12); padding:10px 10px 20px; }
+.staff-band{ align-self:stretch; height:62px; margin-bottom:34px; background:var(--navy-950); position:relative; }
+.staff-initial{ position:absolute; left:50%; top:28px; transform:translateX(-50%); width:66px; height:66px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--paper); border:3px solid var(--white); font-family:var(--font-display); font-weight:600; font-size:28px; color:var(--navy-950); }
+.team-card.is-staff .team-card-title{ margin-top:12px; padding:0 4px; }
+.team-card.is-staff .team-card-email{ margin-top:auto; }
+.team-card.is-staff .team-card-name{ margin-bottom:12px; }
 .polaroid-flip{
   position:relative;
   width:100%;
@@ -2276,6 +2270,7 @@ html.answerly-hidden iframe[placement]{ display:none !important; }
   .about-hero-pill{ flex-direction:column; width:100%; max-width:280px; gap:12px; }
   .about-hero-pill a{ width:100%; justify-content:center; }
   .team-card{ width:100%; max-width:320px; }
+  .team-card.is-staff{ width:calc(50% - 12px); max-width:200px; }
 }
 
 /* ================= CONTACT PAGE ================= */
