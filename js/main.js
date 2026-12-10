@@ -1860,3 +1860,28 @@ document.querySelectorAll('.insta-grid').forEach(row => {
   document.addEventListener('click', mark, true);
   document.addEventListener('auxclick', mark, true);
 })();
+
+// Website stats shown in the admin (netlify/functions/hit.js). No cookies; the
+// admin's own browser is left out.
+(function(){
+  let off = !/(^|\.)pinglelaw\.com$/.test(location.hostname) || navigator.webdriver;
+  try { off = off || localStorage.getItem('pl-no-stats') === '1'; } catch (e) {}
+  if(off) return;
+  const params = new URLSearchParams(location.search);
+  const tag = params.has('gclid') ? 'gclid' : (params.get('utm_medium') || '') + ' ' + (params.get('utm_source') || '');
+  function send(event){
+    fetch('/api/hit', { method: 'POST', keepalive: true, body: JSON.stringify({ e: event, p: location.pathname, r: document.referrer, q: tag }) }).catch(function(){});
+  }
+  send('view');
+  document.addEventListener('click', function(e){
+    const a = e.isTrusted && e.target.closest && e.target.closest('a[href]');
+    if(!a) return;
+    const href = a.getAttribute('href');
+    if(href.indexOf('tel:') === 0) send('call');
+    else if(href.indexOf('case-review') !== -1) send('case');
+    else if(href.indexOf('schedule-consultation') !== -1) send('consult');
+  }, true);
+  document.addEventListener('submit', function(e){
+    if(!e.target.querySelector('#newsletterEmail')) send('form');
+  }, true);
+})();
