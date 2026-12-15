@@ -3390,6 +3390,63 @@
   }
 
 
+  // Print stylesheet shared by the AI Visibility and Website Stats reports.
+  function reportCss(){
+    return '@page{size:letter;margin:14mm 13mm 16mm;}' +
+      '*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
+      'html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;} .doc,.card,section{min-width:0;max-width:100%;}' +
+      'body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:#111827;font-size:12px;line-height:1.45;background:#fff;}' +
+      // cover: one full letter page, edge to edge
+      '.cover{width:100%;height:9.4in;position:relative;overflow:hidden;background:#fff;color:#0A0F27;page-break-after:always;break-after:page;}' +
+      '.cover .in{height:100%;padding:.9in .8in .3in;display:flex;flex-direction:column;}' +
+      '.brand{display:flex;align-items:center;gap:12px;font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:#0A0F27;font-weight:700;}' +
+      '.brand:after{content:"";flex:none;width:44px;height:2px;background:#B38A3C;}' +
+      '.cover h1{font-family:Georgia,"Times New Roman",serif;font-size:46px;line-height:1.05;margin:1.3in 0 10px;font-weight:700;letter-spacing:-.01em;color:#0A0F27;}' +
+      '.cover .range{font-size:16px;color:#4B5563;margin:0;}' +
+      '.cover .spark{display:block;width:100%;height:1.1in;margin:.55in 0 .1in;}' +
+      '.cover .spark-l{font-size:10.5px;color:#9CA3AF;letter-spacing:.06em;text-transform:uppercase;margin:0 0 .35in;}' +
+      '.cstats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #E5E1D6;border-bottom:1px solid #E5E1D6;}' +
+      '.cstats div{padding:16px 0 14px;} .cstats div + div{padding-left:18px;border-left:1px solid #E5E1D6;}' +
+      '.cstats b{display:block;font-family:Georgia,serif;font-size:28px;font-weight:700;color:#0A0F27;line-height:1.1;}' +
+      '.cstats span{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6B7280;margin-top:4px;}' +
+      '.csum{margin:18px 0 0;font-size:13.5px;line-height:1.6;color:#374151;max-width:6.2in;} .csum b{color:#0A0F27;}' +
+      '.gen{margin-top:auto;font-size:10.5px;color:#9CA3AF;}' +
+      // body pages
+      '.doc{max-width:7.4in;margin:0 auto;}' +
+      'section{margin-top:24px;}' +
+      '.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;} .kc{border:1px solid #E5E7EB;border-radius:12px;padding:12px 13px;break-inside:avoid;background:#fff;} .kt{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 9px;border-radius:999px;background:var(--t);color:var(--f);font-size:12px;font-weight:700;margin-bottom:8px;} .kt:before{content:\"\";width:8px;height:8px;border-radius:50%;background:var(--c);} .kc p{margin:0 0 8px;font-size:10.5px;line-height:1.5;color:#4B5563;} .kc ul{list-style:none;margin:0;padding:0;border-top:1px solid #EEF0F3;} .kc li{display:flex;flex-direction:column;padding:4px 0;border-bottom:1px solid #F3F4F6;font-size:10px;line-height:1.3;} .kc li b{font-weight:700;color:#111827;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;} .kc li span{color:#6B7280;}' +
+      'section.first{margin-top:0;} ' +
+      'h2{font-family:Georgia,serif;font-size:21px;margin:0 0 3px;display:flex;align-items:center;gap:12px;color:#0A0F27;}' +
+      'h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#B38A3C,rgba(179,138,60,0));}' +
+      '.sub{color:#6B7280;margin:0 0 12px;font-size:11.5px;}' +
+      '.card{border:1px solid #E5E7EB;border-radius:14px;padding:14px 16px;break-inside:auto;} .card + .card{margin-top:12px;} h2{break-after:avoid;} .sub{break-after:avoid;}' +
+      '.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px;}' +
+      '.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:11px;color:#4B5563;margin-bottom:12px;}' +
+      '.bars{display:flex;flex-direction:column;gap:11px;}' +
+      '.bar{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;break-inside:avoid;}' +
+      '.bn b{font-size:12.5px;} .bn small{color:#6B7280;margin-left:7px;font-weight:600;font-size:11px;} .bv{font-weight:700;font-variant-numeric:tabular-nums;font-size:12.5px;}' +
+      '.bt{grid-column:1/-1;display:flex;gap:2px;height:8px;background:#F3F4F6;border-radius:999px;overflow:hidden;} .bt span{display:block;height:100%;}' +
+      '.bm{grid-column:1/-1;color:#9CA3AF;font-size:10.5px;}' +
+      '.cap{color:#6B7280;font-size:10.5px;margin:0 0 6px;}' +
+      'table{width:100%;border-collapse:collapse;}' +
+      '.wk{padding:11px 2px;border-bottom:1px solid #EEF0F3;break-inside:avoid;} .wk:last-child{border-bottom:none;} .wh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px;} .wh b{font-family:Georgia,serif;font-size:13.5px;} .wh b i{font-style:normal;font-family:inherit;font-weight:400;color:#9CA3AF;font-size:11px;} .wh span{font-size:11.5px;color:#6B7280;} .wh strong{color:#0A0F27;font-size:13px;} .wchg{margin-left:6px;font-weight:600;color:#6B7280;} .wchg.up{color:#1F7A5C;} .wchg.down{color:#B45309;} .wk p{margin:2px 0 0;font-size:11.5px;line-height:1.55;color:#374151;} .wk p.wm{color:#6B7280;font-size:11px;}' +
+      'table.dtab{width:100%;border-collapse:separate;border-spacing:0 2px;font-size:11px;table-layout:auto;} .dtab thead{display:table-header-group;} .dtab th{font-size:8.5px;font-weight:700;color:#6B7280;text-align:center;padding:6px 1px;border-bottom:1.5px solid #E5E7EB;line-height:1.2;overflow-wrap:normal;word-break:normal;hyphens:none;letter-spacing:-.01em;} .dtab th.dd,.dtab td.dd{text-align:left;width:92px;white-space:nowrap;padding-left:2px;} .dtab th.dt,.dtab td.dt{width:46px;text-align:right;font-weight:700;padding-right:4px;} .dtab td{padding:4px 3px;} .dtab td.dv{text-align:center;background:#F6F7F9;border-radius:4px;font-variant-numeric:tabular-nums;color:#0f3d2f;font-weight:600;} .dtab tr{break-inside:avoid;} .dtab tr.mrow td{padding:12px 2px 4px;font-family:Georgia,serif;font-size:13px;font-weight:700;color:#0A0F27;border-bottom:1px solid #B38A3C;background:none;text-align:left;} .dtab td.dd{color:#374151;font-size:10.5px;}' +
+      'table.heat2{width:100%;border-collapse:separate;border-spacing:3px;font-size:11.5px;break-inside:avoid;} .heat2 th{font-size:10px;font-weight:600;color:#6B7280;text-align:center;padding:4px 2px;white-space:nowrap;} .heat2 th.hn{text-align:left;} .heat2 td.hn{font-weight:600;white-space:nowrap;padding-right:8px;} .heat2 td.hv{text-align:center;background:#F3F4F6;border-radius:5px;padding:7px 4px;font-weight:600;font-variant-numeric:tabular-nums;color:#0f3d2f;} .heat2 .ht{text-align:right;font-weight:700;padding-left:8px;white-space:nowrap;}' +
+      'table.heat{table-layout:fixed;border-spacing:0;} .heat th,.heat td{padding:0;} .hn{width:92px;font-size:11.5px;font-weight:600;padding-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;}' +
+      '.hd{font-size:8.5px;color:#9CA3AF;text-align:center;font-weight:500;height:14px;} .hd.m{color:#111827;font-weight:800;}' +
+      '.ht{width:42px;text-align:right;font-weight:700;font-size:11.5px;padding-left:6px !important;font-variant-numeric:tabular-nums;}' +
+      '.hc{height:20px;background:#F3F4F6;border:1.5px solid #fff;text-align:center;font-size:9px;font-weight:700;border-radius:4px;}' +
+      '.pgbar{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;margin-bottom:10px;break-inside:avoid;} .pgbar .rk{font-family:Georgia,serif;color:#B38A3C;font-weight:700;width:20px;} .pgbar .p{font-family:ui-monospace,Menlo,monospace;font-size:11px;word-break:break-all;} .pgbar .t{height:7px;border-radius:999px;background:#F3F4F6;grid-column:2/-1;overflow:hidden;} .pgbar .t span{display:block;height:100%;background:#1F7A5C;border-radius:999px;}' +
+      '.note{color:#9CA3AF;font-size:10.5px;margin:10px 0 0;}' +
+      '.log th{text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:#6B7280;padding:6px 8px;border-bottom:1.5px solid #E5E7EB;} .log td{padding:6px 8px;border-bottom:1px solid #F0F1F4;vertical-align:top;font-size:11px;}' +
+      '.log thead{display:table-header-group;} .log tr{break-inside:avoid;}' +
+      '.nw{white-space:nowrap;} .mute{color:#9CA3AF;font-size:10px;} .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;word-break:break-all;}' +
+      '.empty{color:#9CA3AF;text-align:center;padding:14px;margin:0;}' +
+      '.igrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;} .ic{border:1px solid #E5E7EB;border-radius:12px;padding:13px 15px;break-inside:avoid;} .ic.trend,.ic.acts{margin-top:12px;} .ih{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;} .ih:before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c);} .id{margin:3px 0 8px;color:#6B7280;font-size:10.5px;} .il{margin:0;padding:0;list-style:none;counter-reset:i;font-size:11.5px;} .il li{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid #F3F4F6;} .il li:last-child{border-bottom:none;} .il:not(.plain) li:before{counter-increment:i;content:counter(i);flex:none;width:16px;color:#B38A3C;font-weight:700;font-family:Georgia,serif;} .il li span{flex:1;min-width:0;} .il li small{display:block;color:#9CA3AF;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;word-break:break-all;} .il li b{flex:none;font-variant-numeric:tabular-nums;} .ok{color:#1F7A5C;font-size:12px;margin:4px 0 0;} .ic.trend p{margin:5px 0 0;font-size:11.5px;} .ic.acts ol{margin:8px 0 0;padding-left:18px;font-size:11.5px;line-height:1.55;} .ic.acts li{margin-bottom:5px;}' +
+      '.foot{margin-top:26px;padding-top:10px;border-top:1px solid #E5E7EB;color:#9CA3AF;font-size:10.5px;}' +
+      '@media screen{body{background:#EEF0F4;padding:24px 0;} .cover{width:100%;max-width:7.4in;height:9.6in;margin:0 auto 24px;border-radius:6px;box-shadow:0 10px 40px -20px rgba(10,15,39,.25);} .doc{background:#fff;padding:32px;border-radius:6px;box-shadow:0 10px 40px -20px rgba(10,15,39,.3);}}' +
+      '@media screen and (max-width:860px){body{padding:0;} .cover{width:100%;max-width:none;height:auto;min-height:100vh;border-radius:0;margin:0;} .cover .in{padding:44px 22px 30px;} .cover h1{font-size:34px;margin-top:40px;} .cstats{grid-template-columns:1fr 1fr;} .cstats div:nth-child(3){padding-left:0;border-left:none;} .cstats div:nth-child(n+3){border-top:1px solid #E5E1D6;} .gen{margin-top:30px;} .doc{border-radius:0;padding:22px 16px;} .keys,.igrid{grid-template-columns:1fr;}}';
+  }
   function writeReport(w, daily, from, to, data){
     data = data || {};
     function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -3526,60 +3583,7 @@
           KEY_EXAMPLES[k].map(function(e){ return '<li><b>' + esc(e[0]) + '</b><span>' + esc(e[1]) + (e[2] !== e[1] ? ' &middot; ' + esc(e[2]) : '') + '</span></li>'; }).join('') + '</ul></div>';
       }).join('') + '</div><p class="note">Platform names in this report are the company that runs the crawler; the product it powers is shown after the dot.</p></section>';
 
-    var css = '@page{size:letter;margin:14mm 13mm 16mm;}' +
-      '*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
-      'html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;} .doc,.card,section{min-width:0;max-width:100%;}' +
-      'body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:#111827;font-size:12px;line-height:1.45;background:#fff;}' +
-      // cover: one full letter page, edge to edge
-      '.cover{width:100%;height:9.4in;position:relative;overflow:hidden;background:#fff;color:#0A0F27;page-break-after:always;break-after:page;}' +
-      '.cover .in{height:100%;padding:.9in .8in .3in;display:flex;flex-direction:column;}' +
-      '.brand{display:flex;align-items:center;gap:12px;font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:#0A0F27;font-weight:700;}' +
-      '.brand:after{content:"";flex:none;width:44px;height:2px;background:#B38A3C;}' +
-      '.cover h1{font-family:Georgia,"Times New Roman",serif;font-size:46px;line-height:1.05;margin:1.3in 0 10px;font-weight:700;letter-spacing:-.01em;color:#0A0F27;}' +
-      '.cover .range{font-size:16px;color:#4B5563;margin:0;}' +
-      '.cover .spark{display:block;width:100%;height:1.1in;margin:.55in 0 .1in;}' +
-      '.cover .spark-l{font-size:10.5px;color:#9CA3AF;letter-spacing:.06em;text-transform:uppercase;margin:0 0 .35in;}' +
-      '.cstats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #E5E1D6;border-bottom:1px solid #E5E1D6;}' +
-      '.cstats div{padding:16px 0 14px;} .cstats div + div{padding-left:18px;border-left:1px solid #E5E1D6;}' +
-      '.cstats b{display:block;font-family:Georgia,serif;font-size:28px;font-weight:700;color:#0A0F27;line-height:1.1;}' +
-      '.cstats span{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6B7280;margin-top:4px;}' +
-      '.csum{margin:18px 0 0;font-size:13.5px;line-height:1.6;color:#374151;max-width:6.2in;} .csum b{color:#0A0F27;}' +
-      '.gen{margin-top:auto;font-size:10.5px;color:#9CA3AF;}' +
-      // body pages
-      '.doc{max-width:7.4in;margin:0 auto;}' +
-      'section{margin-top:24px;}' +
-      '.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;} .kc{border:1px solid #E5E7EB;border-radius:12px;padding:12px 13px;break-inside:avoid;background:#fff;} .kt{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 9px;border-radius:999px;background:var(--t);color:var(--f);font-size:12px;font-weight:700;margin-bottom:8px;} .kt:before{content:\"\";width:8px;height:8px;border-radius:50%;background:var(--c);} .kc p{margin:0 0 8px;font-size:10.5px;line-height:1.5;color:#4B5563;} .kc ul{list-style:none;margin:0;padding:0;border-top:1px solid #EEF0F3;} .kc li{display:flex;flex-direction:column;padding:4px 0;border-bottom:1px solid #F3F4F6;font-size:10px;line-height:1.3;} .kc li b{font-weight:700;color:#111827;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;} .kc li span{color:#6B7280;}' +
-      'section.first{margin-top:0;} ' +
-      'h2{font-family:Georgia,serif;font-size:21px;margin:0 0 3px;display:flex;align-items:center;gap:12px;color:#0A0F27;}' +
-      'h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#B38A3C,rgba(179,138,60,0));}' +
-      '.sub{color:#6B7280;margin:0 0 12px;font-size:11.5px;}' +
-      '.card{border:1px solid #E5E7EB;border-radius:14px;padding:14px 16px;break-inside:auto;} .card + .card{margin-top:12px;} h2{break-after:avoid;} .sub{break-after:avoid;}' +
-      '.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px;}' +
-      '.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:11px;color:#4B5563;margin-bottom:12px;}' +
-      '.bars{display:flex;flex-direction:column;gap:11px;}' +
-      '.bar{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;break-inside:avoid;}' +
-      '.bn b{font-size:12.5px;} .bn small{color:#6B7280;margin-left:7px;font-weight:600;font-size:11px;} .bv{font-weight:700;font-variant-numeric:tabular-nums;font-size:12.5px;}' +
-      '.bt{grid-column:1/-1;display:flex;gap:2px;height:8px;background:#F3F4F6;border-radius:999px;overflow:hidden;} .bt span{display:block;height:100%;}' +
-      '.bm{grid-column:1/-1;color:#9CA3AF;font-size:10.5px;}' +
-      '.cap{color:#6B7280;font-size:10.5px;margin:0 0 6px;}' +
-      'table{width:100%;border-collapse:collapse;}' +
-      '.wk{padding:11px 2px;border-bottom:1px solid #EEF0F3;break-inside:avoid;} .wk:last-child{border-bottom:none;} .wh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px;} .wh b{font-family:Georgia,serif;font-size:13.5px;} .wh b i{font-style:normal;font-family:inherit;font-weight:400;color:#9CA3AF;font-size:11px;} .wh span{font-size:11.5px;color:#6B7280;} .wh strong{color:#0A0F27;font-size:13px;} .wchg{margin-left:6px;font-weight:600;color:#6B7280;} .wchg.up{color:#1F7A5C;} .wchg.down{color:#B45309;} .wk p{margin:2px 0 0;font-size:11.5px;line-height:1.55;color:#374151;} .wk p.wm{color:#6B7280;font-size:11px;}' +
-      'table.dtab{width:100%;border-collapse:separate;border-spacing:0 2px;font-size:11px;table-layout:auto;} .dtab thead{display:table-header-group;} .dtab th{font-size:8.5px;font-weight:700;color:#6B7280;text-align:center;padding:6px 1px;border-bottom:1.5px solid #E5E7EB;line-height:1.2;overflow-wrap:normal;word-break:normal;hyphens:none;letter-spacing:-.01em;} .dtab th.dd,.dtab td.dd{text-align:left;width:92px;white-space:nowrap;padding-left:2px;} .dtab th.dt,.dtab td.dt{width:46px;text-align:right;font-weight:700;padding-right:4px;} .dtab td{padding:4px 3px;} .dtab td.dv{text-align:center;background:#F6F7F9;border-radius:4px;font-variant-numeric:tabular-nums;color:#0f3d2f;font-weight:600;} .dtab tr{break-inside:avoid;} .dtab tr.mrow td{padding:12px 2px 4px;font-family:Georgia,serif;font-size:13px;font-weight:700;color:#0A0F27;border-bottom:1px solid #B38A3C;background:none;text-align:left;} .dtab td.dd{color:#374151;font-size:10.5px;}' +
-      'table.heat2{width:100%;border-collapse:separate;border-spacing:3px;font-size:11.5px;break-inside:avoid;} .heat2 th{font-size:10px;font-weight:600;color:#6B7280;text-align:center;padding:4px 2px;white-space:nowrap;} .heat2 th.hn{text-align:left;} .heat2 td.hn{font-weight:600;white-space:nowrap;padding-right:8px;} .heat2 td.hv{text-align:center;background:#F3F4F6;border-radius:5px;padding:7px 4px;font-weight:600;font-variant-numeric:tabular-nums;color:#0f3d2f;} .heat2 .ht{text-align:right;font-weight:700;padding-left:8px;white-space:nowrap;}' +
-      'table.heat{table-layout:fixed;border-spacing:0;} .heat th,.heat td{padding:0;} .hn{width:92px;font-size:11.5px;font-weight:600;padding-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;}' +
-      '.hd{font-size:8.5px;color:#9CA3AF;text-align:center;font-weight:500;height:14px;} .hd.m{color:#111827;font-weight:800;}' +
-      '.ht{width:42px;text-align:right;font-weight:700;font-size:11.5px;padding-left:6px !important;font-variant-numeric:tabular-nums;}' +
-      '.hc{height:20px;background:#F3F4F6;border:1.5px solid #fff;text-align:center;font-size:9px;font-weight:700;border-radius:4px;}' +
-      '.pgbar{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;margin-bottom:10px;break-inside:avoid;} .pgbar .rk{font-family:Georgia,serif;color:#B38A3C;font-weight:700;width:20px;} .pgbar .p{font-family:ui-monospace,Menlo,monospace;font-size:11px;word-break:break-all;} .pgbar .t{height:7px;border-radius:999px;background:#F3F4F6;grid-column:2/-1;overflow:hidden;} .pgbar .t span{display:block;height:100%;background:#1F7A5C;border-radius:999px;}' +
-      '.note{color:#9CA3AF;font-size:10.5px;margin:10px 0 0;}' +
-      '.log th{text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:#6B7280;padding:6px 8px;border-bottom:1.5px solid #E5E7EB;} .log td{padding:6px 8px;border-bottom:1px solid #F0F1F4;vertical-align:top;font-size:11px;}' +
-      '.log thead{display:table-header-group;} .log tr{break-inside:avoid;}' +
-      '.nw{white-space:nowrap;} .mute{color:#9CA3AF;font-size:10px;} .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;word-break:break-all;}' +
-      '.empty{color:#9CA3AF;text-align:center;padding:14px;margin:0;}' +
-      '.igrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;} .ic{border:1px solid #E5E7EB;border-radius:12px;padding:13px 15px;break-inside:avoid;} .ic.trend,.ic.acts{margin-top:12px;} .ih{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;} .ih:before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c);} .id{margin:3px 0 8px;color:#6B7280;font-size:10.5px;} .il{margin:0;padding:0;list-style:none;counter-reset:i;font-size:11.5px;} .il li{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid #F3F4F6;} .il li:last-child{border-bottom:none;} .il:not(.plain) li:before{counter-increment:i;content:counter(i);flex:none;width:16px;color:#B38A3C;font-weight:700;font-family:Georgia,serif;} .il li span{flex:1;min-width:0;} .il li small{display:block;color:#9CA3AF;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;word-break:break-all;} .il li b{flex:none;font-variant-numeric:tabular-nums;} .ok{color:#1F7A5C;font-size:12px;margin:4px 0 0;} .ic.trend p{margin:5px 0 0;font-size:11.5px;} .ic.acts ol{margin:8px 0 0;padding-left:18px;font-size:11.5px;line-height:1.55;} .ic.acts li{margin-bottom:5px;}' +
-      '.foot{margin-top:26px;padding-top:10px;border-top:1px solid #E5E7EB;color:#9CA3AF;font-size:10.5px;}' +
-      '@media screen{body{background:#EEF0F4;padding:24px 0;} .cover{width:100%;max-width:7.4in;height:9.6in;margin:0 auto 24px;border-radius:6px;box-shadow:0 10px 40px -20px rgba(10,15,39,.25);} .doc{background:#fff;padding:32px;border-radius:6px;box-shadow:0 10px 40px -20px rgba(10,15,39,.3);}}' +
-      '@media screen and (max-width:860px){body{padding:0;} .cover{width:100%;max-width:none;height:auto;min-height:100vh;border-radius:0;margin:0;} .cover .in{padding:44px 22px 30px;} .cover h1{font-size:34px;margin-top:40px;} .cstats{grid-template-columns:1fr 1fr;} .cstats div:nth-child(3){padding-left:0;border-left:none;} .cstats div:nth-child(n+3){border-top:1px solid #E5E1D6;} .gen{margin-top:30px;} .doc{border-radius:0;padding:22px 16px;} .keys,.igrid{grid-template-columns:1fr;}}';
+    var css = reportCss();
 
     var html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Visibility Report ' + from + ' to ' + to + ' - Pingle Law</title><style>' + css + '</style></head><body>' +
       '<div class="cover"><div class="in">' +
@@ -3622,7 +3626,7 @@
     w.focus(); setTimeout(function(){ try { w.print(); } catch(e){} }, 700);
     return total;
   }
-  function openAiExport(){
+  function openExportDialog(cfg){
     var presets = exportPresets(), sel = presets[1];
     var fromIn = el('input', { type: 'date' }), toIn = el('input', { type: 'date' });
     var today = isoDay(new Date());
@@ -3642,7 +3646,7 @@
     function onKey(e){ if(e.key === 'Escape') close(); }
     var modal = el('div', { class: 'ex-modal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'exTitle' }, [
       el('div', { class: 'ex-head' }, [
-        el('div', {}, [ el('h2', { id: 'exTitle', text: 'AI visibility report' }), el('p', { text: 'Choose a period. The report opens ready to print or save as a PDF.' }) ]),
+        el('div', {}, [ el('h2', { id: 'exTitle', text: cfg.title }), el('p', { text: 'Choose a period. The report opens ready to print or save as a PDF.' }) ]),
         el('button', { type: 'button', class: 'ex-x', 'aria-label': 'Close', onclick: close }, [ '×' ])
       ]),
       el('label', { class: 'ex-label', text: 'Period' }), chips,
@@ -3672,20 +3676,28 @@
       if(!w){ err.textContent = 'Your browser blocked the report window - allow pop-ups for this site and try again.'; return; }
       w.document.write('<p style="font-family:sans-serif;padding:40px;color:#6B7280">Preparing report…</p>');
       go.disabled = true; go.textContent = 'Preparing…';
-      user.jwt().then(function(token){
-        return fetch(aiStatsUrl(from, to), { cache: 'no-store', headers: { Authorization: 'Bearer ' + token } });
-      }).then(function(r){ if(!r.ok) throw new Error(r.status === 401 ? 'Sign in to create a report.' : 'Request failed (' + r.status + ')'); return r.json(); })
+      cfg.load(user, from, to)
         .then(function(data){
-          var daily = aiLocalDaily(data, from, to);
-          var n = writeReport(w, daily, from, to, data);
+          var n = cfg.write(w, from, to, data);
           close();
-          toast(n ? 'Report ready - use Save as PDF in the print dialog.' : 'Report created - there were no AI visits in that period.');
+          toast(n ? 'Report ready - use Save as PDF in the print dialog.' : cfg.empty);
         })
         .catch(function(e){
           if(w) w.close();
           go.disabled = false; go.textContent = 'Create report';
           err.textContent = e.message || 'Could not create the report.';
         });
+    });
+  }
+
+  function openAiExport(){
+    openExportDialog({
+      title: 'AI visibility report', empty: 'Report created - there were no AI visits in that period.',
+      load: function(user, from, to){
+        return user.jwt().then(function(token){ return fetch(aiStatsUrl(from, to), { cache: 'no-store', headers: { Authorization: 'Bearer ' + token } }); })
+          .then(function(r){ if(!r.ok) throw new Error(r.status === 401 ? 'Sign in to create a report.' : 'Request failed (' + r.status + ')'); return r.json(); });
+      },
+      write: function(w, from, to, data){ return writeReport(w, aiLocalDaily(data, from, to), from, to, data); }
     });
   }
 
@@ -3706,6 +3718,77 @@
     var user = currentUser(); if(!user) return Promise.reject(new Error('Sign in first.'));
     return user.jwt().then(function(t){ return fetch(url, { cache: 'no-store', headers: { Authorization: 'Bearer ' + t } }); })
       .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ if(!r.ok) throw new Error(d.error || 'Request failed (' + r.status + ')'); return d; }); });
+  }
+  function wsUrls(from, to){
+    var ms = function(d){ return new Date(d + 'T00:00:00').getTime(); };
+    return [ '/.netlify/functions/web-stats?from=' + ms(from) + '&to=' + ms(addDays(to, 1)) + '&tz=' + new Date().getTimezoneOffset(), '/.netlify/functions/search-console?from=' + from + '&to=' + to ];
+  }
+  function writeStatsReport(w, from, to, d, g){
+    function esc(x){ return String(x == null ? '' : x).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function n0(n){ return Number(n || 0).toLocaleString(); }
+    function longDate(iso){ return new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }); }
+    var T = d.totals, P = d.prev, days = [];
+    for(var k = from; k <= to; k = addDays(k, 1)) days.push(k);
+    var N = days.length, gt = g && g.totals;
+    function vs(key){ var a = T[key], b = P[key]; return b ? (a >= b ? 'up ' : 'down ') + Math.abs(Math.round((a - b) / b * 100)) + '% from the period before' : ''; }
+    function spark(){
+      var vals = days.map(function(x){ return (d.days[x] || {}).views || 0; }), max = Math.max.apply(null, vals.concat([1]));
+      if(N < 2 || !T.view) return '<div style="height:.9in"></div>';
+      var W = 520, H = 90, pts = vals.map(function(v, i){ return [ (i / (N - 1) * W).toFixed(1), (H - 6 - v / max * (H - 16)).toFixed(1) ]; });
+      var line = pts.map(function(q, i){ return (i ? 'L' : 'M') + q[0] + ',' + q[1]; }).join('');
+      return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><path d="' + line + 'L' + W + ',' + H + 'L0,' + H + 'Z" fill="rgba(179,138,60,.09)"/><path d="' + line + '" fill="none" stroke="#B38A3C" stroke-width="2" stroke-linejoin="round"/></svg><p class="spark-l">Page views per day</p>';
+    }
+    function list(rows, empty){
+      if(!rows || !rows.length) return '<p class="empty">' + empty + '</p>';
+      var max = rows[0][1] || 1;
+      return rows.map(function(x, i){ return '<div class="pgbar"><div class="rk">' + (i + 1) + '</div><div class="p" style="font-family:inherit;font-size:12px">' + esc(x[0]) + '</div><b>' + n0(x[1]) + '</b><div class="t"><span style="width:' + (x[1] / max * 100).toFixed(1) + '%"></span></div></div>'; }).join('');
+    }
+    var span = from === to ? 'On ' + longDate(from) : 'Between ' + longDate(from) + ' and ' + longDate(to);
+    var sum = [];
+    if(!T.view) sum.push('No website visits were recorded in this period.');
+    else {
+      sum.push(span + ', the site had <b>' + n0(T.visitors) + ' visitor' + (T.visitors === 1 ? '' : 's') + '</b> and <b>' + n0(T.view) + ' page views</b>' + (vs('view') ? ' (' + vs('view') + ')' : '') + '.');
+      if(d.pages[0]) sum.push('The most viewed page was <b>' + esc(d.pages[0][0]) + '</b>' + (d.sources[0] ? ', and most visitors came from <b>' + esc(d.sources[0][0]) + '</b>' : '') + '.');
+      var acts = T.call + T.case + T.consult + T.form;
+      sum.push(acts ? 'Visitors tapped call ' + n0(T.call) + ' time' + (T.call === 1 ? '' : 's') + ', opened the case review ' + n0(T.case) + ', and the consultation page ' + n0(T.consult) + ', and sent ' + n0(T.form) + ' form' + (T.form === 1 ? '' : 's') + '.' : 'No calls, case review or consultation clicks were recorded.');
+    }
+    if(gt) sum.push('On Google Search the site was shown ' + n0(gt.impressions) + ' times and clicked ' + n0(gt.clicks) + ' times.');
+    var stats = [ [ n0(T.visitors), 'Visitors' ], [ n0(T.view), 'Page views' ], [ n0(T.call + T.case + T.consult), 'Calls and case clicks' ], [ gt ? n0(gt.clicks) : '–', 'Clicks from Google' ] ];
+    var gsec = '';
+    if(g && g.totals !== undefined && !g.error && g.configured !== false){
+      gsec = '<section><h2>Google Search</h2><p class="sub">From Google Search Console. Google reports two to three days late, so the latest days can be incomplete.</p>' +
+        '<div class="card"><div class="pgbar" style="grid-template-columns:1fr 1fr 1fr;gap:10px"><div><b>' + n0(gt && gt.clicks) + '</b><br><span class="sub">Clicks</span></div><div><b>' + n0(gt && gt.impressions) + '</b><br><span class="sub">Times shown</span></div><div><b>' + (gt ? (gt.ctr * 100).toFixed(1) + '%' : '–') + '</b><br><span class="sub">Click rate &middot; position ' + (gt ? gt.position.toFixed(1) : '–') + '</span></div></div></div>' +
+        '<div class="card"><h3 style="margin:0 0 8px;font-size:13px">What people searched</h3>' + list((g.queries || []).map(function(x){ return [ x.keys[0], x.clicks ]; }), 'No searches reported for these dates.') + '</div>' +
+        '<div class="card"><h3 style="margin:0 0 8px;font-size:13px">Pages clicked from Google</h3>' + list((g.pages || []).map(function(x){ return [ x.keys[0].replace(/^https?:\/\/[^\/]+/, '') || '/', x.clicks ]; }), 'No clicks in these dates.') + '</div></section>';
+    } else gsec = '<section><h2>Google Search</h2><p class="empty">Search Console data was not available for this report' + (g && g.error ? ' (' + esc(g.error) + ')' : '') + '.</p></section>';
+    var html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Website Stats Report ' + from + ' to ' + to + ' - Pingle Law</title><style>' + reportCss() + '</style></head><body>' +
+      '<div class="cover"><div class="in"><div class="brand">Pingle Law</div><h1>Website Stats Report</h1>' +
+      '<p class="range">' + esc(longDate(from)) + (from === to ? '' : ' &ndash; ' + esc(longDate(to))) + '</p>' + spark() +
+      '<div class="cstats">' + stats.map(function(c){ return '<div><b>' + c[0] + '</b><span>' + c[1] + '</span></div>'; }).join('') + '</div>' +
+      '<p class="csum">' + sum.join(' ') + '</p><div class="gen">Generated ' + esc(new Date().toLocaleString()) + ' &middot; times in ' + esc(tzName()) + '</div></div></div>' +
+      '<div class="doc"><section class="first"><h2>Visits and actions</h2><p class="sub">Counted on pinglelaw.com from real browsers. Search engines, AI crawlers and link previews are left out.</p>' +
+      '<div class="card"><div class="pgbar" style="grid-template-columns:repeat(3,1fr);gap:12px 10px">' + [ ['visitors', 'Visitors'], ['view', 'Page views'], ['call', 'Call button taps'], ['case', 'Case review clicks'], ['consult', 'Consultation clicks'], ['form', 'Forms sent'] ].map(function(t){ return '<div><b style="font-size:18px">' + n0(T[t[0]]) + '</b><br><span class="sub">' + t[1] + '</span>' + (vs(t[0]) ? '<br><span class="note">' + vs(t[0]) + '</span>' : '') + '</div>'; }).join('') + '</div></div></section>' +
+      '<section><h2>Pages and sources</h2><div class="card"><h3 style="margin:0 0 8px;font-size:13px">Most viewed pages</h3>' + list(d.pages, 'No page views in this period.') + '</div>' +
+      '<div class="card"><h3 style="margin:0 0 8px;font-size:13px">How visitors arrived</h3>' + list(d.sources, 'None yet.') + '</div>' +
+      '<div class="card"><h3 style="margin:0 0 8px;font-size:13px">Websites that sent visitors</h3>' + list(d.sites, 'None in this period.') + '</div></section>' +
+      '<section><h2>Visitors</h2><div class="card"><h3 style="margin:0 0 8px;font-size:13px">Cities (approximate)</h3>' + list(d.cities, 'No city data.') + '</div>' +
+      '<div class="card"><h3 style="margin:0 0 8px;font-size:13px">Device</h3>' + list(d.devices, 'None.') + '</div>' +
+      '<div class="card"><h3 style="margin:0 0 8px;font-size:13px">Language of pages viewed</h3>' + list(d.languages, 'None.') + '</div></section>' +
+      gsec +
+      '<div class="foot">Visit numbers come from the website\'s own counter and start from the day it was switched on. Days follow the time zone of the device that made this report (' + esc(tzName()) + ').</div></div></body></html>';
+    w.document.open(); w.document.write(html); w.document.close();
+    w.focus(); setTimeout(function(){ try { w.print(); } catch(e){} }, 700);
+    return T.view + T.call + T.case + T.consult + T.form;
+  }
+  function openStatsExport(){
+    openExportDialog({
+      title: 'Website stats report', empty: 'Report created - there were no visits in that period.',
+      load: function(user, from, to){
+        var u = wsUrls(from, to);
+        return Promise.all([ wsGet(u[0]), wsGet(u[1]).catch(function(e){ return { error: e.message }; }) ]).then(function(res){ return { web: res[0], gsc: res[1] }; });
+      },
+      write: function(w, from, to, data){ return writeStatsReport(w, from, to, data.web, data.gsc); }
+    });
   }
   function openStats(){
     var r = wsRange(), seq = ++WS.seq, ms = function(d){ return new Date(d + 'T00:00:00').getTime(); };
@@ -3740,6 +3823,7 @@
       controls.push(el('label', { class: 'feed-date' }, [ el('span', { text: c[0] }), el('input', { type: 'date', value: c[2], max: isoDay(new Date()), onchange: function(e){ WS[c[1]] = e.target.value; openStats(); } }) ]));
     });
     controls.push(el('button', { type: 'button', class: 'btn', text: 'Refresh', onclick: openStats }));
+    controls.push(el('button', { type: 'button', class: 'btn btn-primary', onclick: openStatsExport }, [ icon('<path d="M6 9V3h12v6"/><path d="M6 18H4v-7h16v7h-2"/><path d="M6 14h12v7H6z"/>', '2'), 'Report' ]));
     root.appendChild(el('div', { class: 'ads-controls' }, controls));
 
     var d = WS.web;
