@@ -936,9 +936,6 @@ section{ padding:96px 0; }
   line-height:1.35;
   color:var(--navy-950);
   margin-top:14px;
-  position:relative;
-  padding-left:18px;
-  border-left:3px solid var(--gold-500);
 }
 .about-copy p{
   margin-top:20px;
