@@ -2459,7 +2459,7 @@ html.answerly-hidden iframe[placement]{ display:none !important; }
   transition:border-color .18s ease, color .18s ease;
 }
 .contact-save-link:hover{ border-color:var(--gold-500); color:var(--gold-500); }
-.contact-info-card-note{ background:#FBF3E1; border-color:rgba(179,138,60,0.3); border-left:4px solid var(--gold-500); }
+.contact-info-card-note{ background:#FBF3E1; border-color:rgba(179,138,60,0.3); }
 .contact-info-card-note p{ color:var(--navy-950); margin-top:10px; }
 .contact-info-card-note p strong{ color:var(--navy-950); }
 
