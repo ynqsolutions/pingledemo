@@ -6236,3 +6236,29 @@ p.article-published{ margin-top:10px; font-size:12px !important; line-height:1.4
 .hero-copy.hero-wide-copy > .hero-trust{ margin-top:0; margin-bottom:0; }
 .hero-media-form.hero-wide{ align-items:center; }
 .hero-media-form.hero-wide .video-card{ transform:none; animation:none; }
+
+/* Spanish home hero: the copy runs longer than English, which made the whole
+   row (and so the video card) taller. Tighten it so both languages match. */
+@media (min-width:1081px){
+  html[lang="es"] .hero-copy > .sub{ max-width:600px; }
+  html[lang="es"] .hero-trust-big{ column-gap:20px; }
+  html[lang="es"] .hero-trust-big .trust-item strong{ font-size:21px; }
+  html[lang="es"] .hero-trust-big .trust-item span{ font-size:13px; }
+}
+
+/* Article icons: shimmer in place of the icons until the whole page of them is
+   ready, then fade them in together (see revealIcons in main.js). */
+@keyframes iconShimmer{ 0%{ background-position:100% 0; } 100%{ background-position:-100% 0; } }
+@keyframes iconFadeIn{ from{ opacity:0; } to{ opacity:1; } }
+.resource-article-grid.icons-loading .resource-article-icon{
+  background-image:linear-gradient(100deg, #E6DEC9 35%, #F6F2E7 50%, #E6DEC9 65%) !important;
+  background-size:200% 100% !important;
+  background-repeat:repeat-x !important;
+  border-radius:14px;
+  animation:iconShimmer 1.3s linear infinite;
+}
+.resource-article-grid.icons-in .resource-article-icon{ animation:iconFadeIn .45s ease both; }
+@media (prefers-reduced-motion:reduce){
+  .resource-article-grid.icons-loading .resource-article-icon{ animation:none; }
+  .resource-article-grid.icons-in .resource-article-icon{ animation:none; }
+}

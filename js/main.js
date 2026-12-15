@@ -877,6 +877,41 @@ if(backToTop){
     });
 
     renderPaginationControls(totalPages);
+    revealIcons(visible.slice(pageStart, pageEnd), visible.slice(pageEnd, pageEnd + PAGE_SIZE));
+  }
+
+  // The article icons arrive one by one, which looked like a stutter. Show a
+  // shimmer in their place until every icon on this page is ready, then fade
+  // them all in together. The next page's icons are fetched quietly afterwards.
+  const iconCache = {};
+  let iconRun = 0;
+  function iconUrl(card){
+    const el = card.querySelector('.resource-article-icon');
+    const m = el && /url\(["']?([^"')]+)["']?\)/.exec(el.getAttribute('style') || '');
+    return m ? m[1] : '';
+  }
+  function loadIcon(url){
+    if(!iconCache[url]) iconCache[url] = new Promise(done => {
+      const img = new Image();
+      img.onload = img.onerror = done;
+      img.src = url;
+      if(img.complete) done();
+    });
+    return iconCache[url];
+  }
+  function revealIcons(pageCards, nextCards){
+    const run = ++iconRun;
+    const urls = pageCards.map(iconUrl).filter(Boolean);
+    grid.classList.remove('icons-in');
+    grid.classList.add('icons-loading');
+    const timeout = new Promise(done => setTimeout(done, 5000));
+    Promise.race([ Promise.all(urls.map(loadIcon)), timeout ]).then(() => {
+      if(run !== iconRun) return;
+      grid.classList.remove('icons-loading');
+      grid.classList.add('icons-in');
+      setTimeout(() => { if(run === iconRun) grid.classList.remove('icons-in'); }, 600);
+      setTimeout(() => nextCards.map(iconUrl).filter(Boolean).forEach(loadIcon), 300);
+    });
   }
 
   if(filterNav){
