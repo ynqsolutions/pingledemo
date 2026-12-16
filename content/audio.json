@@ -1390,6 +1390,57 @@
           "v": "f9b1221b"
         }
       }
+    },
+    {
+      "slug": "blog-restaurant-higher-wage-instead-of-tips",
+      "tags": [
+        "restaurant",
+        "tips"
+      ],
+      "label": {
+        "en": "Higher wage instead of tips",
+        "es": "Sueldo en vez de propinas"
+      },
+      "audio": {
+        "en": {
+          "sec": 300,
+          "v": "5892dbd2"
+        }
+      }
+    },
+    {
+      "slug": "blog-is-my-employer-stealing-tips",
+      "tags": [
+        "restaurant",
+        "tips"
+      ],
+      "label": {
+        "en": "Missing or stolen tips",
+        "es": "Propinas robadas"
+      },
+      "audio": {
+        "en": {
+          "sec": 296,
+          "v": "b2067407"
+        }
+      }
+    },
+    {
+      "slug": "blog-fired-over-company-holiday-party",
+      "tags": [
+        "office",
+        "termination"
+      ],
+      "label": {
+        "en": "Holiday party firing",
+        "es": "Despido por fiesta"
+      },
+      "audio": {
+        "en": {
+          "sec": 295,
+          "v": "017bd9dc"
+        }
+      }
     }
   ],
   "generate_langs": [
