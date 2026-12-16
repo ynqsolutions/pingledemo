@@ -51,14 +51,24 @@ export default async (req) => {
   }
 
   const now = hits.filter(h => h.ms >= from), views = now.filter(h => h.e === 'view');
-  // Calendar days in the viewer's time zone.
-  const local = ms => utcDay(ms - tz * 60000);
-  const perDay = {};
-  views.forEach(h => { const k = local(h.ms); const p = perDay[k] || (perDay[k] = { view: 0, v: new Set() }); p.view++; p.v.add(h.v); });
+  // Calendar days and hours in the viewer's time zone. Each day carries its
+  // page views, visitors and action counts; "hours" holds page views per hour.
+  const perDay = {}, hours = {};
+  now.forEach(h => {
+    const lms = h.ms - tz * 60000, k = utcDay(lms);
+    const p = perDay[k] || (perDay[k] = { view: 0, call: 0, case: 0, consult: 0, form: 0, v: new Set() });
+    if(typeof p[h.e] === 'number') p[h.e]++;
+    if(h.e === 'view'){ p.v.add(h.v); (hours[k] || (hours[k] = new Array(24).fill(0)))[new Date(lms).getUTCHours()]++; }
+  });
   const firstOfVisitor = [...new Map(now.map(h => [h.v, h])).values()];
+  // People on the site lately, when the range runs up to now.
+  const nowMs = Date.now(), lately = to > nowMs ? now.filter(h => h.ms >= nowMs - 30 * 60000) : null;
   return Response.json({
     totals: summarize(now), prev: summarize(hits.filter(h => h.ms < from)),
-    days: Object.fromEntries(Object.entries(perDay).map(([k, p]) => [k, { views: p.view, visitors: p.v.size }])),
+    days: Object.fromEntries(Object.entries(perDay).map(([k, p]) => [k, { views: p.view, visitors: p.v.size, call: p.call, case: p.case, consult: p.consult, form: p.form }])),
+    hours,
+    recent: lately ? { minutes: 30, visitors: new Set(lately.map(h => h.v)).size, views: lately.filter(h => h.e === 'view').length } : null,
+    actionPages: top(now.filter(h => h.e !== 'view'), 'p', 8),
     pages: top(views, 'p', 12), sources: top(views, 's', 8), sites: top(views, 'h', 8),
     devices: top(firstOfVisitor, 'd', 4), cities: top(firstOfVisitor, 'c', 10),
     languages: top(views.map(h => ({ l: /-es\.html$/.test(h.p) ? 'Spanish' : 'English' })), 'l', 2)
