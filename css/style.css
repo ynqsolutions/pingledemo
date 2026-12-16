@@ -2797,14 +2797,6 @@ p.article-disclaimer{
   padding-top:20px;
   border-top:1px solid var(--paper-line);
 }
-.page-article .legal-body-inner h2::before{
-  content:"";
-  display:block;
-  width:36px;
-  height:3px;
-  background:var(--gold-500);
-  margin-bottom:14px;
-}
 .page-article .legal-body-inner h3{ font-size:19px; scroll-margin-top:100px; }
 
 
@@ -5289,14 +5281,6 @@ p.article-disclaimer{
    count) so the input doesn't look oversized for what's typed into
    it. Left-aligned within its grid cell since max-width intentionally
    keeps it from stretching to fill the column. */
-.calc-field-narrow > input,
-.calc-field-narrow > select,
-.calc-field-narrow > .calc-dollar-input,
-.calc-field-narrow > .calc-affix-input{ max-width:120px; }
-.calc-field-medium > input,
-.calc-field-medium > select,
-.calc-field-medium > .calc-dollar-input,
-.calc-field-medium > .calc-affix-input{ max-width:190px; }
 .calc-optional{
   text-transform:none;
   font-weight:500;
@@ -6253,3 +6237,99 @@ p.article-published{ margin-top:10px; font-size:12px !important; line-height:1.4
   .resource-article-grid.icons-loading .resource-article-icon{ animation:none; }
   .resource-article-grid.icons-in .resource-article-icon{ animation:none; }
 }
+
+/* ===== Calculator forms: even columns, same-height controls, smoother motion ===== */
+.calc-row-2, .calc-row-2.calc-row-2-keep{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-auto-flow:column; gap:8px 16px; }
+.calc-row-2 .calc-label-row{ align-self:end; }
+.calc-inputs [id$="FieldsRow"] > .calc-row-2 + .calc-row-2{ margin-top:18px; }
+.calc-inputs label{ line-height:1.35; }
+.calc-inputs input:not([type="range"]):not([type="checkbox"]),
+.calc-inputs select{
+  width:100%; min-width:0; height:46px; box-sizing:border-box;
+  padding-top:0; padding-bottom:0; font-size:16px; line-height:normal;
+  transition:border-color .18s ease, box-shadow .18s ease, background-color .18s ease, opacity .18s ease;
+}
+.calc-inputs input:not([type="range"]):not([type="checkbox"]):hover:not(:disabled):not(:focus),
+.calc-inputs select:hover:not(:disabled):not(:focus){ border-color:#C9BE9F; }
+.calc-inputs input:not([type="range"]):not([type="checkbox"]):focus,
+.calc-inputs select:focus{ border-color:var(--gold-500); box-shadow:0 0 0 3px rgba(179,138,60,0.18); }
+.calc-inputs select{ padding-right:38px; text-overflow:ellipsis; cursor:pointer; }
+.calc-inputs input[type="date"], .calc-inputs input[type="time"]{ -webkit-appearance:none; appearance:none; display:block; text-align:left; }
+.calc-inputs input::-webkit-date-and-time-value{ text-align:left; }
+.calc-inputs input::-webkit-calendar-picker-indicator{ opacity:.55; cursor:pointer; transition:opacity .15s ease; }
+.calc-inputs input::-webkit-calendar-picker-indicator:hover{ opacity:1; }
+.calc-inputs input[type="number"]{ -moz-appearance:textfield; }
+.calc-inputs input[type="number"]::-webkit-inner-spin-button,
+.calc-inputs input[type="number"]::-webkit-outer-spin-button{ -webkit-appearance:none; margin:0; }
+.calc-affix-input:not(:has(.calc-affix-left)) input,
+.calc-affix-input:has(.calc-affix-left[hidden]) input{ padding-left:14px; }
+.calc-affix-input:has(.calc-affix-right[hidden]) input{ padding-right:14px; }
+.calc-rate-toggle-row .form-row{ flex:0 1 180px; }
+.calc-toggle-row{ height:46px; }
+
+.calc-formula-options{ grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); }
+.calc-formula-opt{ min-width:0; transition:border-color .18s ease, background-color .18s ease, box-shadow .18s ease, transform .12s ease; }
+.calc-formula-opt:active{ transform:scale(.97); }
+.calc-formula-opt.is-active{ box-shadow:0 6px 14px -10px rgba(179,138,60,0.9); }
+.calc-formula-opt span{ transition:color .18s ease; }
+
+.tip-roster-head, .tip-roster-row{ grid-template-columns:minmax(0,1fr) 92px 46px; }
+.calc-inputs .tip-roster-row input{ padding-left:12px; padding-right:12px; }
+.tip-roster-remove{ width:46px; height:46px; transition:border-color .15s ease, color .15s ease, background-color .15s ease, transform .12s ease; }
+.tip-roster-remove:hover{ background:rgba(179,60,60,0.06); }
+.tip-roster-remove:active, .tip-roster-add:active{ transform:scale(.95); }
+.tip-roster-add{ transition:border-color .15s ease, background-color .15s ease, transform .12s ease; }
+.tip-roster-add:hover{ background:rgba(179,138,60,0.07); }
+.tip-roster-row{ animation:calcRise .28s ease backwards; }
+
+.calc-submit-btn{ transition:transform .15s ease, background .2s ease, box-shadow .2s ease, opacity .2s ease; }
+.calc-submit-btn:hover:not(:disabled){ transform:translateY(-1px); box-shadow:0 12px 22px -14px rgba(179,138,60,0.9); }
+.calc-submit-btn:active:not(:disabled){ transform:translateY(0) scale(.99); }
+.calc-submit-btn:disabled{ opacity:.7; cursor:progress; }
+.calc-tip.glossary-term{ transition:border-color .15s ease, color .15s ease, transform .15s ease; }
+.calc-tip.glossary-term:hover{ transform:scale(1.12); }
+.calc-slider::-webkit-slider-thumb{ transition:transform .15s ease, box-shadow .15s ease; }
+.calc-slider::-webkit-slider-thumb:hover{ transform:scale(1.08); }
+.calc-slider:active::-webkit-slider-thumb{ transform:scale(1.14); box-shadow:inset 0 0 0 6px var(--navy-950), 0 0 0 6px rgba(179,138,60,0.18); }
+.calc-slider:focus-visible::-webkit-slider-thumb{ box-shadow:inset 0 0 0 6px var(--navy-950), 0 0 0 5px rgba(179,138,60,0.25); }
+
+/* Fields that appear when an option is picked, and error feedback */
+@keyframes calcRise{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+@keyframes calcShake{ 20%{ transform:translateX(-4px); } 40%{ transform:translateX(4px); } 60%{ transform:translateX(-3px); } 80%{ transform:translateX(2px); } }
+.calc-inputs [id$="FieldRow"]:not([hidden]), .calc-inputs [id$="FieldsRow"]:not([hidden]){ animation:calcRise .3s ease backwards; }
+.calc-input-error{ animation:calcShake .35s ease; box-shadow:0 0 0 3px rgba(192,57,43,0.14); }
+
+/* Page load, loading overlay and result reveal */
+.calc-inputs{ animation:calcRise .55s cubic-bezier(.2,.8,.2,1) backwards; }
+.calc-result{ animation:calcRise .55s cubic-bezier(.2,.8,.2,1) .08s backwards; }
+.calc-result-inner{ transition:filter .45s ease, opacity .45s ease; }
+.calc-result-inner.is-blurred{ opacity:.8; }
+.calc-result-loading{ transition:opacity .3s ease, visibility .3s ease; }
+.calc-result-loading[hidden]{ display:flex; opacity:0; visibility:hidden; pointer-events:none; }
+.calc-result-inner:not(.is-blurred) > *{ animation:calcRise .45s ease backwards; }
+.calc-result-inner:not(.is-blurred) > :nth-child(2){ animation-delay:.05s; }
+.calc-result-inner:not(.is-blurred) > :nth-child(3){ animation-delay:.1s; }
+.calc-result-inner:not(.is-blurred) > :nth-child(4){ animation-delay:.15s; }
+.calc-result-inner:not(.is-blurred) > :nth-child(n+5){ animation-delay:.2s; }
+
+@media (max-width:560px){
+  .calc-inputs{ padding:22px 18px; }
+  .calc-result{ padding:22px 18px; }
+  /* Stack fields with full spacing between them (label, field, then the next label). */
+  .calc-row-2, .calc-row-2.calc-row-2-keep{ display:flex; flex-direction:column; gap:18px; }
+  .calc-row-2 .form-row{ display:flex; }
+  .calc-row-2 .calc-label-row{ align-self:auto; }
+  .calc-formula-options{ grid-auto-flow:row; grid-auto-columns:auto; grid-template-columns:1fr; }
+  .calc-formula-options:not(:has(> :nth-child(3))){ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .tip-roster-head, .tip-roster-row{ grid-template-columns:minmax(0,1fr) 72px 40px; gap:6px; }
+  .tip-roster-remove{ width:40px; }
+  .calc-inputs .tip-roster-row input{ padding-left:10px; padding-right:10px; text-overflow:ellipsis; }
+}
+@media (prefers-reduced-motion:reduce){
+  .calc-inputs, .calc-result, .tip-roster-row, .calc-input-error,
+  .calc-inputs [id$="FieldRow"], .calc-inputs [id$="FieldsRow"],
+  .calc-result-inner:not(.is-blurred) > *{ animation:none !important; }
+  .calc-result-inner, .calc-result-loading, .calc-submit-btn, .calc-formula-opt{ transition:none; }
+}
+.calc-result-line{ gap:14px; }
+.calc-result-line span:last-child{ text-align:right; }
