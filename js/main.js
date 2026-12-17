@@ -1904,17 +1904,64 @@ document.querySelectorAll('.insta-grid').forEach(row => {
   if(off) return;
   const params = new URLSearchParams(location.search);
   const tag = params.has('gclid') ? 'gclid' : (params.get('utm_medium') || '') + ' ' + (params.get('utm_source') || '');
-  function send(event){
-    fetch('/api/hit', { method: 'POST', keepalive: true, body: JSON.stringify({ e: event, p: location.pathname, r: document.referrer, q: tag }) }).catch(function(){});
+  function send(event, extra){
+    fetch('/api/hit', { method: 'POST', keepalive: true, body: JSON.stringify(Object.assign({ e: event, p: location.pathname, r: document.referrer, q: tag }, extra)) }).catch(function(){});
   }
   send('view');
+
+  // How people use each page: seconds they were really here, how far down they
+  // got, the last heading they scrolled to, and which links and buttons they
+  // pressed. Only link/button names and where they go are sent, never anything
+  // typed into a form. One page view can report more than once (leave the tab,
+  // come back, leave again); the stats keep the largest.
+  const visit = Math.random().toString(36).slice(2, 8);
+  let secs = 0, sent = 0, lastAct = Date.now(), maxScroll = 0, heading = '', hi = -1, heads = null, clicks = 0, ticking = false;
+  const playing = function(){ return Array.prototype.some.call(document.querySelectorAll('audio'), function(m){ return !m.paused; }); };
+  setInterval(function(){
+    if(document.visibilityState === 'visible' && (Date.now() - lastAct < 30000 || playing())) secs++;
+  }, 1000);
+  ['scroll', 'pointermove', 'keydown', 'touchstart', 'click'].forEach(function(t){
+    window.addEventListener(t, function(){ lastAct = Date.now(); }, { passive: true, capture: true });
+  });
+  function measure(){
+    ticking = false;
+    const view = window.innerHeight, doc = document.documentElement;
+    maxScroll = Math.max(maxScroll, Math.min(100, Math.round((window.scrollY + view) / Math.max(doc.scrollHeight, view) * 100)));
+    if(!heads) heads = Array.prototype.filter.call(document.querySelectorAll('h2, h3'), function(h){ return !h.closest('header, nav, footer, aside, .modal'); });
+    while(hi + 1 < heads.length && heads[hi + 1].getBoundingClientRect().top < view) hi++;
+    if(hi >= 0) heading = (heads[hi].textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(measure); } }, { passive: true });
+  function report(){
+    measure();
+    if(secs <= sent) return;
+    sent = secs;
+    send('leave', { n: visit, t: Math.min(secs, 1800), s: maxScroll, g: heading });
+  }
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') report(); });
+  window.addEventListener('pagehide', report);
+
   document.addEventListener('click', function(e){
     const a = e.isTrusted && e.target.closest && e.target.closest('a[href]');
-    if(!a) return;
-    const href = a.getAttribute('href');
-    if(href.indexOf('tel:') === 0) send('call');
-    else if(href.indexOf('case-review') !== -1) send('case');
-    else if(href.indexOf('schedule-consultation') !== -1) send('consult');
+    if(a){
+      const href = a.getAttribute('href');
+      if(href.indexOf('tel:') === 0) send('call');
+      else if(href.indexOf('case-review') !== -1) send('case');
+      else if(href.indexOf('schedule-consultation') !== -1) send('consult');
+    }
+    const t = e.isTrusted && e.target.closest && e.target.closest('a[href], button');
+    if(!t || clicks >= 10) return;
+    const l = (t.getAttribute('aria-label') || t.textContent || t.title || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    let u = '';
+    if(t.tagName === 'A'){
+      try {
+        const x = new URL(t.href, location.href);
+        u = /^https?:$/.test(x.protocol) ? (x.hostname.replace(/^www\./, '') === 'pinglelaw.com' ? x.pathname.replace(/index\.html$/, '') + x.hash.slice(0, 20) : x.hostname) : x.protocol;
+      } catch (err) {}
+    }
+    if(!l && !u) return;
+    clicks++;
+    send('click', { l: l, u: u.slice(0, 60) });
   }, true);
   document.addEventListener('submit', function(e){
     if(!e.target.querySelector('#newsletterEmail')) send('form');

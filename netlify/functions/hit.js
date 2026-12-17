@@ -1,6 +1,8 @@
 // First-party website stats: js/main.js posts one small hit per page view and
 // per call / case review / consultation / form action. No IP address or cookie
-// is stored; "visitor" is a one-way hash of IP + browser + day.
+// is stored; "visitor" is a one-way hash of IP + browser + day. Two more kinds
+// describe how a page was used: 'leave' (seconds on the page, how far down,
+// last heading reached) and 'click' (name and destination of a link or button).
 //
 // Each hit is one empty-bodied blob whose KEY holds the data, so the stats
 // function only has to list keys, never open them:
@@ -11,7 +13,9 @@ import { getStore } from '@netlify/blobs';
 import { createHash } from 'node:crypto';
 
 const BOT_RE = /bot|crawl|spider|slurp|preview|facebookexternalhit|headless|lighthouse|monitor|uptime|curl|wget|python/i;
-const EVENTS = new Set(['view', 'call', 'case', 'consult', 'form']);
+const EVENTS = new Set(['view', 'call', 'case', 'consult', 'form', 'leave', 'click']);
+const text = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+const whole = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(v)) || 0));
 
 const hostOf = url => { try { return new URL(url).hostname.replace(/^www\./, '').slice(0, 40); } catch (e) { return ''; } };
 
@@ -45,6 +49,12 @@ export default async (req, context) => {
     c: [(geo.city || '').slice(0, 40), (geo.subdivision && geo.subdivision.code) || ''].filter(Boolean).join(', '),
     v: createHash('sha256').update(ip + '|' + ua + '|' + day).digest('hex').slice(0, 10)
   };
+  // Usage events stay small (no source or city) so their keys stay short.
+  if(body.e === 'leave') Object.assign(rec, { s: undefined, h: undefined, c: undefined, n: text(body.n, 8), t: whole(body.t, 0, 1800), x: whole(body.s, 0, 100), g: text(body.g, 40) });
+  else if(body.e === 'click'){
+    if(!text(body.l, 40) && !text(body.u, 60)) return done;
+    Object.assign(rec, { s: undefined, h: undefined, c: undefined, l: text(body.l, 40), u: text(body.u, 60) });
+  }
   const key = `v/${day}/${now.getTime()}-${Math.random().toString(36).slice(2, 7)}/${Buffer.from(JSON.stringify(rec)).toString('base64url')}`;
   const pending = getStore('web-stats').set(key, '1').catch(err => console.log('[hit] ' + (err && err.message)));
   if(context && context.waitUntil) context.waitUntil(pending); else await pending;
