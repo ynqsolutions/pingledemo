@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Barlow+Condensed:wght@500;600;700&family=Fraunces:wght@600;800&display=swap" rel="stylesheet">
 <style>
   /* ---- Admin dashboard ----
      Edits the announcement banner, settlement tiles, legal team, and
@@ -1532,6 +1532,143 @@
     .bx-savebar{ bottom:10px; }
   }
 
+  /* ---- Content pages (ed-*): items drawn like the site, edited underneath.
+     sv-* is a settlement tile, tm-* a team card, ig-* an Instagram square,
+     rv-* the rating page. Sizes inside a tile follow the tile's own width. ---- */
+  .ed-root .ws-tiles{ grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); }
+  .ed-group{ margin:20px 0 10px; font-size:12px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
+  .ed-group:first-of-type{ margin-top:0; }
+  .ed-grid{ display:grid; gap:16px; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); align-items:stretch; }
+  .ed-grid.is-settlements{ grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); }
+  .ed-grid.is-instagram{ grid-template-columns:repeat(6, minmax(0,1fr)); gap:12px; }
+  .ed-cell{ position:relative; display:block; min-width:0; padding:0; border:0; background:none; border-radius:13px; cursor:pointer; text-align:inherit; font:inherit; color:inherit; outline:2px solid transparent; outline-offset:3px; transition:outline-color .15s ease, transform .2s ease, box-shadow .2s ease; }
+  .ed-cell:hover:not(:disabled){ transform:translateY(-3px); }
+  .ed-cell:focus-visible{ outline-color:var(--accent); }
+  .ed-cell.is-on{ outline-color:var(--accent); box-shadow:0 0 0 7px var(--accent-100); }
+  .ed-cell.has-error{ outline-color:var(--danger); box-shadow:0 0 0 7px var(--danger-100); }
+  .ed-cell.is-new{ animation:wsRise .4s cubic-bezier(.2,.8,.2,1) backwards; }
+  .ed-cell-n{ position:absolute; z-index:4; left:-7px; top:-7px; min-width:22px; height:22px; padding:0 6px; border-radius:11px; box-shadow:0 0 0 2px #fff; background:#374151; color:#fff; font-size:12px; font-weight:600; display:grid; place-items:center; transition:background .15s ease; }
+  .ed-cell.is-on .ed-cell-n{ background:var(--accent); }
+  .ed-cell.has-error .ed-cell-n{ background:var(--danger); }
+  .ed-add{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-height:128px; border:1.5px dashed var(--line-strong); color:var(--muted); font-size:13.5px; font-weight:500; transition:border-color .15s ease, background .15s ease, color .15s ease, transform .2s ease; }
+  .ed-add:hover:not(:disabled){ border-color:var(--accent); color:var(--accent-700); background:var(--accent-50); }
+  .ed-add:disabled{ opacity:.45; cursor:not-allowed; }
+  .ed-add svg{ width:20px; height:20px; }
+  .view.is-entering .ed-grid > .ed-cell{ animation:wsRise .45s cubic-bezier(.2,.8,.2,1) backwards; }
+  .view.is-entering .ed-grid > :nth-child(2){ animation-delay:.04s; } .view.is-entering .ed-grid > :nth-child(3){ animation-delay:.08s; }
+  .view.is-entering .ed-grid > :nth-child(4){ animation-delay:.12s; } .view.is-entering .ed-grid > :nth-child(5){ animation-delay:.16s; }
+  .view.is-entering .ed-grid > :nth-child(n+6){ animation-delay:.2s; }
+
+  .sv-tile{ position:relative; container-type:inline-size; aspect-ratio:1; border-radius:12px; overflow:hidden; background:#0A0F27 url('/assets/settlement_bg.png') center/cover no-repeat; color:#fff; }
+  .sv-tile::after{ content:''; position:absolute; right:-12%; bottom:4%; width:80%; height:92%; background:radial-gradient(ellipse at center 55%, rgba(255,215,130,.45) 0%, rgba(255,215,130,.18) 42%, transparent 70%); filter:blur(18px); pointer-events:none; }
+  .sv-photo{ position:absolute; z-index:1; right:-12%; bottom:0; width:80%; height:100%; background:bottom center/contain no-repeat; }
+  .sv-txt{ position:relative; z-index:2; display:flex; flex-direction:column; max-width:62%; padding:7.5cqw 6.5cqw; }
+  .sv-eye{ font:700 clamp(8px, 3.7cqw, 12.5px)/1.2 'Barlow Condensed', sans-serif; letter-spacing:.32em; text-transform:uppercase; color:rgba(255,255,255,.85); }
+  .sv-amt{ margin-top:2px; font:800 clamp(24px, 17cqw, 60px)/1 'Fraunces', serif; color:#B38A3C; }
+  .sv-amt.is-empty{ opacity:.4; }
+  .sv-type{ margin-top:3.2cqw; font:700 clamp(10px, 4.8cqw, 16px)/1.28 'Barlow Condensed', sans-serif; letter-spacing:.01em; text-transform:uppercase; }
+  .sv-occ{ margin-top:1.2cqw; font:500 clamp(9px, 3.9cqw, 13px)/1.25 'Barlow Condensed', sans-serif; letter-spacing:.02em; color:rgba(255,255,255,.7); }
+  .sv-tap{ position:absolute; z-index:3; left:6.5cqw; bottom:6.5cqw; padding:3.2cqw 5cqw; border-radius:3px; background:#fff; color:#0A0F27; font:700 clamp(8px, 3.8cqw, 12.5px)/1 'Barlow Condensed', sans-serif; letter-spacing:.02em; text-transform:uppercase; }
+  .sv-back{ display:flex; flex-direction:column; justify-content:center; padding:8.5cqw 8.5cqw 6.5cqw; background:#0A0F27; }
+  .sv-back::after{ display:none; }
+  .sv-back b{ font:600 clamp(13px, 6.2cqw, 19px)/1.2 'Fraunces', serif; color:#C9A24F; }
+  .sv-loc{ margin:1.4cqw 0 4cqw; font:500 clamp(9px, 3.8cqw, 11.5px)/1.3 'Barlow Condensed', sans-serif; letter-spacing:.05em; text-transform:uppercase; color:#DEBE7C; }
+  .sv-back p{ margin:0 0 3cqw; font-size:clamp(9px, 4.4cqw, 13.5px); line-height:1.55; color:rgba(255,255,255,.8); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:8; overflow:hidden; }
+  .sv-back .sv-fine{ margin:auto 0 0; font-size:clamp(7px, 3.5cqw, 11px); line-height:1.5; color:rgba(255,255,255,.45); -webkit-line-clamp:3; }
+
+  .ig-sq{ aspect-ratio:1; border-radius:10px; background:var(--field) center/cover no-repeat; display:grid; place-items:center; color:var(--soft); }
+  .ig-sq svg{ width:30%; height:30%; }
+
+  .tm-card{ container-type:inline-size; display:flex; flex-direction:column; align-items:center; text-align:center; height:100%; }
+  .tm-photo{ width:100%; aspect-ratio:275 / 363; background:#EAE4D4 center/cover no-repeat; display:grid; place-items:center; color:#B9AF95; }
+  .tm-photo svg{ width:34%; height:auto; }
+  .tm-title{ margin-top:6cqw; font:700 clamp(9px, 4.6cqw, 12.5px)/1.3 'Barlow Condensed', sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#B38A3C; }
+  .tm-name{ margin-top:1.2cqw; font:600 clamp(13px, 7.4cqw, 20px)/1.2 'Fraunces', serif; color:#0A0F27; }
+  .tm-mail{ margin-top:3.5cqw; width:clamp(22px, 12cqw, 34px); aspect-ratio:1; border-radius:50%; border:1.5px solid #D8CFB6; color:#151F49; display:grid; place-items:center; }
+  .tm-mail svg{ width:52%; height:52%; }
+  .tm-more{ margin-top:4.5cqw; padding-bottom:2px; border-bottom:1px solid #B38A3C; font:700 clamp(9px, 4.6cqw, 13px)/1.2 'Barlow Condensed', sans-serif; letter-spacing:.05em; text-transform:uppercase; color:#151F49; }
+  .tm-bio{ border:1px solid #D8CFB6; padding:8cqw; }
+  .tm-bio p{ margin:0; font:500 clamp(9px, 5cqw, 14.5px)/1.5 'Barlow Condensed', sans-serif; color:#4B4F63; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:15; overflow:hidden; }
+  .tm-card.is-staff{ background:#fff; border:1px solid var(--line); border-radius:6px; box-shadow:0 8px 20px rgba(10,15,39,.10); padding:3cqw 3cqw 7cqw; }
+  .tm-band{ position:relative; align-self:stretch; height:19cqw; margin-bottom:11cqw; background:#EAE4D4; }
+  .tm-band span{ position:absolute; left:50%; top:8cqw; transform:translateX(-50%); width:20cqw; height:20cqw; border-radius:50%; display:grid; place-items:center; background:#fff; border:2px solid #D8CFB6; font:600 8.5cqw/1 'Fraunces', serif; color:#151F49; }
+  .tm-card.is-staff .tm-title{ margin-top:3.5cqw; padding:0 4px; }
+
+  .ed-detail h3{ display:flex; align-items:center; gap:9px; }
+  .ed-tools{ display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+  .ed-tools .btn{ padding:7px 10px; gap:5px; }
+  .ed-tools .btn svg{ width:14px; height:14px; }
+  .ed-detail .bx-num{ background:var(--accent); }
+  .ed-detail.is-in .ed-body{ animation:wsRise .35s cubic-bezier(.2,.8,.2,1) backwards; }
+  .ed-body{ display:grid; grid-template-columns:minmax(0,1fr); gap:22px; }
+  .ed-form{ min-width:0; }
+  .ed-sec + .ed-sec{ margin-top:22px; padding-top:20px; border-top:1px solid var(--line); }
+  .ed-sec-h{ display:flex; align-items:baseline; gap:6px 10px; flex-wrap:wrap; margin-bottom:14px; }
+  .ed-step{ align-self:center; flex:none; width:22px; height:22px; border-radius:50%; background:var(--accent-100); color:var(--accent-700); font-size:12px; font-weight:600; display:grid; place-items:center; }
+  .ed-sec-h b{ font-size:14px; font-weight:600; }
+  .ed-sec-h > span:last-child{ font-size:13px; color:var(--muted); }
+  .ed-fields{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px 16px; }
+  .ed-form .field input[type="text"], .ed-form .field input[type="email"], .ed-form .field textarea, .ed-form .field select{ padding:10px 12px; font-size:14px; border-width:1px; border-radius:9px; }
+  .ed-form .field label{ font-size:13px; }
+  .ed-form .photo{ grid-template-columns:88px minmax(0,1fr); gap:14px; padding:12px; border:1.5px dashed var(--line-strong); border-radius:12px; transition:border-color .15s ease, background .15s ease; }
+  .ed-form .photo.is-drop{ border-color:var(--accent); background:var(--accent-50); }
+  .ed-form .photo-preview{ width:88px; height:88px; border-radius:10px; }
+  .photo-drop{ font-size:12px; color:var(--soft); }
+  .ed-pv{ order:-1; min-width:0; border:1px solid var(--line); border-radius:14px; background:var(--field); padding:14px; }
+  .ed-pv-h{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px; min-height:28px; }
+  .ed-pv-tools{ display:flex; gap:6px; flex-wrap:wrap; }
+  .ed-pv-stage{ max-width:300px; margin:0 auto; }
+  .ed-pv-stage.is-team{ max-width:220px; }
+  .ed-pv-note{ display:flex; flex-direction:column; gap:4px; margin:12px 0 0; font-size:12.5px; color:var(--muted); overflow-wrap:anywhere; }
+  .ed-pv-note a{ color:var(--accent-700); font-weight:500; }
+  .ed-pv-note a:hover{ text-decoration:underline; }
+  .ed-flip{ perspective:1200px; cursor:pointer; outline:none; border-radius:12px; }
+  .ed-flip:focus-visible{ box-shadow:0 0 0 3px var(--accent-100); }
+  .ed-flip-in{ display:grid; transform-style:preserve-3d; transition:transform .6s cubic-bezier(.4,.1,.2,1); }
+  .ed-flip.is-back .ed-flip-in{ transform:rotateY(180deg); }
+  .ed-flip-face{ grid-area:1 / 1; min-width:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; transition:visibility 0s linear .3s; }
+  .ed-flip-face.is-back{ transform:rotateY(180deg); visibility:hidden; }
+  .ed-flip.is-back .ed-flip-face{ visibility:hidden; }
+  .ed-flip.is-back .ed-flip-face.is-back{ visibility:visible; }
+
+  .rv-big-stars{ position:relative; display:inline-block; font-size:30px; line-height:1; letter-spacing:3px; color:#E5E7EB; white-space:nowrap; }
+  .rv-big-stars i{ position:absolute; left:0; top:0; overflow:hidden; white-space:nowrap; font-style:normal; color:#B38A3C; transition:width .5s cubic-bezier(.2,.8,.2,1); }
+  .rv-shows{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+  .rv-show{ min-width:0; border:1px solid #E4DCC8; border-radius:12px; padding:12px 16px 14px; background:#F3EFE6; }
+  .rv-show small{ display:block; margin-bottom:8px; font-size:11.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#8A8472; }
+  .rv-trust{ display:flex; flex-direction:column; }
+  .rv-stars{ font-size:22px; line-height:1.2; letter-spacing:2px; color:#B38A3C; }
+  .rv-trust > span:last-child{ font:500 15px/1.3 'Barlow Condensed', sans-serif; letter-spacing:.04em; text-transform:uppercase; color:#4B4F63; }
+  .rv-trust i{ display:inline-block; width:5px; height:5px; margin:0 9px; border-radius:50%; background:#B38A3C; vertical-align:middle; position:relative; top:-1px; }
+  .rv-cr{ display:flex; align-items:center; gap:12px; }
+  .rv-cr-star{ font-size:32px; line-height:1; color:#B38A3C; }
+  .rv-cr b{ display:block; font:600 26px/1.1 'Fraunces', serif; color:#0A0F27; }
+  .rv-cr em{ font:400 15px/1 'Inter', sans-serif; color:#6B6F80; }
+  .rv-cr span span{ display:block; margin-top:2px; font-size:13px; color:#4B4F63; }
+  .rv-input{ display:flex; align-items:stretch; gap:6px; max-width:260px; }
+  .ed-form .rv-input input{ text-align:center; font-size:18px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .rv-step{ flex:none; width:44px; border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--ink); display:grid; place-items:center; cursor:pointer; transition:background .15s ease, border-color .15s ease; }
+  .rv-step:hover:not(:disabled){ background:var(--field); border-color:var(--line-strong); }
+  .rv-step:focus-visible{ outline:none; box-shadow:0 0 0 3px var(--accent-100); border-color:var(--accent); }
+  .rv-step:disabled{ opacity:.45; cursor:not-allowed; }
+  .rv-step svg{ width:16px; height:16px; }
+
+  @container ws (min-width:760px){ .rv-shows{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+  @container ws (min-width:860px){
+    .ed-body{ grid-template-columns:minmax(0,1fr) 300px; gap:26px; }
+    .ed-pv{ order:0; position:sticky; top:84px; align-self:start; }
+  }
+  @container ws (max-width:560px){
+    .ed-fields{ grid-template-columns:minmax(0,1fr); }
+    .ed-root .ws-tiles{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .ed-grid, .ed-grid.is-settlements{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+    .ed-grid.is-instagram{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; }
+    .ed-form .photo{ grid-template-columns:64px minmax(0,1fr); }
+    .ed-form .photo-preview{ width:64px; height:64px; }
+    .ed-tools .btn span{ display:none; }
+    .ed-tools .btn{ padding:8px; }
+  }
+
   @media (prefers-reduced-motion: reduce){
     #statsView *, #statsView *::before, #statsView *::after, .ws-root *, .ws-root *::before, .ws-root *::after{ animation:none !important; transition:none !important; }
   }
@@ -2668,9 +2805,9 @@
   function applySearch(){
     var q = searchInput.value.trim().toLowerCase();
     var view = $('.view.is-active'); if(!view) return;
-    var rows = view.querySelectorAll('.item, .post-row, .tile, .bx-row');
+    var rows = view.querySelectorAll('.item, .post-row, .tile, .bx-row, .ed-cell:not(.ed-add)');
     rows.forEach(function(r){
-      var text = r.textContent;
+      var text = r.textContent + ' ' + (r.getAttribute('aria-label') || '');
       // Banner messages live in their text boxes, so search what is typed there too.
       if(r.classList.contains('bx-row')) Array.prototype.forEach.call(r.querySelectorAll('input'), function(i){ text += ' ' + i.value; });
       r.hidden = !!q && text.toLowerCase().indexOf(q) < 0;
@@ -2869,241 +3006,362 @@
     });
   }
 
-  // ---- Rendering: list editors ----
-  function editorRail(ed){
-    var items = 0; ed.def.lists.forEach(function(l){ items += (ed.model && ed.model[l.key] ? ed.model[l.key].length : 0); });
-    var rail = el('aside', { style: 'display:flex; flex-direction:column; gap:20px;' });
-    var status = el('span', { class: 'pill', 'data-role': 'status' });
-    rail.appendChild(el('div', { class: 'card', style: 'margin:0;' }, [
-      el('h2', { text: 'Summary' }),
-      el('div', { class: 'kv' }, [
-        el('div', {}, [ el('span', {}, [ icon(I.doc, '1.8'), 'Content' ]), el('b', { text: ed.def.title }) ]),
-        el('div', {}, [ el('span', {}, [ icon(I.hash, '1.8'), 'Total ' + ed.def.noun + 's' ]), el('b', { text: String(items) }) ]),
-        el('div', {}, [ el('span', {}, [ icon(I.cal, '1.8'), 'Last saved' ]), el('b', { text: ed.lastSaved ? ed.lastSaved.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'Not this session' }) ]),
-        el('div', {}, [ el('span', {}, [ icon(I.check, '1.8'), 'Status' ]), status ])
-      ])
-    ]));
-    rail.appendChild(el('div', { class: 'tip' }, [
-      el('span', { class: 'ico' }, [ icon(I.info) ]),
-      el('div', {}, [ el('b', { text: 'Tip: changes go live on deploy' }), el('p', { text: 'Saving commits to the site. The change appears on pinglelaw.com within a couple of minutes once the build finishes.' }) ])
-    ]));
-    return rail;
+  // ---- Content pages (Settlements, Reviews & Rating, Instagram, Legal Team):
+  // every item drawn the way the site shows it. Click one and its details open
+  // underneath, with a preview that follows what you type. ----
+  var ED_I = {
+    left: '<path d="M15 18l-6-6 6-6"/>', right: '<path d="M9 18l6-6-6-6"/>',
+    star: '<path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+    pin: '<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    coins: '<circle cx="9" cy="9" r="6"/><path d="M14.5 9.5a6 6 0 1 1-5 5"/>',
+    users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    scale: '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0L5 7zM19 7l-3 7a3.5 3.5 0 0 0 6 0l-3-7z"/>',
+    card: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6M7 13h10M7 16h4"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+    text: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+    minus: '<path d="M5 12h14"/>'
+  };
+  var ED_TEXT = {
+    settlements: { desc: 'The result tiles on the Results & Testimonials page, in this order. Each one flips over to show the city and the story.', where: 'On the Results page', add: 'Add tile',
+      foot: 'The amounts also run in the scrolling strip on the home and city pages. Saved changes reach the live site in a couple of minutes.' },
+    reviews: { desc: 'The star rating and review count at the top of the home page, every city page and the case review page, in English and Spanish.',
+      foot: 'Use your current Google figures. The count is shown with a + after it, so round down, never up. Saved changes reach the live site in a couple of minutes.' },
+    instagram: { desc: 'The six pictures under “Follow along on Instagram” on the home, city, About and Contact pages. Each one opens its post on Instagram.', where: 'On the site', add: 'Add post',
+      foot: 'There are always six. To swap one, pick it and choose a new picture and link. Square pictures look best. Saved changes reach the live site in a couple of minutes.' },
+    team: { desc: 'The attorney and staff cards on the About page. Attorneys come first with a photo, then staff.', where: 'On the About page', add: 'Add person',
+      foot: 'A title with Attorney, Partner, Counsel or Lawyer in it puts the person under Attorneys. Everyone else is listed under Staff with their initial. Saved changes reach the live site in a couple of minutes.' }
+  };
+  var ED_TITLES_ES = { 'founding partner': 'Socio Fundador', 'partner': 'Socio', 'attorney': 'Abogado/a', 'intake specialist': 'Especialista de Admisión', 'administrative assistant': 'Asistente de Administración', 'marketing': 'Mercadotecnia' };
+  var ED = {};
+  function edState(ed){ return ED[ed.key] || (ED[ed.key] = { sel: null, cells: new Map(), lang: 'en', pv: null }); }
+  function edList(ed){ return ed.def.lists[0]; }
+  function edItems(ed){ return ed.model[edList(ed).key]; }
+  function edIsAttorney(it){ return /\b(attorney|partner|counsel|lawyer)\b/i.test(it.title || ''); }
+  function edHasErr(ed, i){ var k = edList(ed).key + ':' + i + ':'; return Object.keys(ed.errors).some(function(e){ return e.indexOf(k) === 0; }); }
+  function edCap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function edNoun(ed){ return ed.key === 'team' ? 'person' : ed.def.noun; }
+  function edSaveBtn(ed){ return el('button', { type: 'button', class: 'btn btn-primary', 'data-role': 'save', onclick: function(){ saveEditor(ed); } }, [ 'Save Changes' ]); }
+  function edUndoBtn(ed){
+    return el('button', { type: 'button', class: 'btn btn-ghost', 'data-role': 'undo', hidden: true, onclick: function(){
+      if(!confirm('Undo every change since the last save?')) return;
+      ed.model = normalize(ed, JSON.parse(ed.pristine)); ed.errors = {}; ed.dirty = false; render(ed);
+    } }, [ icon(DV_I.undo, '2'), 'Undo' ]);
   }
+  function edBg(path){ return path ? 'background-image:url("' + previewSrc(path) + '")' : ''; }
 
-  // Per-section hero content: chips + graphic, computed from the editor's
-  // current model (null while it's still loading).
-  function editorHero(ed){
-    var m = ed.model, key = ed.key, chips = [], art = null;
-    if(key === 'settlements'){
-      var items = m ? (m.items || []) : [];
-      var total = items.reduce(function(s, it){ return s + parseAmount(it.amount); }, 0);
-      chips = [ { label: 'Tiles', value: m ? items.length : '\u2014' }, { label: 'Total shown', value: m ? money(total) : '\u2014' } ];
-      art = artSettlements(items);
-    } else if(key === 'reviews'){
-      var rv = m && m.items && m.items[0] || {};
-      chips = [ { label: 'Rating', value: m ? (rv.rating || '\u2014') + ' / 5' : '\u2014' }, { label: 'Reviews', value: m ? (rv.count || '\u2014') + '+' : '\u2014' } ];
-    } else if(key === 'instagram'){
-      var posts = m ? (m.items || []) : [];
-      chips = [ { label: 'Posts', value: m ? posts.length : '\u2014' }, { label: 'Pages', value: '18' } ];
-    } else if(key === 'team'){
-      var members = m ? (m.members || []) : [];
-      chips = [ { label: 'Members', value: m ? members.length : '\u2014' }, { label: 'Attorneys', value: m ? members.filter(function(x){ return /attorney|partner/i.test(x.title || ''); }).length : '\u2014' } ];
-      art = artTeam(members);
-    }
-    return viewHero({
-      kicker: 'Edit \u00b7 ' + ed.def.title,
-      title: ed.def.title,
-      sub: ed.def.desc,
-      chips: chips,
-      actions: [ el('button', { type: 'button', class: 'btn btn-primary', 'data-role': 'save', onclick: function(){ saveEditor(ed); } }, [ 'Save Changes' ]) ],
-      art: art
-    });
-  }
-
-  function render(ed){
-    if(ed.key === 'banner') return renderBanner(ed);
-    var def = ed.def, root = ed.root;
-    root.innerHTML = '';
-    root.appendChild(editorHero(ed));
-    var grid = el('div', { class: 'grid-rail' }), main = el('div', { style: 'min-width:0;' });
-    grid.appendChild(main); grid.appendChild(editorRail(ed)); root.appendChild(grid);
-
-    if(ed.busy && !ed.model){ main.appendChild(el('div', { class: 'loading', text: 'Loading…' })); renderStatus(ed); return; }
-    if(ed.loadError){ main.appendChild(el('div', { class: 'notice notice-error' }, [ icon(I.warn), el('div', { text: ed.loadError }) ])); renderStatus(ed); return; }
-    if(ed.readOnly) main.appendChild(el('div', { class: 'notice notice-warn' }, [ icon(I.info), el('div', {}, [ el('b', { text: 'Read-only. ' }), ed.readOnlyReason ]) ]));
-
-    def.lists.forEach(function(list){
-      var items = ed.model[list.key] || [];
-      var section = el('div', { class: 'list-section', 'data-list': list.key });
-      if(list.label || list.max != null){
-        section.appendChild(el('div', { class: 'list-section-head' }, [
-          el('h2', { text: list.label || def.title, 'data-lang': list.key === 'messages_en' ? 'EN' : list.key === 'messages_es' ? 'ES' : null }),
-          el('span', { text: items.length + (list.max != null ? ' of ' + list.max : '') + ' ' + def.noun + (items.length === 1 ? '' : 's') })
-        ]));
-      }
-      if(ed.errors['_' + list.key]) section.appendChild(el('div', { class: 'notice notice-error' }, [ icon(I.warn), el('div', { text: ed.errors['_' + list.key] }) ]));
-      var wrap = el('div', { class: 'items' + (def.compact ? ' is-compact-list' : '') });
-      if(def.compact && items.length){
-        var setAll = function(open){
-          var set = ed.openItems || (ed.openItems = new WeakSet());
-          items.forEach(function(it){ if(open) set.add(it); else set.delete(it); });
-          wrap.querySelectorAll('.item.is-compact').forEach(function(c){ c.classList.toggle('is-open', open); var h = c.querySelector('.c-head'); if(h) h.setAttribute('aria-expanded', String(open)); });
-        };
-        section.appendChild(el('div', { class: 'c-toolbar' }, [
-          el('span', { text: items.length + ' ' + def.noun + (items.length === 1 ? '' : 's') + ' \u00b7 click one to edit' }),
-          el('span', { class: 'c-toolbar-btns' }, [
-            el('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: function(){ setAll(true); } }, [ 'Expand all' ]),
-            el('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: function(){ setAll(false); } }, [ 'Collapse all' ])
-          ])
-        ]));
-      }
-      if(!items.length) wrap.appendChild(el('div', { class: 'empty-state', text: 'No ' + def.noun + 's yet. Add one below.' }));
-      items.forEach(function(item, i){ wrap.appendChild(renderItem(ed, list, item, i, items.length)); });
-      section.appendChild(wrap);
-      var canAdd = !ed.readOnly && (list.max == null || items.length < list.max);
-      section.appendChild(el('div', { class: 'add-row' }, [
-        el('button', { type: 'button', class: 'btn btn-ghost', disabled: !canAdd, onclick: function(){
-          var added = def.blank(); items.push(added);
-          if(def.compact) (ed.openItems || (ed.openItems = new WeakSet())).add(added);
-          markDirty(ed); render(ed);
-          var cards = ed.root.querySelectorAll('[data-list="' + list.key + '"] .item'), last = cards[cards.length - 1];
-          if(last){ last.scrollIntoView({ behavior: 'smooth', block: 'center' }); var first = last.querySelector('input, textarea, select'); if(first) first.focus(); }
-        } }, [ icon(I.plus), 'Add ' + def.noun ])
-      ]));
-      main.appendChild(section);
-    });
-    renderStatus(ed); applySearch();
-  }
-
-  function renderItem(ed, list, item, i, count){
-    var def = ed.def, items = ed.model[list.key];
-    var hasErr = def.fields.some(function(f){ return ed.errors[list.key + ':' + i + ':' + f.name]; });
-    var card = el('div', { class: 'item is-' + ed.key + (hasErr ? ' has-error' : '') });
-    var summaryText = def.summary(item);
-    var summary = el('div', { class: 'item-summary' + (summaryText ? '' : ' is-empty'), text: summaryText || 'New ' + def.noun });
-    var tools = el('div', { class: 'item-tools' }, [
-      el('button', { type: 'button', class: 'btn btn-ghost btn-icon', title: 'Move up', 'aria-label': 'Move up', disabled: ed.readOnly || i === 0, onclick: function(){ items.splice(i - 1, 0, items.splice(i, 1)[0]); markDirty(ed); render(ed); } }, [ icon(I.up) ]),
-      el('button', { type: 'button', class: 'btn btn-ghost btn-icon', title: 'Move down', 'aria-label': 'Move down', disabled: ed.readOnly || i === count - 1, onclick: function(){ items.splice(i + 1, 0, items.splice(i, 1)[0]); markDirty(ed); render(ed); } }, [ icon(I.down) ]),
-      el('button', { type: 'button', class: 'btn btn-danger btn-icon', title: 'Remove', 'aria-label': 'Remove', disabled: ed.readOnly || (list.min != null && count <= list.min), onclick: function(){ if(!confirm('Remove this ' + def.noun + '?')) return; items.splice(i, 1); markDirty(ed); render(ed); } }, [ icon(I.trash) ])
-    ]);
-    var compact = def.compact, refreshCompact = null, cThumb = null;
-    if(compact){
-      // Collapsed one-line row; open state is tracked per item object (a
-      // WeakSet), so it survives reordering and never touches saved data.
-      var openSet = ed.openItems || (ed.openItems = new WeakSet());
-      if(hasErr) openSet.add(item);
-      card.classList.add('is-compact');
-      if(openSet.has(item)) card.classList.add('is-open');
-      cThumb = el('span', { class: 'c-thumb' });
-      var cAmt = el('span', { class: 'c-amount' }), cTitle = el('span', { class: 'c-title' }), cMeta = el('span', { class: 'c-meta' });
-      refreshCompact = function(){
-        cAmt.textContent = compact.amount(item); cTitle.textContent = compact.title(item); cMeta.textContent = compact.meta(item);
-        var ph = compact.photo(item);
-        cThumb.style.backgroundImage = ph ? 'url("' + previewSrc(ph) + '")' : ''; cThumb.classList.toggle('is-empty', !ph);
-      };
-      refreshCompact();
-      var head = el('div', { class: 'item-head c-head', role: 'button', tabindex: '0', 'aria-expanded': String(openSet.has(item)) }, [
-        el('span', { class: 'item-index', text: String(i + 1) }), cThumb,
-        el('span', { class: 'c-text' }, [ el('span', { class: 'c-line' }, [ cAmt, cTitle ]), cMeta ]),
-        tools,
-        el('span', { class: 'c-chev', 'aria-hidden': 'true' }, [ icon(I.down) ])
+  // One item as the site draws it. side: 'front' or 'back'.
+  function edFace(ed, item, side, lang){
+    if(ed.key === 'settlements'){
+      if(side === 'back') return el('div', { class: 'sv-tile sv-back' }, [
+        el('b', { text: item.classification || 'Classification' }), el('span', { class: 'sv-loc', text: item.location || 'City' }),
+        el('p', { text: item.description || 'The description shows here when a visitor flips the tile.' }),
+        el('p', { class: 'sv-fine', text: 'Past results do not guarantee or predict a similar outcome in any future case.' })
       ]);
-      var toggle = function(){
-        var open = !card.classList.contains('is-open');
-        card.classList.toggle('is-open', open); head.setAttribute('aria-expanded', String(open));
-        if(open) openSet.add(item); else openSet.delete(item);
-      };
-      head.addEventListener('click', function(e){ if(e.target.closest('.item-tools')) return; toggle(); });
-      head.addEventListener('keydown', function(e){ if(e.target === head && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); toggle(); } });
-      card.appendChild(head);
-    } else {
-      card.appendChild(el('div', { class: 'item-head' }, [ el('span', { class: 'item-index', text: String(i + 1) }), summary, tools ]));
+      return el('div', { class: 'sv-tile' }, [
+        el('div', { class: 'sv-photo', style: edBg(item.photo) }),
+        el('div', { class: 'sv-txt' }, [
+          el('span', { class: 'sv-eye', text: 'Settlement' }), el('span', { class: 'sv-amt' + (item.amount ? '' : ' is-empty'), text: item.amount || '$0' }),
+          el('span', { class: 'sv-type', text: item.classification || 'Classification' }), item.occupation ? el('span', { class: 'sv-occ', text: item.occupation }) : null
+        ]),
+        el('span', { class: 'sv-tap', text: 'Tap for Details →' })
+      ]);
     }
-    // Optional one-line note under the header (def.note), kept live as
-    // fields change - the banner editor uses it for "Links to ...".
-    var note = def.note ? el('div', { class: 'item-note', text: def.note(item) }) : null;
-    if(note) card.appendChild(note);
-    var body = el('div', { class: 'item-body' }), fieldNodes = {}, updatePreview = null;
+    if(ed.key === 'instagram') return el('div', { class: 'ig-sq' + (item.photo ? '' : ' is-empty'), style: edBg(item.photo) }, [ item.photo ? null : icon(ED_I.image, '1.6') ]);
+    var es = lang === 'es', title = es ? (item.title_es || ED_TITLES_ES[String(item.title || '').trim().toLowerCase()] || item.title) : item.title;
+    var name = el('span', { class: 'tm-name', text: item.name || 'Name' }), ttl = el('span', { class: 'tm-title', text: title || 'Title' });
+    var mail = item.email ? el('span', { class: 'tm-mail' }, [ icon(ED_I.mail, '1.8') ]) : null;
+    if(!edIsAttorney(item)) return el('div', { class: 'tm-card is-staff' }, [ el('div', { class: 'tm-band' }, [ el('span', { text: (item.name || '?').trim().charAt(0).toUpperCase() || '?' }) ]), ttl, name, mail ]);
+    var bio = es ? item.bio_es : item.bio;
+    if(side === 'back') return el('div', { class: 'tm-card' }, [ el('div', { class: 'tm-photo tm-bio' }, [ el('p', { text: bio || (es ? 'No Spanish bio yet, so the Spanish page shows the photo only.' : 'No bio yet, so this card does not flip.') }) ]), ttl, name, mail ]);
+    return el('div', { class: 'tm-card' }, [ el('div', { class: 'tm-photo' + (item.photo ? '' : ' is-empty'), style: edBg(item.photo) }, [ item.photo ? null : icon(I.user, '1.4') ]), ttl, name, mail,
+      bio ? el('span', { class: 'tm-more', text: es ? 'Biografía del Abogado' : 'Attorney Bio' }) : null ]);
+  }
+
+  function edTile(ico, label, value, hint, anim, f){
+    var num = el('div', { class: 'ws-tile-num' });
+    if(typeof value === 'number') wsCount(num, value, anim, f); else num.textContent = value;
+    return el('div', { class: 'ws-tile no-spark' }, [ el('div', { class: 'ws-tile-top' }, [ el('span', { class: 'ws-ico' }, [ icon(ico, '2') ]), el('span', { class: 'ws-tile-label', text: label }) ]), num, hint ? el('div', { class: 'ws-tile-hint', text: hint }) : null ]);
+  }
+  function edFacts(ed, anim){
+    var host = ed.root.querySelector('[data-role="facts"]'); if(!host) return;
+    var items = edItems(ed), tiles = [];
+    if(ed.key === 'settlements'){
+      var vals = items.map(function(it){ return parseAmount(it.amount); }), top = items[vals.indexOf(Math.max.apply(null, vals.concat([0])))];
+      var cities = items.map(function(it){ return it.location; }).filter(function(c, i, a){ return c && a.indexOf(c) === i; }).length;
+      tiles = [ edTile(ED_I.grid, 'Tiles', items.length, 'On the Results page', anim),
+        edTile(ED_I.coins, 'Total shown', vals.reduce(function(a, b){ return a + b; }, 0), 'All tiles added up', anim, money),
+        edTile(WS_I.rank, 'Largest', top && top.amount ? top.amount : '–', top ? top.classification : ''),
+        edTile(ED_I.pin, 'Cities', cities, 'of ' + CITIES.length + ' offices', anim) ];
+    } else if(ed.key === 'team'){
+      var att = items.filter(edIsAttorney);
+      tiles = [ edTile(ED_I.users, 'People', items.length, 'On the About page', anim), edTile(ED_I.scale, 'Attorneys', att.length, 'Listed first, with a photo', anim),
+        edTile(I.user, 'Staff', items.length - att.length, 'Listed with an initial', anim), edTile(ED_I.card, 'Bio cards', att.filter(function(x){ return x.bio; }).length, 'Attorneys whose card flips', anim) ];
+    } else if(ed.key === 'instagram'){
+      tiles = [ edTile(ED_I.grid, 'Pictures', items.length, 'Always ' + edList(ed).max, anim), edTile(I.doc, 'Pages', 18, 'English and Spanish', anim),
+        edTile(ED_I.text, 'Described', items.filter(function(x){ return x.label_en; }).length, items.filter(function(x){ return x.label_es; }).length + ' also in Spanish', anim) ];
+    }
+    host.innerHTML = ''; tiles.forEach(function(t, i){ t.style.setProperty('--i', i); host.appendChild(t); });
+  }
+
+  function edRects(ed){ var m = new Map(); edState(ed).cells.forEach(function(c, it){ if(c.isConnected){ var r = c.getBoundingClientRect(); m.set(it, [ r.left, r.top ]); } }); return m; }
+  function edCell(ed, item){
+    var S = edState(ed), i = edItems(ed).indexOf(item), sum = ed.def.summary(item);
+    var cell = el('button', { type: 'button', class: 'ed-cell' + (S.sel === item ? ' is-on' : '') + (edHasErr(ed, i) ? ' has-error' : ''), 'aria-pressed': String(S.sel === item),
+      'aria-label': 'Edit ' + edNoun(ed) + ' ' + (i + 1) + (sum ? ': ' + sum : ''), onclick: function(){ edSelect(ed, item, true); } }, [ el('span', { class: 'ed-cell-n', text: String(i + 1) }), edFace(ed, item, 'front') ]);
+    S.cells.set(item, cell);
+    return cell;
+  }
+  function edGallery(ed, from){
+    var host = ed.root.querySelector('[data-role="gallery"]'); if(!host) return;
+    var S = edState(ed), list = edList(ed), items = edItems(ed), T = ED_TEXT[ed.key], body = [];
+    host.innerHTML = ''; S.cells = new Map();
+    var groups = ed.key === 'team' ? [ [ 'Attorneys', items.filter(edIsAttorney) ], [ 'Staff', items.filter(function(x){ return !edIsAttorney(x); }) ] ].filter(function(g){ return g[1].length; }) : [ [ null, items ] ];
+    if(!groups.length) groups = [ [ null, [] ] ];
+    var canAdd = !ed.readOnly && (list.max == null || items.length < list.max);
+    groups.forEach(function(g, gi){
+      if(g[0]) body.push(el('h4', { class: 'ed-group', text: g[0] }));
+      var grid = el('div', { class: 'ed-grid is-' + ed.key });
+      g[1].forEach(function(item){ grid.appendChild(edCell(ed, item)); });
+      if(gi === groups.length - 1 && list.max !== list.min) grid.appendChild(el('button', { type: 'button', class: 'ed-cell ed-add', disabled: !canAdd, onclick: function(){ edAdd(ed); } }, [ icon(I.plus, '2'), el('span', { text: T.add }) ]));
+      body.push(grid);
+    });
+    var n = items.length, noun = ed.key === 'team' ? (n === 1 ? 'person' : 'people') : ed.def.noun + (n === 1 ? '' : 's');
+    host.appendChild(wsCard(T.where, 'Click one to change it. The numbers show the order.', body, { tools: el('span', { class: 'bx-count', text: n + (list.max != null ? ' of ' + list.max : '') + ' ' + noun }) }));
+    if(from && !aiReduced()) S.cells.forEach(function(cell, it){
+      var a = from.get(it); if(!a){ cell.classList.add('is-new'); return; }
+      var r = cell.getBoundingClientRect(), dx = a[0] - r.left, dy = a[1] - r.top;
+      if((dx || dy) && cell.animate) cell.animate([ { transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' } ], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
+    applySearch();
+  }
+  function edSelect(ed, item, scroll){
+    var S = edState(ed);
+    if(S.sel !== item){
+      S.sel = item;
+      S.cells.forEach(function(cell, it){ cell.classList.toggle('is-on', it === item); cell.setAttribute('aria-pressed', String(it === item)); });
+      edDetail(ed, true);
+    }
+    var host = ed.root.querySelector('[data-role="detail"]');
+    if(scroll && host && host.scrollIntoView) host.scrollIntoView({ behavior: aiReduced() ? 'auto' : 'smooth', block: 'nearest' });
+  }
+  function edNeighbour(ed, item, dir){
+    var items = edItems(ed), j = items.indexOf(item) + dir;
+    if(ed.key === 'team'){ var a = edIsAttorney(item); while(j >= 0 && j < items.length && edIsAttorney(items[j]) !== a) j += dir; }
+    return j >= 0 && j < items.length ? j : -1;
+  }
+  function edMove(ed, item, dir){
+    var items = edItems(ed), i = items.indexOf(item), j = edNeighbour(ed, item, dir); if(j < 0) return;
+    var from = edRects(ed);
+    items.splice(i, 1); items.splice(j, 0, item); ed.errors = {};
+    markDirty(ed); edGallery(ed, from); edDetail(ed);
+    var again = ed.root.querySelector('[data-role="detail"] [data-move="' + dir + '"]');
+    if(again && again.disabled) again = ed.root.querySelector('[data-role="detail"] [data-move="' + (-dir) + '"]');
+    if(again) again.focus();
+  }
+  function edAdd(ed){
+    var S = edState(ed), items = edItems(ed), from = edRects(ed), added = ed.def.blank();
+    items.push(added); S.sel = added;
+    markDirty(ed); edFacts(ed); edGallery(ed, from); edDetail(ed, true);
+    var host = ed.root.querySelector('[data-role="detail"]'), first = host && host.querySelector('.ed-form input, .ed-form textarea, .ed-form select');
+    if(host && host.scrollIntoView) host.scrollIntoView({ behavior: aiReduced() ? 'auto' : 'smooth', block: 'nearest' });
+    if(first) first.focus({ preventScroll: true });
+  }
+  function edRemove(ed, item){
+    var S = edState(ed), items = edItems(ed), i = items.indexOf(item);
+    if(!confirm('Remove this ' + edNoun(ed) + '?')) return;
+    var from = edRects(ed);
+    items.splice(i, 1); ed.errors = {}; S.sel = items[Math.min(i, items.length - 1)] || null;
+    markDirty(ed); edFacts(ed); edGallery(ed, from); edDetail(ed, true);
+  }
+
+  // The preview beside the form: both sides of a tile or card, turned over like on the site.
+  function edPreview(ed, item){
+    var S = edState(ed), key = ed.key, box = el('div', { class: 'ed-pv' }), stage = el('div', { class: 'ed-pv-stage is-' + key }), note = el('p', { class: 'ed-pv-note' });
+    var side = 'front', turns = key === 'settlements' || key === 'team', tools = el('div', { class: 'ed-pv-tools' });
+    var sideSeg = el('div', { class: 'seg ws-toggle', role: 'group', 'aria-label': 'Side shown' }), langSeg = el('div', { class: 'seg ws-toggle', role: 'group', 'aria-label': 'Language' });
+    function seg(host, opts, cur, pick){
+      host.innerHTML = '';
+      opts.forEach(function(o){ host.appendChild(el('button', { type: 'button', class: cur === o[0] ? 'is-on' : '', 'aria-pressed': String(cur === o[0]), text: o[1], onclick: function(){ pick(o[0]); } })); });
+    }
+    function draw(){
+      var flips = key === 'settlements' || (key === 'team' && edIsAttorney(item));
+      if(!flips) side = 'front';
+      stage.innerHTML = '';
+      if(flips){
+        var inner = el('div', { class: 'ed-flip-in' }, [ el('div', { class: 'ed-flip-face' }, [ edFace(ed, item, 'front', S.lang) ]), el('div', { class: 'ed-flip-face is-back' }, [ edFace(ed, item, 'back', S.lang) ]) ]);
+        stage.appendChild(el('div', { class: 'ed-flip' + (side === 'back' ? ' is-back' : ''), role: 'button', tabindex: '0', 'aria-label': 'Turn over', onclick: function(){ api.show(side === 'back' ? 'front' : 'back'); },
+          onkeydown: function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); api.show(side === 'back' ? 'front' : 'back'); } } }, [ inner ]));
+      } else stage.appendChild(edFace(ed, item, 'front', S.lang));
+      sideSeg.hidden = !flips; langSeg.hidden = key !== 'team';
+      seg(sideSeg, key === 'team' ? [ [ 'front', 'Photo' ], [ 'back', 'Bio' ] ] : [ [ 'front', 'Front' ], [ 'back', 'Back' ] ], side, api.show);
+      seg(langSeg, [ [ 'en', 'English' ], [ 'es', 'Spanish' ] ], S.lang, function(l){ S.lang = l; draw(); });
+      note.innerHTML = '';
+      if(key === 'instagram'){
+        var aria = 'View on Instagram' + (item.label_en ? ': ' + item.label_en : '');
+        note.appendChild(el('span', {}, [ 'Opens ', item.link ? el('a', { href: item.link, target: '_blank', rel: 'noopener', text: item.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') }) : el('em', { text: 'no link yet' }) ]));
+        note.appendChild(el('span', { text: 'Screen readers say “' + aria + '”' }));
+      } else if(key === 'team'){
+        note.appendChild(el('span', { text: edIsAttorney(item) ? (item.bio ? 'Visitors click the photo to read the bio.' : 'No bio, so the photo does not flip.') : 'Staff show an initial instead of a photo.' }));
+        if(S.lang === 'es' && !item.title_es) note.appendChild(el('span', { text: ED_TITLES_ES[String(item.title || '').trim().toLowerCase()] ? 'This title is translated automatically.' : 'No Spanish title, so the English one is used.' }));
+      } else note.appendChild(el('span', { text: 'Click the tile to turn it over, like a visitor would.' }));
+    }
+    var api = { node: box, update: draw,
+      show: function(s){ if(s === side) return; side = s; var f = stage.querySelector('.ed-flip'); if(f) f.classList.toggle('is-back', s === 'back');
+        Array.prototype.forEach.call(sideSeg.children, function(b, n){ var on = (n === 1) === (s === 'back'); b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); }); },
+      lang: function(l){ if(S.lang !== l){ S.lang = l; draw(); } } };
+    tools.appendChild(sideSeg); tools.appendChild(langSeg);
+    box.appendChild(el('div', { class: 'ed-pv-h' }, [ el('span', { class: 'ws-eyebrow', text: 'Preview' }), tools ]));
+    box.appendChild(stage); box.appendChild(note);
+    draw();
+    return api;
+  }
+  var ED_BACK = { description: 1, bio: 1, bio_es: 1 };
+  function edDetail(ed, anim){
+    var host = ed.root.querySelector('[data-role="detail"]'); if(!host) return;
+    var S = edState(ed), def = ed.def, list = edList(ed), items = edItems(ed), item = S.sel, i = items.indexOf(item), ro = ed.readOnly;
+    host.innerHTML = ''; S.pv = null;
+    if(!item || i < 0){ host.appendChild(el('section', { class: 'ws-card' }, [ el('p', { class: 'ws-empty', text: 'Nothing here yet. Use “' + ED_TEXT[ed.key].add + '” above to start.' }) ])); return; }
+    var sub = el('p'), say = edNoun(ed) + ' ' + (i + 1);
+    var name = function(){ sub.textContent = def.summary(item) || 'New ' + edNoun(ed); };
+    name();
+    var pv = S.pv = edPreview(ed, item), form = el('div', { class: 'ed-form' }), nodes = {};
     def.fields.forEach(function(f){
-      var errKey = list.key + ':' + i + ':' + f.name, err = ed.errors[errKey];
-      var field = el('div', { class: 'field' + (f.span === 2 ? ' span-2' : '') + (err ? ' is-invalid' : '') });
-      field.appendChild(el('label', {}, [ f.label, f.required ? el('span', { class: 'req', text: '*' }) : el('span', { class: 'opt', text: 'optional' }) ]));
+      var errKey = list.key + ':' + i + ':' + f.name, err = ed.errors[errKey], id = 'ed-' + ed.key + '-' + f.name;
+      var field = el('div', { class: 'field' + (f.span === 2 ? ' span-2' : '') + (err ? ' is-invalid' : ''), 'data-name': f.name });
+      field.appendChild(el('label', { for: f.type === 'photo' ? null : id }, [ f.label, f.required ? el('span', { class: 'req', text: '*' }) : el('span', { class: 'opt', text: 'optional' }) ]));
       function onChange(v){
+        var was = edIsAttorney(item);
         item[f.name] = v;
-        if(ed.errors[errKey]){ delete ed.errors[errKey]; field.classList.remove('is-invalid'); var e = field.querySelector('.field-error'); if(e) e.remove(); }
-        summary.textContent = def.summary(item) || 'New ' + def.noun; summary.classList.toggle('is-empty', !def.summary(item));
-        if(note) note.textContent = def.note(item);
-        if(updatePreview) setTimeout(updatePreview, 0);
-        if(refreshCompact){
-          refreshCompact();
-          if(f.type === 'photo') setTimeout(function(){ var pv = body.querySelector('.photo-preview'); if(pv && pv.style.backgroundImage) cThumb.style.backgroundImage = pv.style.backgroundImage; }, 0);
+        if(ed.errors[errKey]){
+          delete ed.errors[errKey]; field.classList.remove('is-invalid');
+          var e = field.querySelector('.field-error'); if(e) e.remove();
+          var cellE = S.cells.get(item); if(cellE) cellE.classList.toggle('has-error', edHasErr(ed, i));
         }
+        name(); pv.update(); edFacts(ed);
+        if(ed.key === 'team' && was !== edIsAttorney(item)){ edGallery(ed, edRects(ed)); [ -1, 1 ].forEach(function(d){ var b = host.querySelector('[data-move="' + d + '"]'); if(b) b.disabled = ro || edNeighbour(ed, item, d) < 0; }); }
+        else { var cell = S.cells.get(item); if(cell){ cell.replaceChild(edFace(ed, item, 'front'), cell.lastChild); cell.setAttribute('aria-label', 'Edit ' + say + (def.summary(item) ? ': ' + def.summary(item) : '')); } }
         markDirty(ed);
       }
       var control;
-      if(f.type === 'textarea'){ control = el('textarea', { disabled: ed.readOnly, oninput: function(e){ onChange(e.target.value); } }); control.value = item[f.name] || ''; }
+      if(f.type === 'textarea'){ control = el('textarea', { id: id, disabled: ro, oninput: function(e){ onChange(e.target.value); } }); control.value = item[f.name] || ''; }
       else if(f.type === 'select'){
-        control = el('select', { disabled: ed.readOnly, onchange: function(e){ onChange(e.target.value); } });
+        control = el('select', { id: id, disabled: ro, onchange: function(e){ onChange(e.target.value); } });
         control.appendChild(el('option', { value: '', text: 'Select…' }));
         f.options.forEach(function(o){ control.appendChild(el('option', { value: o, text: o })); });
         control.value = item[f.name] || '';
       }
-      else if(f.type === 'photo'){ control = renderPhoto(ed.readOnly, f, item[f.name] || '', onChange); }
-      else { control = el('input', { type: f.type === 'email' ? 'email' : 'text', disabled: ed.readOnly, oninput: function(e){ onChange(e.target.value); } }); control.value = item[f.name] || ''; }
+      else if(f.type === 'photo') control = renderPhoto(ro, f, item[f.name] || '', onChange);
+      else { control = el('input', { id: id, type: f.type === 'email' ? 'email' : 'text', disabled: ro, oninput: function(e){ onChange(e.target.value); } }); control.value = item[f.name] || ''; }
       field.appendChild(control);
       if(err) field.appendChild(el('div', { class: 'field-error', text: err })); else if(f.hint) field.appendChild(el('div', { class: 'field-hint', text: f.hint }));
-      body.appendChild(field);
-      fieldNodes[f.name] = field;
+      nodes[f.name] = field;
     });
-    if(compact && def.groups){
-      // Grouped, step-by-step form on the left; a live preview of how the
-      // card looks on the site on the right.
-      body.classList.add('is-grouped');
-      var form = el('div', { class: 'g-form' });
-      def.groups.forEach(function(g, gi){
-        var grid = el('div', { class: 'g-grid' });
-        g.fields.forEach(function(n){ if(fieldNodes[n]) grid.appendChild(fieldNodes[n]); });
-        form.appendChild(el('section', { class: 'g-sec' }, [
-          el('div', { class: 'g-head' }, [ el('span', { class: 'g-num', text: String(gi + 1).padStart(2, '0') }), el('b', { text: g.title }), el('span', { text: g.note }) ]),
-          grid
-        ]));
-      });
-      var pv = el('div', { class: 'pv' });
-      updatePreview = function(){ renderCardPreview(pv, def.preview, item, body); };
-      updatePreview();
-      body.appendChild(form);
-      body.appendChild(el('aside', { class: 'g-side' }, [ el('div', { class: 'pv-label', text: 'Live preview' }), pv ]));
-    }
-    card.appendChild(body);
-    return card;
+    (def.groups || [ { title: '', note: '', fields: def.fields.map(function(f){ return f.name; }) } ]).forEach(function(g, gi){
+      var grid = el('div', { class: 'ed-fields' });
+      g.fields.forEach(function(n){ if(nodes[n]) grid.appendChild(nodes[n]); });
+      form.appendChild(el('section', { class: 'ed-sec' }, [ el('div', { class: 'ed-sec-h' }, [ el('span', { class: 'ed-step', text: String(gi + 1) }), el('b', { text: g.title }), el('span', { text: g.note }) ]), grid ]));
+    });
+    // The preview turns to the side being typed on.
+    form.addEventListener('focusin', function(e){
+      var f = e.target.closest('.field'), n = f && f.getAttribute('data-name'); if(!n) return;
+      if(/_es$/.test(n)) pv.lang('es'); else if(ed.key === 'team' && (n === 'title' || n === 'bio')) pv.lang('en');
+      pv.show(ED_BACK[n] ? 'back' : 'front');
+    });
+    var tool = function(dir, ic, label){ return el('button', { type: 'button', class: 'btn btn-ghost btn-sm', 'data-move': String(dir), 'aria-label': 'Move ' + say + ' ' + label.toLowerCase(), disabled: ro || edNeighbour(ed, item, dir) < 0, onclick: function(){ edMove(ed, item, dir); } }, dir < 0 ? [ icon(ic), el('span', { text: label }) ] : [ el('span', { text: label }), icon(ic) ]); };
+    host.appendChild(el('section', { class: 'ws-card ed-detail' + (anim ? ' is-in' : '') }, [
+      el('header', { class: 'ws-card-h' }, [
+        el('div', {}, [ el('h3', {}, [ el('span', { class: 'bx-num', text: String(i + 1) }), edCap(say) ]), sub ]),
+        el('div', { class: 'ed-tools' }, [ tool(-1, ED_I.left, 'Earlier'), tool(1, ED_I.right, 'Later'),
+          el('button', { type: 'button', class: 'btn btn-danger btn-sm', 'aria-label': 'Remove ' + say, disabled: ro || (list.min != null && items.length <= list.min), onclick: function(){ edRemove(ed, item); } }, [ icon(I.trash), el('span', { text: 'Remove' }) ]) ])
+      ]),
+      el('div', { class: 'ed-body' }, [ form, pv.node ])
+    ]));
   }
 
-  function renderCardPreview(host, kind, item, body){
-    host.innerHTML = '';
-    var pvImg = body.querySelector('.photo-preview'), bg = pvImg && pvImg.style.backgroundImage ? pvImg.style.backgroundImage : (item.photo ? 'url("' + previewSrc(item.photo) + '")' : '');
-    if(kind === 'settlement'){
-      var tile = el('div', { class: 'pv-tile' }, [
-        el('div', { class: 'pv-cut', style: bg ? 'background-image:' + bg : '' }),
-        el('div', { class: 'pv-tile-txt' }, [
-          el('div', { class: 'pv-amt', text: item.amount || '$0' }),
-          el('div', { class: 'pv-class', text: item.classification || 'Classification' }),
-          el('div', { class: 'pv-meta', text: [item.location, item.occupation].filter(Boolean).join(' · ') || 'Location' })
-        ])
-      ]);
-      host.appendChild(tile);
-      host.appendChild(el('div', { class: 'pv-back' }, [ el('span', { text: 'Back of tile' }), el('p', { text: item.description || 'Description appears here when the tile is flipped.' }) ]));
-    } else if(kind === 'instagram'){
-      host.appendChild(el('div', { style: 'aspect-ratio:1/1;width:100%;max-width:260px;border-radius:8px;background:#eef0f3 center/cover no-repeat;' + (bg ? 'background-image:' + bg : '') }));
-    } else {
-      host.appendChild(el('div', { class: 'pv-pola' }, [
-        el('div', { class: 'pv-pola-img', style: bg ? 'background-image:' + bg : '' }),
-        el('b', { text: item.name || 'Name' }),
-        el('span', { text: item.title || 'Title' }),
-        item.email ? el('small', { text: item.email }) : null
-      ]));
-      host.appendChild(el('div', { class: 'pv-back' }, [ el('span', { text: item.bio ? 'Bio card' : 'No bio card' }), el('p', { text: item.bio ? item.bio : 'Staff without a bio show only the photo card.' }) ]));
+  // Reviews & Rating: two numbers, shown large with the three places they appear.
+  function rvBody(ed, anim){
+    var item = edItems(ed)[0], list = edList(ed), ro = ed.readOnly, wrap = el('div', { class: 'ws-sec' });
+    var num = el('div', { class: 'ws-hero-num' }), stars = el('i'), cnt = el('b'), shows = el('div', { class: 'rv-shows' });
+    var good = function(){ return /^[0-5](\.\d)?$/.test(String(item.rating).trim()); };
+    function paint(first){
+      var r = good() ? parseFloat(item.rating) : 0, c = String(item.count || '').trim() || '0';
+      if(first && good()) wsCount(num, r, anim, function(v){ return v.toFixed(1); }); else num.textContent = good() ? r.toFixed(1) : '–';
+      stars.style.width = (Math.min(5, r) / 5 * 100) + '%';
+      cnt.textContent = c + '+';
+      var rs = good() ? String(item.rating).trim() : '–';
+      shows.innerHTML = '';
+      [ [ 'Home and city pages', 'en' ], [ 'Spanish pages', 'es' ] ].forEach(function(x){
+        shows.appendChild(el('div', { class: 'rv-show' }, [ el('small', { text: x[0] }), el('div', { class: 'rv-trust' }, [ el('span', { class: 'rv-stars', text: '★★★★★' }), el('span', {}, [ rs + ' / 5', el('i'), x[1] === 'es' ? 'más de ' + c + ' reseñas' : c + '+ reviews' ]) ]) ]));
+      });
+      shows.appendChild(el('div', { class: 'rv-show' }, [ el('small', { text: 'Case review page' }), el('div', { class: 'rv-cr' }, [ el('span', { class: 'rv-cr-star', text: '★' }), el('span', {}, [ el('b', {}, [ rs, el('em', { text: ' / 5' }) ]), el('span', { text: c + '+ reviews' }) ]) ]) ]));
     }
+    wrap.appendChild(el('section', { class: 'ws-card ws-hero' }, [
+      el('div', { class: 'ws-hero-main' }, [ el('div', { class: 'ws-eyebrow', text: 'Star rating' }), num, el('div', { class: 'rv-big-stars', 'aria-hidden': 'true' }, [ '★★★★★', stars ]),
+        el('dl', { class: 'ws-facts' }, [ el('div', {}, [ el('dt', { text: 'Reviews' }), el('dd', {}, [ cnt ]) ]), el('div', {}, [ el('dt', { text: 'Shown on' }), el('dd', { text: '16 pages' }) ]) ]) ]),
+      el('div', { class: 'ws-hero-chart' }, [ el('header', { class: 'ws-card-h' }, [ el('div', {}, [ el('h3', { text: 'How it looks on the site' }), el('p', { text: 'These follow what you type below.' }) ]) ]), shows ])
+    ]));
+    stars.textContent = '★★★★★';
+    var fields = el('div', { class: 'ed-fields' });
+    ed.def.fields.forEach(function(f){
+      var errKey = list.key + ':0:' + f.name, err = ed.errors[errKey], id = 'ed-reviews-' + f.name;
+      var field = el('div', { class: 'field' + (err ? ' is-invalid' : '') });
+      var input = el('input', { id: id, type: 'text', inputmode: f.name === 'rating' ? 'decimal' : 'numeric', disabled: ro, oninput: function(e){ set(e.target.value); } });
+      input.value = item[f.name] || '';
+      function set(v){
+        item[f.name] = v;
+        if(ed.errors[errKey]){ delete ed.errors[errKey]; field.classList.remove('is-invalid'); var e = field.querySelector('.field-error'); if(e) e.remove(); }
+        paint(); markDirty(ed);
+      }
+      var step = function(d, label){ return el('button', { type: 'button', class: 'rv-step', 'aria-label': label, title: label, disabled: ro, onclick: function(){
+        var cur = parseFloat(item[f.name]) || 0, next = f.name === 'rating' ? Math.min(5, Math.max(0, Math.round((cur + d * 0.1) * 10) / 10)).toFixed(1) : String(Math.max(0, Math.round(cur + d)));
+        input.value = next; set(next);
+      } }, [ icon(d < 0 ? ED_I.minus : I.plus, '2.2') ]); };
+      field.appendChild(el('label', { for: id }, [ f.label, el('span', { class: 'req', text: '*' }) ]));
+      field.appendChild(el('div', { class: 'rv-input' }, [ step(-1, 'Lower'), input, step(1, 'Higher') ]));
+      if(err) field.appendChild(el('div', { class: 'field-error', text: err })); else field.appendChild(el('div', { class: 'field-hint', text: f.hint }));
+      fields.appendChild(field);
+    });
+    wrap.appendChild(wsCard('Your Google figures', 'Copy these from your Google Business Profile.', [ el('div', { class: 'ed-form' }, [ fields ]) ]));
+    paint(true);
+    return wrap;
   }
+
+  function renderEditor(ed){
+    var root = ed.root, def = ed.def, S = edState(ed), T = ED_TEXT[ed.key], anim = isEntering();
+    root.classList.add('ws-root', 'ed-root'); root.innerHTML = ''; S.cells = new Map(); S.pv = null;
+    root.appendChild(el('div', { class: 'ws-head' }, [
+      el('div', {}, [ el('h1', { text: def.title }), el('p', { text: T.desc }) ]),
+      el('div', { class: 'ws-head-tools' }, [ el('span', { class: 'pill', 'data-role': 'status' }), edUndoBtn(ed), edSaveBtn(ed) ])
+    ]));
+    if(ed.busy && !ed.model){
+      if(ed.key === 'reviews'){ root.appendChild(dvSk(300)); root.appendChild(el('div', { style: 'height:16px' })); root.appendChild(dvSk(190)); }
+      else { root.appendChild(el('div', { class: 'ws-tiles' }, [ dvSk(112), dvSk(112), dvSk(112) ])); root.appendChild(dvSk(380)); root.appendChild(el('div', { style: 'height:16px' })); root.appendChild(dvSk(320)); }
+      renderStatus(ed); return;
+    }
+    if(ed.loadError){ root.appendChild(el('div', { class: 'notice notice-error' }, [ icon(I.warn), el('div', { text: ed.loadError }) ])); renderStatus(ed); return; }
+    if(ed.readOnly) root.appendChild(el('div', { class: 'notice notice-warn' }, [ icon(I.info), el('div', {}, [ el('b', { text: 'Read-only. ' }), ed.readOnlyReason ]) ]));
+    var list = edList(ed), items = edItems(ed);
+    if(ed.errors['_' + list.key]) root.appendChild(el('div', { class: 'notice notice-error' }, [ icon(I.warn), el('div', { text: ed.errors['_' + list.key] }) ]));
+    if(ed.key === 'reviews'){
+      if(!items.length) items.push(def.blank());
+      root.appendChild(rvBody(ed, anim));
+    } else {
+      root.appendChild(el('div', { class: 'ws-tiles' + (anim ? ' ws-first' : ''), 'data-role': 'facts' }));
+      root.appendChild(el('div', { class: 'ws-sec', 'data-role': 'gallery' }));
+      root.appendChild(el('div', { class: 'ws-sec', 'data-role': 'detail' }));
+      // Open the first item that needs attention, else keep the one that was open.
+      var bad = -1; items.some(function(it, i){ if(edHasErr(ed, i)){ bad = i; return true; } return false; });
+      if(bad >= 0 && !edHasErr(ed, items.indexOf(S.sel))) S.sel = items[bad];
+      if(items.indexOf(S.sel) < 0) S.sel = items[0] || null;
+      edFacts(ed, anim); edGallery(ed); edDetail(ed);
+    }
+    root.appendChild(el('p', { class: 'ws-foot', text: T.foot }));
+    root.appendChild(el('div', { class: 'bx-savebar' }, [ el('span', { text: 'Unsaved changes' }), edUndoBtn(ed), edSaveBtn(ed) ]));
+    renderStatus(ed); applySearch();
+  }
+  function render(ed){ return ed.key === 'banner' ? renderBanner(ed) : renderEditor(ed); }
 
   function renderPhoto(readOnly, f, value, onChange){
     var wrap = el('div', { class: 'photo' });
@@ -3141,8 +3399,14 @@
     }
     var fileInput = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif' });
     var uploadBtn = el('button', { type: 'button', class: 'btn btn-ghost btn-sm', disabled: readOnly, onclick: function(){ fileInput.click(); } }, [ 'Upload new' ]);
-    fileInput.addEventListener('change', function(){
-      var file = fileInput.files && fileInput.files[0]; if(!file) return;
+    fileInput.addEventListener('change', function(){ take(fileInput.files && fileInput.files[0]); });
+    if(!readOnly){
+      wrap.addEventListener('dragover', function(e){ e.preventDefault(); wrap.classList.add('is-drop'); });
+      wrap.addEventListener('dragleave', function(e){ if(!wrap.contains(e.relatedTarget)) wrap.classList.remove('is-drop'); });
+      wrap.addEventListener('drop', function(e){ e.preventDefault(); wrap.classList.remove('is-drop'); if(!uploadBtn.disabled) take(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); });
+    }
+    function take(file){
+      if(!file) return;
       var blobUrl = URL.createObjectURL(file);
       preview.classList.remove('is-empty'); preview.textContent = '';
       preview.style.backgroundImage = 'url("' + blobUrl + '")'; // instant preview, before the upload even starts
@@ -3152,8 +3416,9 @@
       uploadPhoto(file, f.uploadFolder, upInfo).then(function(path){ localPreviews[String(path).replace(/^\/+/, '')] = blobUrl; saveThumb(path, blobUrl); setPath(path, true, blobUrl); thumb.classList.add('is-done'); msg.className = 'photo-msg is-ok'; msg.textContent = '✓ Uploaded' + (upInfo.converted ? ' and optimized (' + fmtBytes(upInfo.before) + ' to ' + fmtBytes(upInfo.after) + ')' : '') + '. Now click Save to use it on the site. After saving, the live site shows it in a minute or two.'; })
         .catch(function(err){ thumb.classList.add('is-failed'); msg.className = 'photo-msg is-error'; msg.textContent = 'Upload failed: ' + err.message; URL.revokeObjectURL(blobUrl); var cur = pathInput.value; preview.style.backgroundImage = cur ? 'url("' + previewSrc(cur) + '")' : ''; preview.classList.toggle('is-empty', !cur); if(!cur) preview.textContent = 'No photo'; })
         .then(function(){ thumb.classList.remove('is-uploading'); uploadsInFlight--; uploadsChanged(); uploadBtn.disabled = readOnly; fileInput.value = ''; });
-    });
+    }
     row.appendChild(uploadBtn); row.appendChild(fileInput);
+    if(!readOnly) row.appendChild(el('span', { class: 'photo-drop', text: 'or drop a picture here' }));
     controls.appendChild(row); controls.appendChild(el('div', { class: 'photo-path' }, [ pathInput ])); controls.appendChild(msg);
     wrap.appendChild(thumb); wrap.appendChild(controls);
     return wrap;
