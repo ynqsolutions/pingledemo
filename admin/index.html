@@ -1827,6 +1827,158 @@
     .sl-copy span{ display:none; } .sl-copy{ padding:9px; }
   }
 
+  /* ---- NAP Checker (np-*) ---- */
+  .np-root .ws-hero-num small{ font-size:.42em; font-weight:500; color:var(--muted); letter-spacing:0; }
+  .np-meter{ display:flex; gap:5px; margin:14px 0 12px; max-width:260px; }
+  .np-meter i{ flex:1 1 0; height:9px; border-radius:5px; background:#1baf7a; transform-origin:left; }
+  .np-meter i.is-bad{ background:#e0603f; }
+  .ws-first .np-meter i{ animation:wsGrowX .5s cubic-bezier(.2,.8,.2,1) backwards; animation-delay:calc(var(--i) * 90ms + .15s); }
+  .np-checks{ list-style:none; margin:0; padding:0; }
+  .np-checks li{ display:flex; align-items:flex-start; gap:12px; padding:11px 0; }
+  .np-checks li + li{ border-top:1px solid var(--line); }
+  .ws-first .np-checks li{ animation:wsFade .4s ease backwards; animation-delay:calc(var(--i) * 70ms + .1s); }
+  .np-mark{ flex:none; width:24px; height:24px; margin-top:1px; border-radius:50%; display:grid; place-items:center; background:#E4F3EC; color:#1F7A5C; }
+  .np-checks .is-bad .np-mark{ background:#FBE8E4; color:#B3402A; }
+  .np-mark svg{ width:13px; height:13px; }
+  .np-checks li > div{ flex:1 1 auto; min-width:0; }
+  .np-checks b{ display:block; font-size:14.5px; font-weight:600; }
+  .np-checks li > div span{ display:block; margin-top:1px; font-size:13px; color:var(--muted); }
+  .np-checks .nap-chip{ flex:none; margin-top:2px; }
+  .np-truth{ display:flex; flex-direction:column; }
+  .np-truth-row{ display:flex; align-items:center; gap:12px; padding:10px 0; }
+  .np-truth-row + .np-truth-row{ border-top:1px solid var(--line); }
+  .np-truth-row > div{ flex:1 1 auto; min-width:0; }
+  .np-truth-row small{ display:block; font-size:12px; color:var(--muted); }
+  .np-truth-row b{ display:block; font-size:14.5px; font-weight:600; overflow-wrap:anywhere; }
+  .np-copy{ flex:none; width:34px; height:34px; border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--muted); display:grid; place-items:center; cursor:pointer; transition:color .15s ease, border-color .15s ease, background .15s ease; }
+  .np-copy:hover{ color:var(--accent-700); border-color:var(--accent); background:var(--accent-50); }
+  .np-copy:focus-visible{ outline:none; box-shadow:0 0 0 3px var(--accent-100); }
+  .np-copy svg{ width:15px; height:15px; }
+  .np-note{ margin:12px 0 0; font-size:12.5px; color:var(--soft); }
+  .np-note-top{ margin:12px 0; font-size:13px; color:var(--muted); }
+  .np-root .ws-card-h .btn svg{ width:14px; height:14px; }
+  .np-issue{ border:1px solid var(--line); border-left:3px solid var(--line-strong); border-radius:10px; background:#fff; animation:wsFade .4s ease backwards; animation-delay:calc(var(--i, 0) * 50ms); }
+  .np-issue + .np-issue{ margin-top:8px; }
+  .np-issue.is-bad{ border-left-color:#e0603f; } .np-issue.is-warn{ border-left-color:#d9a13a; }
+  .np-issue summary{ list-style:none; display:flex; align-items:center; gap:10px; padding:11px 12px; cursor:pointer; border-radius:8px; }
+  .np-issue summary::-webkit-details-marker{ display:none; }
+  .np-issue summary:hover{ background:var(--field); }
+  .np-issue summary:focus-visible{ outline:none; box-shadow:0 0 0 3px var(--accent-100); }
+  .np-issue summary b{ flex:1 1 auto; min-width:0; font-size:14px; font-weight:600; }
+  .np-kind{ flex:none; font-size:12px; color:var(--soft); }
+  .np-issue summary svg, .np-guide summary svg:last-child{ flex:none; width:16px; height:16px; color:var(--soft); transition:transform .2s ease; }
+  .np-issue[open] summary svg, .np-guide[open] summary svg:last-child{ transform:rotate(180deg); }
+  .np-issue-body{ margin:0; padding:2px 14px 14px; display:grid; gap:10px; font-size:13.5px; }
+  .np-issue-body dt{ font-size:12px; font-weight:600; color:var(--muted); margin-bottom:2px; }
+  .np-issue-body dd{ margin:0; overflow-wrap:anywhere; }
+  .np-clear .ws-ico{ background:#E4F3EC; color:#1F7A5C; }
+  .np-tabs{ display:inline-flex; flex-wrap:wrap; max-width:100%; }
+  .np-tabs button{ padding:7px 12px; }
+  .np-tabs small{ margin-left:6px; font-size:11.5px; font-weight:600; color:var(--soft); }
+  .np-show .ws-tbl-wrap{ max-height:none; }
+  .np-file small{ display:block; margin-bottom:8px; font-family:'Geist Mono', ui-monospace, monospace; font-size:12px; color:var(--muted); }
+  .np-sum{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .np-sum-i{ display:inline-flex; align-items:baseline; gap:5px; padding:6px 12px; border-radius:999px; background:var(--field); font-size:13px; color:var(--muted); }
+  .np-sum-i b{ font-size:14px; font-weight:600; color:var(--ink); }
+  .np-sum-i.is-ok{ background:#E4F3EC; } .np-sum-i.is-bad{ background:#FBE8E4; } .np-sum-i.is-part{ background:#FBF0DB; }
+  .np-cites{ display:grid; gap:10px; }
+  .np-cite{ padding:12px 14px 14px; border:1px solid var(--line); border-left:3px solid var(--line-strong); border-radius:11px; background:#fff; transition:border-color .2s ease; }
+  .np-cite.is-ok{ border-left-color:#1baf7a; } .np-cite.is-bad{ border-left-color:#e0603f; } .np-cite.is-part{ border-left-color:#d9a13a; }
+  .np-cite.is-new{ animation:wsRise .35s cubic-bezier(.2,.8,.2,1) backwards; }
+  .np-cite-h{ display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap; margin-bottom:10px; }
+  .np-cite-h b{ font-size:14.5px; font-weight:600; }
+  .np-cite-h small{ font-size:12px; color:var(--soft); }
+  .np-cite-h .btn{ padding:5px 10px; gap:5px; } .np-cite-h .btn svg{ width:13px; height:13px; }
+  .np-cite-f{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,.9fr); gap:10px; }
+  .np-in{ display:grid; grid-template-columns:1fr auto; gap:4px 8px; align-items:baseline; min-width:0; }
+  .np-in span{ font-size:12px; color:var(--muted); }
+  .np-in em{ font-style:normal; font-size:11.5px; font-weight:600; }
+  .np-in.is-ok em{ color:#1F7A5C; } .np-in.is-bad em{ color:#B3402A; }
+  .np-in input, .np-add input{ grid-column:1 / -1; min-width:0; width:100%; height:38px; padding:0 11px; border:1px solid var(--line-strong); border-radius:9px; background:#fff; font:inherit; font-size:13.5px; color:var(--ink); transition:border-color .15s ease, box-shadow .15s ease; }
+  .np-in input:focus, .np-add input:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-100); }
+  .np-in.is-ok input{ border-color:#7fcfae; } .np-in.is-bad input{ border-color:#e9a08c; }
+  .np-add{ display:flex; gap:8px; margin-top:12px; }
+  .np-add input{ flex:1 1 auto; }
+  .np-add .btn svg{ width:15px; height:15px; }
+  .np-guide{ margin-top:16px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+  .np-guide summary{ list-style:none; display:flex; align-items:center; gap:9px; padding:12px 16px; cursor:pointer; font-size:14px; font-weight:500; border-radius:12px; }
+  .np-guide summary::-webkit-details-marker{ display:none; }
+  .np-guide summary svg:first-child{ width:16px; height:16px; color:var(--accent); flex:none; }
+  .np-guide summary svg:last-child{ margin-left:auto; }
+  .np-guide summary:focus-visible{ outline:none; box-shadow:0 0 0 3px var(--accent-100); }
+  .np-guide ol{ margin:0; padding:0 18px 16px 38px; display:grid; gap:7px; font-size:13.5px; color:var(--muted); }
+  .np-guide ol b{ color:var(--ink); font-weight:600; }
+  @container ws (max-width:760px){ .np-cite-f{ grid-template-columns:minmax(0,1fr); } .np-kind{ display:none; } }
+
+  /* ---- AI Visibility (av-*) ---- */
+  .av-live{ display:flex; align-items:center; gap:8px; }
+  .av-split{ display:flex; gap:3px; height:10px; margin:16px 0 10px; border-radius:5px; overflow:hidden; background:var(--field); }
+  .av-split i{ min-width:4px; border-radius:2px; transform-origin:left; }
+  .ws-first .av-split i{ animation:wsGrowX .6s cubic-bezier(.2,.8,.2,1) backwards; animation-delay:calc(var(--i) * 120ms + .2s); }
+  .av-split-key{ display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12.5px; color:var(--muted); }
+  .av-split-key span{ display:inline-flex; align-items:center; gap:6px; }
+  .av-split-key i{ width:9px; height:9px; border-radius:3px; flex:none; }
+  .av-split-key b{ color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
+  .av-root .ws-facts dd.av-when{ font-size:18px; line-height:1.5; }
+  .av-root .ws-head-tools .btn svg{ width:15px; height:15px; }
+  .av-tiles{ margin-top:16px; }
+  .av-ctl{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .av-ctl .seg button, .av-plat .ws-card-tools .seg button{ padding:7px 12px; }
+  .av-root .pl-type{ height:36px; }
+  .av-dates{ display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .av-dates label{ display:grid; gap:4px; font-size:12px; color:var(--muted); }
+  .av-dates input{ height:36px; padding:0 10px; border:1px solid var(--line-strong); border-radius:9px; background:#fff; font:inherit; font-size:13.5px; color:var(--ink); }
+  .av-dates input:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-100); }
+  .av-dates .btn{ height:36px; }
+  .av-cap{ margin:12px 0 0; font-size:12.5px; color:var(--soft); }
+  .av-plat .hm2-scroll:focus-visible{ outline:none; box-shadow:0 0 0 3px var(--accent-100); border-radius:8px; }
+  .av-plat .ws-legend{ margin:0 0 14px; }
+  .av-bars{ list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+  .av-bars li{ animation:wsFade .4s ease backwards; animation-delay:calc(var(--i) * 45ms); }
+  .av-bar-h{ display:flex; align-items:baseline; gap:10px; margin-bottom:6px; font-size:13.5px; }
+  .av-bar-h b{ font-size:14.5px; font-weight:600; }
+  .av-bar-h span{ flex:1 1 auto; min-width:0; color:var(--muted); font-size:12.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .av-bar-h strong{ font-weight:600; font-variant-numeric:tabular-nums; }
+  .av-bar-h em{ width:38px; text-align:right; font-style:normal; font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .av-track{ height:12px; border-radius:6px; background:var(--field); overflow:hidden; }
+  .av-fill{ display:flex; gap:2px; height:100%; transform-origin:left; animation:wsGrowX .7s cubic-bezier(.2,.8,.2,1) backwards; animation-delay:calc(var(--i) * 45ms + .1s); }
+  .av-fill i{ min-width:3px; border-radius:3px; }
+  .av-fill i:first-child{ border-radius:6px 3px 3px 6px; } .av-fill i:last-child{ border-radius:3px 6px 6px 3px; } .av-fill i:only-child{ border-radius:6px; }
+  .av-wk{ margin-bottom:16px; }
+  .av-wk .wk-col i span{ background:#1baf7a; }
+  .av-wk .wk-col:focus-visible, .av-bands .in-row:focus-visible{ outline:none; box-shadow:0 0 0 3px var(--accent-100); border-radius:6px; }
+  .av-bands .in-row i span{ background:#1baf7a; }
+  .av-trends{ list-style:none; margin:0 0 16px; padding:0; display:grid; gap:8px; }
+  .av-trends li{ padding:10px 14px; border-radius:10px; background:var(--field); font-size:13.5px; }
+  .av-steps{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+  .av-steps li{ display:flex; gap:12px; align-items:flex-start; font-size:14px; }
+  .av-steps i{ flex:none; width:24px; height:24px; border-radius:50%; background:var(--accent-100); color:var(--accent-700); font-style:normal; font-size:12.5px; font-weight:600; display:grid; place-items:center; }
+  .av-steps span{ padding-top:2px; }
+  .av-feed{ display:flex; flex-direction:column; }
+  .av-day{ display:flex; align-items:baseline; gap:8px; padding:12px 0 6px; font-size:13px; color:var(--muted); border-bottom:1px solid var(--line); }
+  .av-day:first-child{ padding-top:0; }
+  .av-day b{ font-size:13.5px; font-weight:600; color:var(--ink); }
+  .av-day em{ margin-left:auto; font-style:normal; font-size:12.5px; }
+  .av-visit{ display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); animation:wsFade .35s ease backwards; animation-delay:calc(var(--i) * 25ms); }
+  .av-visit:last-child{ border-bottom:0; }
+  .av-visit > .av{ flex:none; }
+  .av-visit-main{ flex:1 1 auto; min-width:0; }
+  .av-visit-main b{ display:block; font-size:14px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .av-visit-main b small{ margin-left:7px; font-size:12px; font-weight:400; color:var(--soft); }
+  .av-visit-main a{ display:block; font-size:13px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .av-visit-main a:hover{ color:var(--accent-700); text-decoration:underline; }
+  .av-ref{ display:block; font-size:12px; color:var(--soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .av-visit-side{ flex:none; display:flex; align-items:center; gap:12px; }
+  .av-visit .dv-type{ flex:none; font-size:12.5px; color:var(--muted); }
+  .av-visit time{ flex:none; min-width:64px; text-align:right; font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .av-visit time.is-fresh{ color:#12805a; font-weight:500; }
+  @container ws (max-width:899px){ .av-wide{ grid-column:1 / -1; } }
+  @container ws (max-width:640px){
+    .av-visit-side{ flex-direction:column-reverse; align-items:flex-end; gap:2px; } .av-visit time{ min-width:0; } .av-bar-h span{ display:none; } .av-bar-h b{ flex:1 1 auto; }
+    .av-plat .ws-card-tools, .av-plat .ws-card-tools .seg{ width:100%; } .av-plat .ws-card-tools .seg{ display:flex; } .av-plat .ws-card-tools .seg button{ flex:1; padding:7px 4px; }
+    .av-plat .hm2-left{ width:112px; }
+  }
+
   @media (prefers-reduced-motion: reduce){
     #statsView *, #statsView *::before, #statsView *::after, .ws-root *, .ws-root *::before, .ws-root *::after{ animation:none !important; transition:none !important; }
   }
@@ -2977,7 +3129,7 @@
   Object.keys(COLLECTIONS).forEach(function(key){
     editors[key] = { key: key, def: COLLECTIONS[key], root: $('[data-editor="' + key + '"]'), model: null, pristine: null, sha: null, readOnly: true, loaded: false, busy: false, dirty: false, errors: {}, lastSaved: null };
   });
-  function anyDirty(){ return Object.keys(editors).some(function(k){ return editors[k].dirty; }) || blog.dirty; }
+  function anyDirty(){ return Object.keys(editors).some(function(k){ return editors[k].dirty; }) || blog.dirty || (typeof nap !== 'undefined' && nap && nap.dirty); }
   window.addEventListener('beforeunload', function(e){ if(anyDirty()){ e.preventDefault(); e.returnValue = ''; } });
 
   function serialize(ed){
@@ -5364,51 +5516,52 @@
     aiPopEl.style.left = left + 'px'; aiPopEl.style.top = top + 'px';
     setTimeout(function(){ document.addEventListener('mousedown', aiPopOutside, true); document.addEventListener('keydown', aiPopKey); window.addEventListener('scroll', closeAiPop, true); }, 0);
   }
+  function avSel(label, opts, val, on){
+    var sel = el('select', { class: 'pl-type', 'aria-label': label, onchange: function(e){ on(e.target.value); } }, opts.map(function(o){ return el('option', { value: o[0], text: o[1] }); }));
+    sel.value = val; return sel;
+  }
+  // Ranked rows with a bar behind each: items are { key, n }.
+  function avList(items, empty, o){
+    o = o || {};
+    if(!items.length) return el('p', { class: 'ws-empty', text: empty });
+    var max = items[0].n, total = items.reduce(function(a, x){ return a + x.n; }, 0);
+    return el('ol', { class: 'ws-rank' }, items.slice(0, o.limit || 5).map(function(x, i){
+      var label = o.name ? o.name(x.key) : x.key;
+      return el('li', { style: '--w:' + Math.max(1.5, x.n / max * 100).toFixed(1) + '%;--i:' + i }, [ el('i', { class: 'ws-rank-bar', 'aria-hidden': 'true' }),
+        el('span', { class: 'ws-rank-name', title: x.key }, [ o.href ? el('a', { href: o.href(x.key), target: '_blank', rel: 'noopener', text: label }) : label ]),
+        el('b', { text: fmt(x.n) }), el('em', { text: wsShare(x.n, total) }) ]);
+    }));
+  }
   function renderAiCrawlers(){
-    var root = aiCrawlers.root; root.innerHTML = ''; root.classList.add('ai-root');
-    root.appendChild(el('div', { class: 'page-head' }, [
-      el('div', {}, [
-        el('h1', { text: 'AI Visibility' }),
-        el('p', { text: 'Which AI platforms visit the site, why, and which pages they read.' })
-      ]),
-      el('div', { class: 'page-head-actions' }, [
-        el('button', { type: 'button', class: 'btn btn-ghost', onclick: function(){ aiCrawlers.loaded = false; loadAiCrawlers(true); } }, [ 'Refresh' ]),
-        el('button', { type: 'button', class: 'btn btn-primary', onclick: openAiExport }, [ icon('<path d="M6 9V3h12v6"/><path d="M6 18H4v-7h16v7h-2"/><path d="M6 14h12v7H6z"/>', '2'), 'Report' ])
+    var root = aiCrawlers.root; root.innerHTML = ''; root.classList.add('ws-root', 'ai-root', 'av-root');
+    var anim = isEntering();
+    root.appendChild(el('div', { class: 'ws-head' }, [
+      el('div', {}, [ el('h1', { text: 'AI Visibility' }), el('p', { text: 'Which AI tools visit the site, why they come, and which pages they read.' }) ]),
+      el('div', { class: 'ws-head-tools' }, [
+        el('button', { type: 'button', class: 'btn btn-ghost', onclick: function(){ aiCrawlers.loaded = false; loadAiCrawlers(true); } }, [ icon(WS_I.refresh, '2'), 'Refresh' ]),
+        el('button', { type: 'button', class: 'btn btn-primary', onclick: openAiExport }, [ icon(WS_I.print, '2'), 'Report' ])
       ])
     ]));
-    if(aiCrawlers.busy && !Object.keys(aiCrawlers.totals).length){ root.appendChild(el('div', { class: 'loading', text: 'Loading…' })); return; }
-    if(aiCrawlers.error){ root.appendChild(el('div', { class: 'notice notice-error' }, [ icon(I.warn), el('div', { text: 'Couldn\'t load crawler activity (' + aiCrawlers.error + ').' }) ])); return; }
+    if(aiCrawlers.busy && !Object.keys(aiCrawlers.totals).length){
+      root.appendChild(dvSk(340)); root.appendChild(el('div', { style: 'height:16px' })); root.appendChild(el('div', { class: 'ws-tiles', 'aria-busy': 'true' }, [ dvSk(150), dvSk(150), dvSk(150) ])); root.appendChild(dvSk(320)); return;
+    }
+    if(aiCrawlers.error){ root.appendChild(wsProblem('Couldn’t load AI visits', aiCrawlers.error, function(){ aiCrawlers.loaded = false; loadAiCrawlers(true); })); return; }
 
     var rows = Object.keys(aiCrawlers.totals).map(function(k){ return Object.assign({ needle: k, type: aiTypeOf(k) }, aiCrawlers.totals[k]); });
     rows.sort(function(a, b){ return b.count - a.count; });
     var totalHits = rows.reduce(function(s, r){ return s + r.count; }, 0);
-    var byType = { training: 0, search: 0, live: 0 };
-    rows.forEach(function(r){ byType[r.type] += r.count; });
     var lastSeen = rows.reduce(function(m, r){ return r.lastSeen && (!m || r.lastSeen > m) ? r.lastSeen : m; }, null);
-
-    var platformsMap = {};
-    rows.forEach(function(r){
-      var name = aiPlatform(r.label), p = platformsMap[name] || (platformsMap[name] = { name: name, count: 0, type: r.type, typeCounts: {} });
-      p.count += r.count; p.typeCounts[r.type] = (p.typeCounts[r.type] || 0) + r.count;
-    });
-    var platforms = Object.keys(platformsMap).map(function(k){
-      var p = platformsMap[k];
-      p.type = AI_TYPE_ORDER.slice().sort(function(a, b){ return (p.typeCounts[b] || 0) - (p.typeCounts[a] || 0); })[0];
-      return p;
-    }).sort(function(a, b){ return b.count - a.count; });
-
     var daily = aiCrawlers.daily.length ? aiCrawlers.daily : [];
-    var dayTotals = daily.map(function(d){ var t = aiDayTypes(d.counts); return t.training + t.search + t.live; });
-    var dayLive = daily.map(function(d){ return aiDayTypes(d.counts).live; });
-    var last7 = dayTotals.slice(-7).reduce(function(s, v){ return s + v; }, 0);
-    var prev7 = dayTotals.slice(-14, -7).reduce(function(s, v){ return s + v; }, 0);
+    var dayT = daily.map(function(d){ return aiDayTypes(d.counts); });
+    var dayTotals = dayT.map(function(t){ return t.training + t.search + t.live; });
+    var dayLive = dayT.map(function(t){ return t.live; });
+    var sum = function(a){ return a.reduce(function(s, v){ return s + v; }, 0); };
+    var last7 = sum(dayTotals.slice(-7)), prev7 = sum(dayTotals.slice(-14, -7));
 
-    // ---- Hero: today's activity (this device's calendar day) ----
-    // Counted from the same itemized visits Live activity lists, so the two
-    // always agree. (The per-day totals can differ on the day the logging
-    // format changed: visits from the previous evening were filed under the
-    // UTC date and land on "today".) Falls back to per-day totals only if
-    // today has more visits than the itemized feed holds.
+    // ---- Hero: today (this device's calendar day) ----
+    // Counted from the same itemized visits "Latest visits" lists, so the two
+    // always agree. Falls back to per-day totals only if today has more
+    // visits than the itemized feed holds.
     var todayIso = isoDay(new Date()), rec = aiCrawlers.recent || [];
     var feedCoversToday = rec.length < 600 || (rec.length && isoDay(new Date(rec[rec.length - 1].time)) < todayIso);
     var todayRec = daily.length ? daily[daily.length - 1] : { counts: {} }, tType, todayPlats = {};
@@ -5419,124 +5572,92 @@
       tType = aiDayTypes(todayRec.counts);
       Object.keys(todayRec.counts || {}).forEach(function(k){ if(todayRec.counts[k]) todayPlats[aiPlatform(aiLabelFor(k))] = 1; });
     }
-    var todayTotal = tType.training + tType.search + tType.live;
-    var nTodayPlats = Object.keys(todayPlats).length;
-    var heroNum = el('div', { class: 'ai-hero-num', text: '0' });
-    var split = el('div', { class: 'ai-split', role: 'img', 'aria-label': AI_TYPE_ORDER.map(function(k){ return AI_TYPES[k].label + ' ' + tType[k]; }).join(', ') });
-    var splitLegend = el('div', { class: 'ai-split-legend' });
-    AI_TYPE_ORDER.forEach(function(k, i){
-      if(todayTotal && tType[k]){
-        var seg = el('span', { style: 'background:' + AI_TYPES[k].hex + ';flex:' + tType[k] + ' 1 0' });
-        seg.style.animationDelay = (0.15 + i * 0.12) + 's'; split.appendChild(seg);
-      }
-      var pct = todayTotal ? Math.round(tType[k] / todayTotal * 100) : 0;
-      splitLegend.appendChild(el('span', { title: AI_TYPES[k].note }, [ el('span', { class: 'ai-key', style: 'background:' + AI_TYPES[k].hex }), AI_TYPES[k].label + ' ', el('b', { text: pct + '%' }) ]));
-    });
-    root.appendChild(el('div', { class: 'ai-hero' }, [
-      el('div', {}, [
-        el('span', { class: 'ai-hero-kicker' }, [ el('span', { class: 'ai-live-dot' }), 'Monitoring · Today' ]),
-        heroNum,
-        el('div', { class: 'ai-hero-sub', text: todayTotal ? 'AI crawler visits today from ' + nTodayPlats + ' platform' + (nTodayPlats === 1 ? '' : 's') + '. Last one ' + relTime(lastSeen) + '. ' + fmt(totalHits) + ' all time.' : 'No AI crawler visits yet today. ' + (totalHits ? fmt(totalHits) + ' all time; last one ' + relTime(lastSeen) + '.' : '') }),
-        split, splitLegend
-      ]),
-      aiRadar(tType, todayTotal)
-    ]));
-    aiCountUp(heroNum, todayTotal, 1200);
+    var todayTotal = tType.training + tType.search + tType.live, nPl = Object.keys(todayPlats).length;
+    var split = el('div', { class: 'av-split', role: 'img', 'aria-label': AI_TYPE_ORDER.map(function(k){ return AI_TYPES[k].label + ' ' + tType[k]; }).join(', ') },
+      AI_TYPE_ORDER.filter(function(k){ return tType[k]; }).map(function(k, i){ return el('i', { style: 'flex:' + tType[k] + ' 1 0;background:' + AI_TYPES[k].hex + ';--i:' + i }); }));
+    var main = el('div', { class: 'ws-hero-main' }, [
+      el('div', { class: 'ws-eyebrow av-live' }, [ el('span', { class: 'ai-live-dot', 'aria-hidden': 'true' }), 'Today' ]),
+      wsCount(el('div', { class: 'ws-hero-num' }), todayTotal, anim),
+      el('div', { class: 'ws-vs' }, [ el('span', { text: todayTotal ? 'AI visits so far, from ' + nPl + (nPl === 1 ? ' company' : ' companies') : 'No AI visits yet today' }) ]),
+      split,
+      el('div', { class: 'av-split-key' }, AI_TYPE_ORDER.map(function(k){ return el('span', { title: AI_TYPES[k].note }, [ el('i', { style: 'background:' + AI_TYPES[k].hex }), AI_TYPES[k].label, el('b', { text: fmt(tType[k]) }) ]); })),
+      el('dl', { class: 'ws-facts' }, [
+        el('div', {}, [ el('dt', { text: 'All time' }), wsCount(el('dd'), totalHits, anim) ]),
+        el('div', {}, [ el('dt', { text: 'Last visit' }), el('dd', { class: 'av-when', text: lastSeen ? relTime(lastSeen) : 'None yet' }) ])
+      ])
+    ]);
+    var series = AI_TYPE_ORDER.map(function(k){ return { label: AI_TYPES[k].label, color: AI_TYPES[k].hex, vals: dayT.map(function(t){ return t[k]; }) }; });
+    var chartHost = el('div', { class: 'ws-hero-chart' });
+    function drawChart(){
+      chartHost.innerHTML = '';
+      chartHost.appendChild(el('header', { class: 'ws-card-h' }, [ el('div', {}, [ el('h3', { text: 'AI visits by day' }), WS.tbl.avDays ? el('p', { text: 'Last 30 days' }) : wsLegend(series) ]), wsToggle('avDays', drawChart) ]));
+      if(!daily.length){ chartHost.appendChild(el('p', { class: 'ws-empty', text: 'No daily numbers yet.' })); return; }
+      chartHost.appendChild(WS.tbl.avDays ? wsTable([ 'Day' ].concat(series.map(function(s){ return s.label; }), [ 'All' ]), daily.map(function(d, i){ return [ wsLongDay(d.date), fmt(dayT[i].training), fmt(dayT[i].search), fmt(dayT[i].live), fmt(dayTotals[i]) ]; }).reverse())
+        : wsLine({ series: series, heads: daily.map(function(d){ return wsLongDay(d.date) + (d.date === todayIso ? ' (so far)' : ''); }), ticks: daily.map(function(d){ return shortDate(d.date); }), none: 'No AI visits in these days',
+            aria: 'Line chart of AI visits for each of the last ' + daily.length + ' days, by kind of visit',
+            tipRows: function(i){ return series.map(function(s){ return [ s.color, s.label, fmt(s.vals[i]) ]; }).concat([ [ '', 'All', fmt(dayTotals[i]) ] ]); } }));
+    }
+    drawChart();
+    root.appendChild(el('section', { class: 'ws-card ws-hero' + (anim ? ' ws-first' : '') }, [ main, chartHost ]));
 
     // ---- Tiles ----
-    function tile(label, value, sub, extra){
-      var count = el('span', { text: '0' }), num = el('div', { class: 'ai-tile-num' }, [ count ]);
-      var t = el('div', { class: 'ai-tile' }, [ el('div', { class: 'ai-tile-label' }, [ label ]), num, sub ? el('div', { class: 'ai-tile-sub', text: sub }) : null, extra || null ]);
-      aiCountUp(count, value, 900);
-      return { node: t, num: num };
-    }
-    var tiles = el('div', { class: 'ai-tiles' });
-    var t7 = tile('Last 7 days', last7, 'vs. ' + fmt(prev7) + ' the 7 days before', dayTotals.length ? aiSpark(dayTotals.slice(-14), '#1F7A5C') : null);
-    var diff = last7 - prev7;
-    t7.num.appendChild(el('span', { class: 'ai-delta ' + (diff > 0 ? 'up' : diff < 0 ? 'down' : 'flat'), text: (diff > 0 ? '▲ ' : diff < 0 ? '▼ ' : '') + (prev7 ? Math.abs(Math.round(diff / prev7 * 100)) + '%' : (diff > 0 ? 'new' : '0%')) }));
-    tiles.appendChild(t7.node);
-    tiles.appendChild(tile(el('span', {}, [ el('span', { class: 'ai-key', style: 'background:' + AI_TYPES.live.hex }), 'Person searches · 7 days' ]), dayLive.slice(-7).reduce(function(a, b){ return a + b; }, 0), 'Real people asking an AI, last 7 days', dayLive.length ? aiSpark(dayLive.slice(-14), AI_TYPES.live.hex) : null).node);
     var busiest = null;
     daily.forEach(function(d, i){ if(dayTotals[i] > 0 && (!busiest || dayTotals[i] > busiest.n)) busiest = { n: dayTotals[i], date: d.date }; });
-    tiles.appendChild(tile('Busiest day', busiest ? busiest.n : 0, busiest ? shortDate(busiest.date) + ' · last 30 days' : 'No visits in the last 30 days').node);
-    root.appendChild(tiles);
+    var tile = function(ico, label, n, under, spark, i){ return el('div', { class: 'ws-tile' + (spark ? '' : ' no-spark'), style: '--i:' + i }, [
+      el('div', { class: 'ws-tile-top' }, [ el('span', { class: 'ws-ico' }, [ icon(ico, '2') ]), el('span', { class: 'ws-tile-label', text: label }) ]), wsCount(el('div', { class: 'ws-tile-num' }), n, anim), under, spark || null ]); };
+    root.appendChild(el('div', { class: 'ws-tiles av-tiles' + (anim ? ' ws-first' : '') }, [
+      tile(WS_I.eye, 'Last 7 days', last7, el('div', { class: 'ws-vs' }, [ wsDelta(last7, prev7), el('span', { text: 'vs. the 7 days before' }) ]), dayTotals.length ? wsSpark(dayTotals.slice(-14)) : null, 0),
+      tile(I.user, 'People asking an AI', sum(dayLive.slice(-7)), el('div', { class: 'ws-tile-hint', text: 'Person searches, last 7 days' }), dayLive.length ? wsSpark(dayLive.slice(-14), AI_TYPES.live.hex) : null, 1),
+      tile(I.cal, 'Busiest day', busiest ? busiest.n : 0, el('div', { class: 'ws-tile-hint', text: busiest ? wsLongDay(busiest.date) + ', in the last 30 days' : 'No visits in the last 30 days' }), null, 2)
+    ]));
 
-
-    // ---- Trend chart + platforms ----
-
-    // ---- Platforms: one card, switchable between the last 30 days (day by
-    // day or totals) and all time, filtered by crawler type. 30-day figures
-    // come from the per-day counts, so they follow this device's time zone.
-    var plat30 = el('div', { class: 'card' });
-    function renderPlat30(){
-      plat30.innerHTML = '';
+    // ---- AI companies: the last 7 or 30 days (day by day or totals), all
+    // time, or chosen dates, filtered by kind of visit. Days follow this
+    // device's time zone. ----
+    var plat = el('section', { class: 'ws-card av-plat' });
+    function renderPlat(){
+      plat.innerHTML = '';
       var f = aiCrawlers.platFilter || 'all', per = aiCrawlers.platPeriod || '30', map = {}, total = 0;
       var pv = per === 'all' ? 'total' : (aiCrawlers.platView || 'daily');
-      // The days this card is looking at: the last 7 or 30 days from the page's
-      // own data, or a custom range fetched on demand.
       var pd = per === '7' ? daily.slice(-7) : per === 'custom' ? ((aiCrawlers.custom && aiCrawlers.custom.daily) || []) : daily;
       if(pv === 'daily' && pd.length > 45) pv = 'total'; // too many columns for a readable grid
       function tally(name, type, n){
         var p = map[name] || (map[name] = { name: name, count: 0, types: {} });
         p.count += n; p.types[type] = (p.types[type] || 0) + n; total += n;
       }
-      if(per === 'all'){
-        rows.forEach(function(r){ if(f === 'all' || r.type === f) tally(aiPlatform(r.label), r.type, r.count); });
-      } else {
-        pd.forEach(function(d){
-          Object.keys(d.counts || {}).forEach(function(k){ var t = aiTypeOf(k); if(f === 'all' || t === f) tally(aiPlatform(aiLabelFor(k)), t, d.counts[k]); });
-        });
-      }
+      if(per === 'all') rows.forEach(function(r){ if(f === 'all' || r.type === f) tally(aiPlatform(r.label), r.type, r.count); });
+      else pd.forEach(function(d){ Object.keys(d.counts || {}).forEach(function(k){ var t = aiTypeOf(k); if(f === 'all' || t === f) tally(aiPlatform(aiLabelFor(k)), t, d.counts[k]); }); });
       var list = Object.keys(map).map(function(k){ return map[k]; }).sort(function(a, b){ return b.count - a.count; });
-      function chipGroup(label, items, cur, set){
-        return el('div', { class: 'ai-chips', role: 'group', 'aria-label': label }, items.map(function(c){
-          return el('button', { type: 'button', class: 'ai-chip', 'aria-pressed': cur === c[0] ? 'true' : 'false', text: c[1], onclick: function(){ set(c[0]); renderPlat30(); } });
-        }));
-      }
-      plat30.appendChild(el('div', { class: 'ai-card-head' }, [
-        el('div', {}, [ el('h2', { text: 'Platforms' }),
-          el('p', { text: fmt(total) + ' visit' + (total === 1 ? '' : 's') + (f === 'all' ? ' across all types' : ' of type ' + AI_TYPES[f].label)
-            + (per === 'all' ? ', every visit since logging began.' : ', by platform' + (pv === 'daily' ? ' and day' : '') + (per === 'custom' && pd.length ? ' · ' + shortDate(pd[0].date) + ' – ' + shortDate(pd[pd.length - 1].date) : '') + '. Days follow this device’s time zone.') }) ])
+      plat.appendChild(el('header', { class: 'ws-card-h' }, [
+        el('div', {}, [ el('h3', { text: 'AI companies' }), el('p', { text: fmt(total) + (total === 1 ? ' visit' : ' visits') + (f === 'all' ? '' : ' of the kind “' + AI_TYPES[f].label + '”')
+          + (per === 'all' ? ', since counting began' : per === 'custom' && pd.length ? ', ' + shortDate(pd[0].date) + ' to ' + shortDate(pd[pd.length - 1].date) : per === 'custom' ? '' : ', last ' + per + ' days') }) ]),
+        el('div', { class: 'ws-card-tools' }, [ slSeg('Period', [ [ '7', '7 days' ], [ '30', '30 days' ], [ 'all', 'All time' ], [ 'custom', 'Pick dates' ] ], per, function(v){ aiCrawlers.platPeriod = v; renderPlat(); }) ])
       ]));
-      function segGroup(label, items, cur, set){
-        return el('div', { class: 'seg', role: 'group', 'aria-label': label }, items.map(function(c){
-          return el('button', { type: 'button', class: cur === c[0] ? 'is-on' : '', 'aria-pressed': cur === c[0] ? 'true' : 'false', text: c[1], onclick: function(){ set(c[0]); renderPlat30(); } });
-        }));
-      }
-      var typeSel = el('select', { class: 'pl-type', 'aria-label': 'Crawler type', onchange: function(e){ aiCrawlers.platFilter = e.target.value; renderPlat30(); } },
-        [ ['all', 'All types'], ['search', 'AI Search'], ['live', 'Person search'], ['training', 'Training'] ].map(function(o){ return el('option', { value: o[0], text: o[1] }); }));
-      typeSel.value = f;
-      var controls = el('div', { class: 'pl-controls' }, [
-        segGroup('Period', [ ['7', '7 days'], ['30', '30 days'], ['all', 'All time'], ['custom', 'Custom'] ], per, function(v){ aiCrawlers.platPeriod = v; }),
-        el('div', { class: 'pl-row2' }, [
-          per !== 'all' ? segGroup('Layout', [ ['daily', 'Day by day'], ['total', 'Totals'] ], pv, function(v){ aiCrawlers.platView = v; }) : null,
-          typeSel
-        ])
-      ]);
-      plat30.appendChild(controls);
+      plat.appendChild(el('div', { class: 'av-ctl' }, [
+        per !== 'all' ? slSeg('Layout', [ [ 'daily', 'Day by day' ], [ 'total', 'Totals' ] ], pv, function(v){ aiCrawlers.platView = v; renderPlat(); }) : null,
+        avSel('Kind of visit', [ [ 'all', 'All kinds' ], [ 'search', 'AI Search' ], [ 'live', 'Person search' ], [ 'training', 'Training' ] ], f, function(v){ aiCrawlers.platFilter = v; renderPlat(); })
+      ]));
       if(per === 'custom'){
-        var cu = aiCrawlers.custom || {}, todayIso = isoDay(new Date());
-        var fromIn = el('input', { type: 'date', value: cu.from || isoDay(addLocalDays(new Date(), -13)), max: todayIso, 'aria-label': 'From' });
-        var toIn = el('input', { type: 'date', value: cu.to || todayIso, max: todayIso, 'aria-label': 'To' });
-        var cerr = el('span', { class: 'field-error', style: 'margin-left:8px;' , text: cu.error || '' });
-        var apply = el('button', { type: 'button', class: 'btn btn-primary btn-sm', text: cu.busy ? 'Loading…' : 'Apply', onclick: function(){
+        var cu = aiCrawlers.custom || {}, tIso = isoDay(new Date());
+        var fromIn = el('input', { type: 'date', value: cu.from || isoDay(addLocalDays(new Date(), -13)), max: tIso, 'aria-label': 'From' });
+        var toIn = el('input', { type: 'date', value: cu.to || tIso, max: tIso, 'aria-label': 'To' });
+        var apply = el('button', { type: 'button', class: 'btn btn-primary btn-sm', text: cu.busy ? 'Loading…' : 'Show', disabled: !!cu.busy, onclick: function(){
           var a = fromIn.value, b = toIn.value;
-          if(!a || !b){ aiCrawlers.custom = Object.assign({}, cu, { error: 'Pick both dates.' }); renderPlat30(); return; }
+          if(!a || !b){ aiCrawlers.custom = Object.assign({}, cu, { error: 'Pick both dates.' }); renderPlat(); return; }
           if(a > b){ var t = a; a = b; b = t; }
-          if((new Date(b) - new Date(a)) / 86400000 > 364){ aiCrawlers.custom = Object.assign({}, cu, { from: a, to: b, error: 'Choose a range of up to 365 days.' }); renderPlat30(); return; }
+          if((new Date(b) - new Date(a)) / 86400000 > 364){ aiCrawlers.custom = Object.assign({}, cu, { from: a, to: b, error: 'Choose a range of up to 365 days.' }); renderPlat(); return; }
           var user = currentUser(); if(!user) return;
-          aiCrawlers.custom = { from: a, to: b, daily: cu.daily || [], busy: true, error: '' }; renderPlat30();
+          aiCrawlers.custom = { from: a, to: b, daily: cu.daily || [], busy: true, error: '' }; renderPlat();
           user.jwt().then(function(token){ return fetch(aiStatsUrl(a, b), { cache: 'no-store', headers: { Authorization: 'Bearer ' + token } }); })
             .then(function(r){ if(!r.ok) throw new Error('Request failed (' + r.status + ')'); return r.json(); })
-            .then(function(d){ aiCrawlers.custom = { from: a, to: b, daily: aiLocalDaily(d, a, b), busy: false, error: '' }; renderPlat30(); })
-            .catch(function(e){ aiCrawlers.custom = { from: a, to: b, daily: [], busy: false, error: e.message || 'Could not load that range.' }; renderPlat30(); });
+            .then(function(d){ aiCrawlers.custom = { from: a, to: b, daily: aiLocalDaily(d, a, b), busy: false, error: '' }; renderPlat(); })
+            .catch(function(e){ aiCrawlers.custom = { from: a, to: b, daily: [], busy: false, error: e.message || 'Could not load those dates.' }; renderPlat(); });
         } });
-        if(cu.busy) apply.disabled = true;
-        plat30.appendChild(el('div', { class: 'ai-views ai-custom' }, [ el('label', { text: 'From' }), fromIn, el('label', { text: 'To' }), toIn, apply, cerr ]));
+        plat.appendChild(el('div', { class: 'av-dates' }, [ el('label', {}, [ 'From', fromIn ]), el('label', {}, [ 'To', toIn ]), apply, cu.error ? el('span', { class: 'field-error', text: cu.error }) : null ]));
       }
-      if(!list.length){ plat30.appendChild(el('div', { class: 'empty-state', text: per === 'custom' && !(aiCrawlers.custom && aiCrawlers.custom.daily && aiCrawlers.custom.daily.length) ? 'Pick a date range and press Apply.' : 'No visits of this type ' + (per === 'all' ? 'yet.' : 'in this period.') })); return; }
+      if(!list.length){ plat.appendChild(el('p', { class: 'ws-empty', text: per === 'custom' && !(aiCrawlers.custom && aiCrawlers.custom.daily && aiCrawlers.custom.daily.length) ? 'Pick two dates and press Show.' : 'No visits of this kind ' + (per === 'all' ? 'yet.' : 'in these days.') })); return; }
       if(pv === 'daily'){
-        // One row per platform, one column per day; shade = that day's visits.
+        // One row per company, one column per day; shade = that day's visits.
         var perDay = {}, gMax = 1;
         pd.forEach(function(d, di){
           Object.keys(d.counts || {}).forEach(function(k){
@@ -5546,14 +5667,13 @@
             if(perDay[name][di] > gMax) gMax = perDay[name][di];
           });
         });
-        // Names + totals stay fixed on the left; the day columns scroll,
-        // newest day first.
-        var hc = f === 'all' ? '#1F7A5C' : AI_TYPES[f].hex, N = pd.length, order = pd.map(function(_, i){ return N - 1 - i; });
+        // Names + totals stay fixed on the left; the day columns scroll, newest day first.
+        var hc = f === 'all' ? '#2a78d6' : AI_TYPES[f].hex, N = pd.length, order = pd.map(function(_, i){ return N - 1 - i; });
         var rowsP = list.slice(0, 12);
-        var left = el('div', { class: 'hm2-left' }, [ el('div', { class: 'hm2-lh' }, [ el('span', { text: 'Platform' }), el('span', { text: 'Total' }) ]) ]);
+        var left = el('div', { class: 'hm2-left' }, [ el('div', { class: 'hm2-lh' }, [ el('span', { text: 'Company' }), el('span', { text: 'Total' }) ]) ]);
         rowsP.forEach(function(p){ left.appendChild(el('div', { class: 'hm2-lr' }, [ el('span', { class: 'hm2-name', title: p.name, text: p.name }), el('b', { text: fmt(p.count) }) ])); });
         var dayTot = pd.map(function(_, di){ return Object.keys(perDay).reduce(function(a, nm){ return a + (perDay[nm][di] || 0); }, 0); });
-        left.appendChild(el('div', { class: 'hm2-lr hm2-tl' }, [ el('span', { class: 'hm2-name', text: 'Total per day' }), el('b', { text: fmt(dayTot.reduce(function(a, b){ return a + b; }, 0)) }) ]));
+        left.appendChild(el('div', { class: 'hm2-lr hm2-tl' }, [ el('span', { class: 'hm2-name', text: 'All, per day' }), el('b', { text: fmt(sum(dayTot)) }) ]));
         var g = el('div', { class: 'hm2-grid', style: 'grid-template-columns:repeat(' + N + ', var(--cw));--hc:' + hc + ';' });
         order.forEach(function(di, j){
           var d = pd[di].date, dn = Number(d.slice(8));
@@ -5562,14 +5682,14 @@
         rowsP.forEach(function(p){
           order.forEach(function(di){
             var n = (perDay[p.name] && perDay[p.name][di]) || 0, r = n / gMax;
-            var c = el('div', { class: 'hm2-c' + (n ? ' has' : '') + (r > 0.55 ? ' hi' : ''), title: p.name + ' · ' + shortDate(pd[di].date) + ': ' + n + ' visit' + (n === 1 ? '' : 's'), text: n ? String(n) : '' });
-            if(n) c.style.setProperty('--a', String(0.22 + 0.78 * r));
+            var c = el('div', { class: 'hm2-c' + (n ? ' has' : '') + (r > 0.55 ? ' hi' : ''), title: p.name + ', ' + shortDate(pd[di].date) + ': ' + n + (n === 1 ? ' visit' : ' visits'), text: n ? String(n) : '' });
             if(n){
+              c.style.setProperty('--a', String(0.22 + 0.78 * r));
               c.classList.add('is-click'); c.setAttribute('role', 'button'); c.setAttribute('tabindex', '0');
               var openIt = function(){
                 var day = pd[di], t = { training: 0, search: 0, live: 0 };
                 Object.keys(day.counts || {}).forEach(function(k){ if(aiPlatform(aiLabelFor(k)) === p.name) t[aiTypeOf(k)] += day.counts[k]; });
-                openAiPop(c, p.name + ' · ' + new Date(day.date + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }), t);
+                openAiPop(c, p.name + ', ' + wsLongDay(day.date), t);
               };
               c.addEventListener('click', function(e){ e.stopPropagation(); openIt(); });
               c.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openIt(); } });
@@ -5577,55 +5697,44 @@
             g.appendChild(c);
           });
         });
-        order.forEach(function(di){ g.appendChild(el('div', { class: 'hm2-c hm2-t', title: shortDate(pd[di].date) + ': ' + dayTot[di] + ' total', text: dayTot[di] ? String(dayTot[di]) : '' })); });
-        plat30.appendChild(el('div', { class: 'ai-hm-cap', text: 'Newest day first · ' + shortDate(pd[N - 1].date) + ' back to ' + shortDate(pd[0].date) + ' · number = visits that day' }));
-        plat30.appendChild(el('div', { class: 'hm2' }, [ left, el('div', { class: 'hm2-scroll' }, [ g ]) ]));
+        order.forEach(function(di){ g.appendChild(el('div', { class: 'hm2-c hm2-t', title: shortDate(pd[di].date) + ': ' + dayTot[di] + ' in all', text: dayTot[di] ? String(dayTot[di]) : '' })); });
+        plat.appendChild(el('div', { class: 'hm2' }, [ left, el('div', { class: 'hm2-scroll', tabindex: '0', role: 'group', 'aria-label': 'Visits by company and day' }, [ g ]) ]));
+        plat.appendChild(el('p', { class: 'av-cap', text: 'Newest day first, ' + shortDate(pd[N - 1].date) + ' back to ' + shortDate(pd[0].date) + '. Each number is that day’s visits. Click one to see the kinds.' }));
         return;
       }
-      var wrap = el('div', { class: 'ai-bars' }), max = list[0].count;
-      list.slice(0, 12).forEach(function(p, i){
-        var track = el('div', { class: 'ai-bar-track segbar' });
-        AI_TYPE_ORDER.forEach(function(k){
-          if(!p.types[k]) return;
-          var seg = el('div', { class: 'ai-bar-fill', title: AI_TYPES[k].label + ': ' + p.types[k], style: 'width:' + (p.types[k] / max * 100) + '%;background:' + AI_TYPES[k].hex });
-          seg.style.animationDelay = (0.1 + i * 0.06) + 's';
-          track.appendChild(seg);
-        });
-        var row = el('div', { class: 'ai-bar-row' }, [
-          el('div', { class: 'ai-bar-name' }, [ p.name, el('small', { text: Math.round(p.count / total * 100) + '%' }) ]),
-          el('div', { class: 'ai-bar-val', text: fmt(p.count) }),
-          track,
-          el('div', { class: 'ai-bar-meta', text: AI_TYPE_ORDER.filter(function(k){ return p.types[k]; }).map(function(k){ return fmt(p.types[k]) + ' ' + AI_TYPES[k].label.toLowerCase(); }).join(' · ') })
+      var max = list[0].count;
+      plat.appendChild(wsLegend(AI_TYPE_ORDER.filter(function(k){ return f === 'all' || f === k; }).map(function(k){ return { label: AI_TYPES[k].label, color: AI_TYPES[k].hex }; })));
+      plat.appendChild(el('ol', { class: 'av-bars' }, list.slice(0, 12).map(function(p, i){
+        return el('li', { style: '--i:' + i }, [
+          el('div', { class: 'av-bar-h' }, [ el('b', { text: p.name }), el('span', { text: AI_TYPE_ORDER.filter(function(k){ return p.types[k]; }).map(function(k){ return fmt(p.types[k]) + ' ' + (k === 'search' ? 'AI Search' : AI_TYPES[k].label.toLowerCase()); }).join(', ') }), el('strong', { text: fmt(p.count) }), el('em', { text: wsShare(p.count, total) }) ]),
+          el('div', { class: 'av-track' }, [ el('div', { class: 'av-fill', style: 'width:' + Math.max(1.5, p.count / max * 100).toFixed(1) + '%' }, AI_TYPE_ORDER.filter(function(k){ return p.types[k]; }).map(function(k){ return el('i', { title: AI_TYPES[k].label + ': ' + fmt(p.types[k]), style: 'flex:' + p.types[k] + ' 1 0;background:' + AI_TYPES[k].hex }); })) ])
         ]);
-        row.style.animationDelay = (i * 0.05) + 's';
-        wrap.appendChild(row);
-      });
-      plat30.appendChild(wrap);
+      })));
     }
-    renderPlat30();
-    root.appendChild(plat30);
-    // ---- Insights card: what person searches + AI Search mean, last 30 days ----
-    function keyBox(ins){
-      var b = el('div', { class: 'in-box' });
-      b.appendChild(el('div', { class: 'in-h' }, [ el('span', { class: 'ai-key', style: 'background:#4a3aa7' }), 'When people ask' ]));
-      if(!ins.when.total){ b.appendChild(el('p', { class: 'in-d', text: 'Timing of person searches - when real people ask an AI about topics on your site.' })); b.appendChild(el('p', { class: 'in-empty', text: 'No person searches yet.' })); return b; }
-      b.appendChild(el('p', { class: 'in-d', text: 'Share of ' + ins.when.total + ' person search' + (ins.when.total === 1 ? '' : 'es') + ' in the ' + (ins.label || 'last 30 days') + '. Busiest: ' + ins.when.busiest + '.' + (ins.when.total < 10 ? ' Early read.' : '') }));
-      var max = Math.max.apply(null, ins.when.week.concat([1])), order = [1, 2, 3, 4, 5, 6, 0], lab = [ 'S', 'M', 'T', 'W', 'T', 'F', 'S' ];
-      b.appendChild(el('div', { class: 'wk' }, order.map(function(d){ var n = ins.when.week[d];
-        return el('div', { class: 'wk-col' + (n ? ' is-click' : ''), role: n ? 'button' : null, tabindex: n ? '0' : null, onclick: n ? function(e){ e.stopPropagation(); whenDetail('day', d, ins, e.currentTarget); } : null, title: [ 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' ][d] + ': ' + n + ' (' + ins.when.pct(n) + '%)' }, [ el('b', { text: n ? ins.when.pct(n) + '%' : '' }), el('i', {}, [ el('span', { style: 'height:' + Math.max(n ? 8 : 0, n / max * 100) + '%' }) ]), el('em', { text: lab[d] }) ]); })));
-      var bm = Math.max.apply(null, Object.keys(ins.when.bands).map(function(k){ return ins.when.bands[k]; }).concat([1]));
-      b.appendChild(el('div', { class: 'in-list', style: 'margin-top:12px;' }, Object.keys(ins.when.bands).map(function(k){ var n = ins.when.bands[k];
-        return el('div', { class: 'in-row' + (n ? ' is-click' : ''), role: n ? 'button' : null, tabindex: n ? '0' : null, onclick: n ? function(e){ e.stopPropagation(); whenDetail('band', k, ins, e.currentTarget); } : null }, [ el('span', { class: 'in-name', text: k }), el('b', { text: ins.when.pctB(n) + '%' }), el('i', {}, [ el('span', { style: 'width:' + (n ? Math.max(6, n / bm * 100) : 0) + '%;background:#4a3aa7' }) ]) ]); })));
-      return b;
-    }
+    renderPlat();
+    root.appendChild(el('div', { class: 'ws-sec-h' }, [ el('div', {}, [ el('h2', { text: 'Who is visiting' }), el('p', { text: 'Training collects pages to teach an AI. AI Search saves pages so answers can point to them. A person search is a real person asking an AI right now.' }) ]) ]));
+    root.appendChild(plat);
+
+    // ---- What it means: person searches and AI Search, in plain words ----
+    var insHost = el('div', { class: 'ws-sec' });
     function whenDetail(kind, key, ins, anchor){
       var WD = [ 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' ];
       var t = kind === 'day' ? ins.when.weekT[key] : ins.when.bandsT[key];
-      openAiPop(anchor, (kind === 'day' ? WD[key] + 's' : key) + ' · ' + (ins.label || 'last 30 days'), { training: t.training, search: t.search, live: t.live });
+      openAiPop(anchor, (kind === 'day' ? WD[key] + 's' : key) + ', ' + (ins.label || 'last 30 days'), { training: t.training, search: t.search, live: t.live });
     }
-    var insHost = null;
-    function renderInsightsNow(){ var old = insHost; renderInsights(); if(old && old.parentNode){ old.parentNode.replaceChild(insHost, old); } }
-    var renderInsights = function(){
+    function whenBody(ins){
+      if(!ins.when.total) return [ el('p', { class: 'ws-empty', text: 'No person searches yet.' }) ];
+      var max = Math.max.apply(null, ins.when.week.concat([ 1 ])), order = [ 1, 2, 3, 4, 5, 6, 0 ], lab = [ 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat' ], full = [ 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' ];
+      var act = function(n, fn){ return n ? { role: 'button', tabindex: '0', onclick: function(e){ e.stopPropagation(); fn(e.currentTarget); }, onkeydown: function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fn(e.currentTarget); } } } : {}; };
+      var wk = el('div', { class: 'wk av-wk' }, order.map(function(d){ var n = ins.when.week[d];
+        return el('div', Object.assign({ class: 'wk-col' + (n ? ' is-click' : ''), title: full[d] + ': ' + n + ' (' + ins.when.pct(n) + '%)' }, act(n, function(a){ whenDetail('day', d, ins, a); })), [ el('b', { text: n ? ins.when.pct(n) + '%' : '' }), el('i', {}, [ el('span', { style: 'height:' + Math.max(n ? 8 : 0, n / max * 100) + '%' }) ]), el('em', { text: lab[d] }) ]); }));
+      var bm = Math.max.apply(null, Object.keys(ins.when.bands).map(function(k){ return ins.when.bands[k]; }).concat([ 1 ]));
+      var bands = el('div', { class: 'in-list av-bands' }, Object.keys(ins.when.bands).map(function(k){ var n = ins.when.bands[k];
+        return el('div', Object.assign({ class: 'in-row' + (n ? ' is-click' : '') }, act(n, function(a){ whenDetail('band', k, ins, a); })), [ el('span', { class: 'in-name', text: k }), el('b', { text: ins.when.pctB(n) + '%' }), el('i', {}, [ el('span', { style: 'width:' + (n ? Math.max(6, n / bm * 100) : 0) + '%' }) ]) ]); }));
+      return [ wk, bands ];
+    }
+    function renderInsights(){
+      insHost.innerHTML = '';
       var per = aiCrawlers.insPeriod || '30', to = isoDay(new Date()), from, label, srcD = aiCrawlers, loadingAll = false;
       if(per === 'all'){
         label = 'all time';
@@ -5644,84 +5753,52 @@
             .then(function(r){ if(!r.ok) throw new Error('Request failed (' + r.status + ')'); return r.json(); })
             .then(function(d){ aiCrawlers.insAll = { recent: d.recent || [], insight: d.insight || d.recent || [], daily: aiLocalDaily(d, f365, to), src: { hours: d.hours || {}, utc: d.daily || [] } }; })
             .catch(function(){ aiCrawlers.insPeriod = '30'; })
-            .then(function(){ aiCrawlers.insAllBusy = false; renderInsightsNow(); });
+            .then(function(){ aiCrawlers.insAllBusy = false; renderInsights(); });
         }
       }
-      function lst(items, empty){
-        if(!items.length) return el('p', { class: 'in-empty', text: empty });
-        var max = items[0].n;
-        return el('div', { class: 'in-list' }, items.slice(0, 5).map(function(x){
-          return el('div', { class: 'in-row' }, [ el('span', { class: 'in-name', title: x.key }, [ x.label || pageName(x.key), x.sub ? el('small', { text: x.sub }) : null ]), el('b', { text: String(x.n) }), el('i', {}, [ el('span', { style: 'width:' + Math.max(6, x.n / max * 100) + '%' }) ]) ]);
-        }));
-      }
-      var pages = function(arr){ return arr.map(function(x){ return { key: x.key, n: x.n, sub: x.key }; }); };
-      var who = function(arr){ return arr.map(function(x){ return { key: x.key, n: x.n, label: x.key }; }); };
-      function box(color, title, desc, body){ return el('div', { class: 'in-box' }, [ el('div', { class: 'in-h' }, [ el('span', { class: 'ai-key', style: 'background:' + color }), title ]), el('p', { class: 'in-d', text: desc }), body ]); }
-      var card = el('div', { class: 'card ins-card' }); insHost = card;
-      card.appendChild(el('div', { class: 'ai-card-head' }, [ el('div', {}, [ el('h2', { text: 'Insights · ' + label }),
-        el('p', { text: (loadingAll ? 'Loading all-time data… ' : '') + ins.liveCount + ' person search' + (ins.liveCount === 1 ? '' : 'es') + ' and ' + ins.searchCount + ' AI Search visit' + (ins.searchCount === 1 ? '' : 's') + ', translated into what they mean and what to do.' + (per === 'all' && ins.capped ? ' Page and assistant rankings use only the newest itemized visits.' : '') }) ]),
-        (function(){
-          var sel = el('select', { class: 'pl-type', 'aria-label': 'Filter by date', onchange: function(e){ aiCrawlers.insPeriod = e.target.value; renderInsightsNow(); } },
-            [ ['7', 'Last 7 days'], ['14', 'Last 14 days'], ['30', 'Last 30 days'], ['all', 'All time'] ].map(function(c){ return el('option', { value: c[0], text: c[1] }); }));
-          sel.value = per; return sel;
-        })() ]));
-      card.appendChild(el('div', { class: 'in-grid' }, [
-        box(AI_TYPES.live.hex, 'Pages answering real questions', 'AI opened these to answer someone - your highest-value pages.', lst(pages(ins.livePages), 'No person searches yet.')),
-        box(AI_TYPES.live.hex, 'Person search', 'AI assistants that opened your pages to answer someone’s question.' + (ins.refs.length ? ' Referring sites: ' + ins.refs.map(function(r){ return r.key; }).join(', ') + '.' : ''), lst(who(ins.liveBy), 'None yet.')),
-        box(AI_TYPES.search.hex, 'What AI Search is indexing', 'Pages saved so AI tools can cite them.', lst(pages(ins.searchPages), 'No AI Search visits yet.')),
-        keyBox(ins)
+      var live = function(p){ return 'https://www.pinglelaw.com' + p; };
+      insHost.appendChild(el('div', { class: 'ws-sec-h' }, [
+        el('div', {}, [ el('h2', { text: 'What it means' }), el('p', { text: (loadingAll ? 'Loading all-time numbers… ' : '') + fmt(ins.liveCount) + (ins.liveCount === 1 ? ' person search' : ' person searches') + ' and ' + fmt(ins.searchCount) + (ins.searchCount === 1 ? ' AI Search visit' : ' AI Search visits') + ', ' + label + '.' + (per === 'all' && ins.capped ? ' Page and company rankings use only the newest listed visits.' : '') }) ]),
+        avSel('Period', [ [ '7', 'Last 7 days' ], [ '14', 'Last 14 days' ], [ '30', 'Last 30 days' ], [ 'all', 'All time' ] ], per, function(v){ aiCrawlers.insPeriod = v; renderInsights(); }) ]));
+      insHost.appendChild(el('div', { class: 'ws-grid' }, [
+        wsCard('Pages that answered a real question', 'An AI opened these to answer someone. Your most valuable pages.', [ avList(ins.livePages, 'No person searches yet.', { name: pageName, href: live }) ], { cls: 'ws-c6' }),
+        wsCard('Which AI people used', 'Assistants that opened your pages to answer a person.' + (ins.refs.length ? ' Sent from: ' + ins.refs.map(function(r){ return r.key; }).join(', ') + '.' : ''), [ avList(ins.liveBy, 'None yet.') ], { cls: 'ws-c6' }),
+        wsCard('Pages AI Search saved', 'Saved so AI tools can point to them in answers.', [ avList(ins.searchPages, 'No AI Search visits yet.', { name: pageName, href: live }) ], { cls: 'ws-c6' }),
+        wsCard('When people ask', ins.when.total ? 'Share of ' + fmt(ins.when.total) + (ins.when.total === 1 ? ' person search' : ' person searches') + '. Busiest: ' + ins.when.busiest + '.' + (ins.when.total < 10 ? ' Early read.' : '') : 'The days and times real people ask an AI.', whenBody(ins), { cls: 'ws-c6' })
       ]));
-      card.appendChild(el('div', { class: 'in-trend' }, [ el('span', { text: trendText(ins.liveTrend, 'person searches') }), el('span', { text: trendText(ins.searchTrend, 'AI Search crawling') }) ]));
-      card.appendChild(el('div', { class: 'in-acts' }, [ el('div', { class: 'in-h' }, [ el('span', { class: 'ai-key', style: 'background:#1F7A5C' }), 'Recommended next steps' ]),
-        el('ol', {}, ins.actions.map(function(t){ return el('li', { text: t }); })) ]));
-    };
+      insHost.appendChild(wsCard('What to do next', 'Based on the visits above.', [
+        el('ul', { class: 'av-trends' }, [ el('li', { text: trendText(ins.liveTrend, 'person searches') }), el('li', { text: trendText(ins.searchTrend, 'AI Search visits') }) ]),
+        el('ol', { class: 'av-steps' }, ins.actions.map(function(t, i){ return el('li', {}, [ el('i', { text: String(i + 1) }), el('span', { text: t }) ]); }))
+      ]));
+    }
     renderInsights(); root.appendChild(insHost);
 
-    // ---- Top pages + live feed ----
-    var pagesCard = el('div', { class: 'card' });
+    // ---- Pages and the latest visits ----
+    var pagesCard = el('section', { class: 'ws-card ws-c5 av-wide' });
     function renderPagesCard(){
       pagesCard.innerHTML = '';
       var per = aiCrawlers.pagesPeriod || 'all', map = {}, note = '';
       if(per === 'all'){ map = aiCrawlers.pages || {}; }
       else {
-        // Per-day page tallies are counted by UTC day, from when per-page
-        // logging began (pagesSince).
+        // Per-day page tallies are counted by UTC day, from when per-page counting began (pagesSince).
         var n = Number(per), from = isoDay(addLocalDays(new Date(), -(n - 1))), to = isoDay(new Date());
         Object.keys(aiCrawlers.pagesDaily || {}).forEach(function(d){
           if(d < from || d > to) return;
           Object.keys(aiCrawlers.pagesDaily[d]).forEach(function(pth){ map[pth] = (map[pth] || 0) + aiCrawlers.pagesDaily[d][pth]; });
         });
-        if(aiCrawlers.pagesSince && aiCrawlers.pagesSince > from) note = 'Per-page counts begin ' + shortDate(aiCrawlers.pagesSince) + '; earlier visits in this period aren’t broken down by page.';
+        if(aiCrawlers.pagesSince && aiCrawlers.pagesSince > from) note = 'Page counts begin ' + shortDate(aiCrawlers.pagesSince) + '. Earlier visits in these days are not split by page.';
       }
-      var rows = Object.keys(map).map(function(k){ return { path: k, count: map[k] }; }).filter(function(r){ return r.count > 0; }).sort(function(a, b){ return b.count - a.count; });
-      var seg = el('select', { class: 'pl-type', 'aria-label': 'Filter by date', onchange: function(e){ aiCrawlers.pagesPeriod = e.target.value; renderPagesCard(); } },
-        [ ['7', 'Last 7 days'], ['30', 'Last 30 days'], ['all', 'All time'] ].map(function(c){ return el('option', { value: c[0], text: c[1] }); }));
-      seg.value = per;
-      pagesCard.appendChild(el('div', { class: 'ai-card-head' }, [ el('div', {}, [ el('h2', { text: 'Most-read pages' }), el('p', { text: (per === 'all' ? 'All-time' : 'Last ' + per + ' days of') + ' AI crawler hits per page · ' + fmt(rows.length) + ' distinct URL' + (rows.length === 1 ? '' : 's') + ' read.' }) ]), seg ]));
-      if(!rows.length){
-        pagesCard.appendChild(el('div', { class: 'empty-state', text: per === 'all' ? 'Page tallies start with the next crawler visit after this deploy.' : 'No page-level visits in this period yet.' }));
-      } else {
-        var pbars = el('div', { class: 'ai-bars' }), pgMax = rows[0].count;
-        rows.slice(0, 8).forEach(function(p, i){
-          var fill = el('div', { class: 'ai-bar-fill', style: 'width:' + Math.max(3, p.count / pgMax * 100) + '%;background:var(--accent)' });
-          fill.style.animationDelay = (0.1 + i * 0.07) + 's';
-          var row = el('div', { class: 'ai-bar-row' }, [
-            el('a', { class: 'ai-bar-name', href: p.path, target: '_blank', rel: 'noopener', style: 'font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;font-size:12.5px;' }, [ p.path ]),
-            el('div', { class: 'ai-bar-val', text: fmt(p.count) }),
-            el('div', { class: 'ai-bar-track' }, [ fill ])
-          ]);
-          row.style.animationDelay = (i * 0.05) + 's';
-          pbars.appendChild(row);
-        });
-        pagesCard.appendChild(pbars);
-      }
-      if(note) pagesCard.appendChild(el('p', { class: 'in-note', text: note }));
+      var pr = Object.keys(map).map(function(k){ return [ k, map[k] ]; }).filter(function(r){ return r[1] > 0; }).sort(function(a, b){ return b[1] - a[1]; });
+      pagesCard.appendChild(el('header', { class: 'ws-card-h' }, [ el('div', {}, [ el('h3', { text: 'Pages AI reads most' }), el('p', { text: fmt(pr.length) + (pr.length === 1 ? ' page' : ' pages') + ' read, ' + (per === 'all' ? 'all time' : 'last ' + per + ' days') }) ]),
+        avSel('Period', [ [ '7', 'Last 7 days' ], [ '30', 'Last 30 days' ], [ 'all', 'All time' ] ], per, function(v){ aiCrawlers.pagesPeriod = v; renderPagesCard(); }) ]));
+      pagesCard.appendChild(wsRank(pr, { key: 'avPages', limit: 8, name: wsPage, href: function(p){ return 'https://www.pinglelaw.com' + p; }, empty: per === 'all' ? 'Page counts start with the next AI visit.' : 'No page counts in these days yet.' }, renderPagesCard));
+      if(note) pagesCard.appendChild(el('p', { class: 'av-cap', text: note }));
     }
     renderPagesCard();
 
-    var feedCard = el('div', { class: 'card' });
-    // Newest visits of every type, plus every person and AI Search visit (those
-    // are few, and would otherwise be pushed out by training crawls).
+    var feedCard = el('section', { class: 'ws-card ws-c7 av-wide' });
+    // Newest visits of every kind, plus every person and AI Search visit (those
+    // are few, and would otherwise be pushed out by training visits).
     function feedMerge(recent, insight){
       var seen = {}, out = [];
       (recent || []).concat(insight || []).forEach(function(r){ var k = r.time + r.bot + r.path; if(!seen[k]){ seen[k] = 1; out.push(r); } });
@@ -5746,15 +5823,12 @@
       dayList.sort();
       var oldestDay = dayList[0] || '', newestDay = dayList[dayList.length - 1] || '';
       var today = isoDay(new Date()), yest = isoDay(addLocalDays(new Date(), -1));
-      // Date filter: a preset (all / today / yesterday / last 7 days) or a custom range.
-      var fDate = aiCrawlers.feedDate || 'all', fType = aiCrawlers.feedType || '';
-      var fFrom = '', fTo = '';
+      var fDate = aiCrawlers.feedDate || 'all', fType = aiCrawlers.feedType || '', fFrom = '', fTo = '';
       if(fDate === 'today'){ fFrom = fTo = today; }
       else if(fDate === 'yesterday'){ fFrom = fTo = yest; }
       else if(fDate === '7'){ fFrom = isoDay(addLocalDays(new Date(), -6)); fTo = today; }
       else if(fDate === 'custom'){ fFrom = aiCrawlers.feedFrom || ''; fTo = aiCrawlers.feedTo || ''; if(fFrom && fTo && fFrom > fTo){ var sw = fFrom; fFrom = fTo; fTo = sw; } }
-      var filtered = fDate !== 'all' || !!fType;
-      var slot = null;
+      var filtered = fDate !== 'all' || !!fType, slot = null;
       if(fFrom || fTo){
         var a = fFrom || addDays(today, -89), b = fTo || today;
         slot = done && done.error && done.key === a + '|' + b ? done : feedRange(a, b);
@@ -5762,67 +5836,52 @@
       }
       var pool = slot ? (slot.list || []) : all;
       var list = pool.filter(function(r){ var d = isoDay(new Date(r.time)); return (!fFrom || d >= fFrom) && (!fTo || d <= fTo) && (!fType || aiTypeOf(r.bot) === fType); });
-      function mkSel(label, opts, val, on){ var sel = el('select', { class: 'pl-type', 'aria-label': label, onchange: function(e){ on(e.target.value); renderFeed(); } }, opts.map(function(o){ return el('option', { value: o[0], text: o[1] }); })); sel.value = val; return sel; }
-      feedCard.appendChild(el('div', { class: 'ai-card-head' }, [
-        el('div', {}, [ el('h2', {}, [ 'Live activity', el('small', { text: filtered ? list.length + ' shown' : all.length + ' listed' }) ]),
-          el('p', { text: all.length ? 'Itemized visits from ' + shortDate(oldestDay) + ' to ' + shortDate(newestDay) + '. Person and AI Search visits are all listed; training crawls show the newest only. A referer only appears on person searches.' : 'A referer only appears on person searches.' }) ])
-      ]));
+      var again = function(){ aiCrawlers.feedShown = 15; renderFeed(); };
+      feedCard.appendChild(el('header', { class: 'ws-card-h' }, [
+        el('div', {}, [ el('h3', { text: 'Latest visits' }), el('p', { text: all.length ? (filtered ? fmt(list.length) + ' shown. ' : '') + 'Listed from ' + shortDate(oldestDay) + ' to ' + shortDate(newestDay) + '. Every person search and AI Search visit is listed; training shows the newest only.' : 'Each AI visit, newest first.' }) ]),
+        el('span', { class: 'bx-count', text: fmt(filtered ? list.length : all.length) + ' listed' }) ]));
       if(all.length){
-        feedCard.appendChild(el('div', { class: 'feed-filters' }, [
-          mkSel('Filter by visit type', [ ['', 'All types'], ['live', 'Person search'], ['search', 'AI Search'], ['training', 'Training'] ], fType, function(v){ aiCrawlers.feedType = v; }),
-          mkSel('Filter by date', [ ['all', 'All dates'], ['today', 'Today'], ['yesterday', 'Yesterday'], ['7', 'Last 7 days'], ['custom', 'Custom range…'] ], fDate, function(v){ aiCrawlers.feedDate = v; }),
-          filtered ? el('button', { type: 'button', class: 'feed-clear', text: 'Clear', onclick: function(){ aiCrawlers.feedDate = 'all'; aiCrawlers.feedType = ''; aiCrawlers.feedFrom = ''; aiCrawlers.feedTo = ''; renderFeed(); } }) : null
+        feedCard.appendChild(el('div', { class: 'av-ctl' }, [
+          avSel('Kind of visit', [ [ '', 'All kinds' ], [ 'live', 'Person search' ], [ 'search', 'AI Search' ], [ 'training', 'Training' ] ], fType, function(v){ aiCrawlers.feedType = v; again(); }),
+          avSel('Dates', [ [ 'all', 'All dates' ], [ 'today', 'Today' ], [ 'yesterday', 'Yesterday' ], [ '7', 'Last 7 days' ], [ 'custom', 'Pick dates' ] ], fDate, function(v){ aiCrawlers.feedDate = v; again(); }),
+          filtered ? el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Clear', onclick: function(){ aiCrawlers.feedDate = 'all'; aiCrawlers.feedType = ''; aiCrawlers.feedFrom = ''; aiCrawlers.feedTo = ''; again(); } }) : null
         ]));
         if(fDate === 'custom'){
-          var dIn = function(label, key, val){ return el('label', { class: 'feed-date' }, [ el('span', { text: label }), el('input', { type: 'date', value: val, min: addDays(today, -89), max: today, onchange: function(e){ aiCrawlers[key] = e.target.value; renderFeed(); } }) ]); };
-          feedCard.appendChild(el('div', { class: 'feed-range' }, [ dIn('From', 'feedFrom', aiCrawlers.feedFrom || oldestDay), el('span', { class: 'feed-dash', text: '→' }), dIn('To', 'feedTo', aiCrawlers.feedTo || newestDay) ]));
+          var dIn = function(label, key, val){ return el('label', {}, [ label, el('input', { type: 'date', value: val, min: addDays(today, -89), max: today, onchange: function(e){ aiCrawlers[key] = e.target.value; again(); } }) ]); };
+          feedCard.appendChild(el('div', { class: 'av-dates' }, [ dIn('From', 'feedFrom', aiCrawlers.feedFrom || oldestDay), dIn('To', 'feedTo', aiCrawlers.feedTo || newestDay) ]));
         }
       }
       if(!list.length){
-        feedCard.appendChild(el('div', { class: 'empty-state', text: slot && slot.error ? 'Couldn’t load those dates (' + slot.error + ').' : slot && !slot.list ? 'Loading those dates…' : filtered ? 'No logged visits match these filters.' : 'Nothing yet.' }));
+        if(slot && !slot.list && !slot.error){ feedCard.appendChild(el('div', { class: 'dv-sk-rows', 'aria-busy': 'true' }, [ dvSk(44), dvSk(44), dvSk(44), dvSk(44) ])); return; }
+        feedCard.appendChild(el('p', { class: 'ws-empty', text: slot && slot.error ? 'Couldn’t load those dates (' + slot.error + ').' : filtered ? 'No visits match.' : 'Nothing yet.' }));
         return;
       }
       // Grouped by day (newest first), each visit shows its time of day.
-      var feed = el('div', { class: 'ai-feed' }), lastDay = null, shown = 0, cutNode = null;
-      list.forEach(function(r, i){
+      var shown = Math.max(15, aiCrawlers.feedShown || 15), feed = el('div', { class: 'av-feed' }), lastDay = null, perDayN = {};
+      list.forEach(function(r){ var d = isoDay(new Date(r.time)); perDayN[d] = (perDayN[d] || 0) + 1; });
+      list.slice(0, shown).forEach(function(r, i){
         var dt = new Date(r.time), d = isoDay(dt);
         if(d !== lastDay){
           lastDay = d;
-          var cnt = list.filter(function(x){ return isoDay(new Date(x.time)) === d; }).length;
-          feed.appendChild(el('div', { class: 'feed-day' }, [
-            el('b', { text: d === today ? 'Today' : d === yest ? 'Yesterday' : dt.toLocaleDateString(undefined, { weekday: 'long' }) }),
-            el('span', { text: dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) }),
-            el('em', { text: cnt + ' visit' + (cnt === 1 ? '' : 's') })
-          ]));
+          feed.appendChild(el('div', { class: 'av-day' }, [ el('b', { text: d === today ? 'Today' : d === yest ? 'Yesterday' : dt.toLocaleDateString(undefined, { weekday: 'long' }) }),
+            el('span', { text: dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) }), el('em', { text: perDayN[d] + (perDayN[d] === 1 ? ' visit' : ' visits') }) ]));
         }
-        var type = aiTypeOf(r.bot), fresh = (Date.now() - dt.getTime()) < 3600000;
-        var item = el('div', { class: 'ai-feed-item' }, [
-          el('span', { class: 'ai-feed-dot' + (fresh ? ' is-fresh' : ''), style: 'background:' + AI_TYPES[type].hex }),
-          el('div', { class: 'ai-feed-top' }, [ el('b', { text: aiPlatform(r.label) }), el('span', { class: 'feed-time', title: dt.toLocaleString(), text: dt.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + (fresh ? ' · ' + relTime(r.time) : '') }) ]),
-          el('div', { class: 'ai-feed-path', text: r.path }),
-          el('span', { class: 'ai-type', text: AI_TYPES[type].label + ' · ' + r.bot }),
-          r.referer ? el('div', { class: 'ai-ref', text: 'from ' + r.referer }) : null
-        ]);
-        item.style.animationDelay = Math.min(i * 0.04, 0.6) + 's';
-        feed.appendChild(item);
-        if(++shown === 15) cutNode = item;
+        var type = aiTypeOf(r.bot), fresh = (Date.now() - dt.getTime()) < 3600000, name = aiPlatform(r.label);
+        feed.appendChild(el('div', { class: 'av-visit', style: '--i:' + Math.min(i % 15, 14) }, [
+          el('span', { class: 'av', 'aria-hidden': 'true', text: initials(name) }),
+          el('div', { class: 'av-visit-main' }, [ el('b', {}, [ name, el('small', { text: r.bot }) ]),
+            el('a', { href: 'https://www.pinglelaw.com' + r.path, target: '_blank', rel: 'noopener', title: r.path, text: wsPage(r.path) }), r.referer ? el('small', { class: 'av-ref', text: 'Came from ' + r.referer }) : null ]),
+          el('div', { class: 'av-visit-side' }, [ el('span', { class: 'dv-type' }, [ el('i', { style: 'background:' + AI_TYPES[type].hex }), AI_TYPES[type].label ]),
+            el('time', { class: fresh ? 'is-fresh' : '', title: dt.toLocaleString(), text: fresh ? relTime(r.time) : dt.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) }) ])
+        ]));
       });
-      var scroller = el('div', { class: 'ai-feed-scroll' }, [ feed ]);
-      feedCard.appendChild(scroller);
-      if(list.length > 15){
-        var hint = el('div', { class: 'ai-feed-hint', text: 'Scroll for ' + (list.length - 15) + ' more' });
-        feedCard.appendChild(hint);
-        requestAnimationFrame(function(){
-          if(cutNode){ scroller.style.maxHeight = (cutNode.offsetTop + cutNode.offsetHeight + 4) + 'px'; scroller.classList.add('is-scroll'); }
-        });
-        scroller.addEventListener('scroll', function(){
-          hint.classList.toggle('is-done', scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4);
-        });
-      }
+      feedCard.appendChild(feed);
+      if(list.length > shown) feedCard.appendChild(el('button', { type: 'button', class: 'ws-more', text: 'Show ' + Math.min(15, list.length - shown) + ' more of ' + fmt(list.length - shown), onclick: function(){ aiCrawlers.feedShown = shown + 15; renderFeed(); } }));
     }
     renderFeed();
-    root.appendChild(el('div', { class: 'ai-grid2', style: 'margin-top:20px;' }, [ pagesCard, feedCard ]));
-
+    root.appendChild(el('div', { class: 'ws-sec-h' }, [ el('div', {}, [ el('h2', { text: 'Pages and visits' }) ]) ]));
+    root.appendChild(el('div', { class: 'ws-grid' }, [ pagesCard, feedCard ]));
+    root.appendChild(el('p', { class: 'ws-foot', text: 'Days follow this computer’s time zone. A “came from” address only appears on person searches.' }));
   }
 
 
@@ -6442,102 +6501,105 @@
     if(pages.length > 40) box.appendChild(el('span', { class: 'nap-cite-note', text: 'and ' + (pages.length - 40) + ' more' }));
     return box;
   }
+  var NP_I = { copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>', chev: '<path d="M6 9l6 6 6-6"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>', home: '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>' };
   function renderNap(){
     var root = nap.root; if(!root) return;
-    root.innerHTML = ''; root.classList.add('ai-root');
-    var rep = nap.report;
-    root.appendChild(el('div', { class: 'page-head' }, [ el('div', {}, [
-      el('h1', { text: 'NAP Checker' })
-    ]) ]));
-    if(nap.busy && !rep){ root.appendChild(el('div', { class: 'card' }, [ el('p', { class: 'empty', text: 'Loading…' }) ])); return; }
-    if(nap.error){ root.appendChild(el('div', { class: 'card' }, [ el('p', { class: 'empty', text: nap.error }), el('button', { type: 'button', class: 'btn', text: 'Try again', onclick: function(){ loadNap(); } }) ])); return; }
+    root.innerHTML = ''; root.classList.add('ws-root', 'np-root'); root.classList.toggle('is-dirty', !!nap.dirty);
+    var rep = nap.report, anim = isEntering();
+    root.appendChild(el('div', { class: 'ws-head' }, [ el('div', {}, [ el('h1', { text: 'NAP Checker' }),
+      el('p', { text: 'NAP is your name, address and phone number. This checks that they are written the same way on every page and listing, which helps Google trust them.' }) ]),
+      rep && rep.generated ? el('div', { class: 'ws-head-tools' }, [ el('span', { class: 'ws-range', text: 'Site checked ' + relTime(rep.generated) }) ]) : null ]));
+    if(nap.busy && !rep){ root.appendChild(dvSk(320)); root.appendChild(el('div', { style: 'height:16px' })); root.appendChild(el('div', { class: 'ws-grid', 'aria-busy': 'true' }, [ dvSk(300, 'ws-c5'), dvSk(300, 'ws-c7') ])); return; }
+    if(nap.error || !rep){ root.appendChild(wsProblem('Couldn’t load the check', nap.error || 'The report is missing.', function(){ loadNap(); })); return; }
     var C = rep.canonical, S = rep.summary;
 
-    // ---- plain-English guide ----
-    root.appendChild(el('details', { class: 'card ads-setup', style: 'margin-bottom:20px;' }, [
-      el('summary', { text: 'New to this? Quick guide' }),
-      el('ol', {}, [
-        el('li', { html: '<b>NAP</b> means <b>N</b>ame, <b>A</b>ddress and <b>P</b>hone number. It is how Google and local directories recognize your business.' }),
-        el('li', { html: '<b>Why it matters:</b> when your NAP is written the same way everywhere, search engines trust it and are more likely to show you in local search and on maps. Small differences can make them think it is a different business.' }),
-        el('li', { html: '<b>Schema (structured data)</b> is hidden code on each page that tells Google your firm’s name, phone and address in a format it reads directly.' }),
-        el('li', { html: '<b>Citations (listings)</b> are your profiles on other sites, like Google Business Profile, Yelp and Avvo. Each should show your exact NAP.' }),
-        el('li', { html: '<b>What to do:</b> work through “Issues to fix” from the top, then check your listings at the bottom of this page.' })
-      ])
-    ]));
-
-    // ---- score tiles ----
+    // ---- the five checks ----
     var wrongNames = rep.names.filter(function(n){ return !n.ok; }).reduce(function(a, n){ return a + n.pages; }, 0);
     var cardN = (rep.cards || []).length;
     var checks = [
-      { label: 'Phone number', ok: S.pagesWithOtherPhone === 0 && S.pagesWithOfficialPhone > 0, sub: S.pagesWithOfficialPhone + ' of ' + S.pagesScanned + ' pages show ' + C.phone + (S.pagesWithOtherPhone ? '. ' + S.pagesWithOtherPhone + ' pages show a different number.' : '. No other numbers found.') },
-      { label: 'Firm name', ok: !rep.issues.some(function(i){ return i.type === 'Name'; }), sub: S.pagesWithOfficialName + ' pages use the full name. ' + (wrongNames ? wrongNames + ' spell it a different way.' : 'None spell it a different way.') },
-      { label: 'Street address', ok: !rep.issues.some(function(i){ return i.type === 'Address' && i.severity !== 'low'; }) && S.pagesWithAddress > 0, sub: 'Shown on ' + S.pagesWithAddress + ' page' + (S.pagesWithAddress === 1 ? '' : 's') + '. No conflicting addresses found.' },
-      { label: 'Business data for Google', ok: !rep.issues.some(function(i){ return i.type === 'Search data'; }), sub: rep.schema.pages + ' pages have it. Phone is included on ' + rep.schema.telephone + ' and address on ' + rep.schema.address + '.' },
-      { label: '“Save contact” file', ok: !rep.issues.some(function(i){ return i.type === 'Contact card'; }), sub: cardN + ' contact file' + (cardN === 1 ? '' : 's') + ' checked against your official details.' }
+      { label: 'Phone number', ico: WS_I.phone, ok: S.pagesWithOtherPhone === 0 && S.pagesWithOfficialPhone > 0, sub: S.pagesWithOfficialPhone + ' of ' + S.pagesScanned + ' pages show ' + C.phone + (S.pagesWithOtherPhone ? '. ' + S.pagesWithOtherPhone + ' pages show a different number.' : '. No other numbers found.') },
+      { label: 'Firm name', ico: I.user, ok: !rep.issues.some(function(i){ return i.type === 'Name'; }), sub: S.pagesWithOfficialName + ' pages use the full name. ' + (wrongNames ? wrongNames + ' spell it a different way.' : 'None spell it a different way.') },
+      { label: 'Street address', ico: ED_I.pin, ok: !rep.issues.some(function(i){ return i.type === 'Address' && i.severity !== 'low'; }) && S.pagesWithAddress > 0, sub: 'Shown on ' + S.pagesWithAddress + ' page' + (S.pagesWithAddress === 1 ? '' : 's') + '. No conflicting addresses found.' },
+      { label: 'Business data for Google', ico: DV_I.search, ok: !rep.issues.some(function(i){ return i.type === 'Search data'; }), sub: rep.schema.pages + ' pages have it. Phone is included on ' + rep.schema.telephone + ' and address on ' + rep.schema.address + '.' },
+      { label: '“Save contact” file', ico: ED_I.card, ok: !rep.issues.some(function(i){ return i.type === 'Contact card'; }), sub: cardN + ' contact file' + (cardN === 1 ? '' : 's') + ' checked against your official details.' }
     ];
     var passed = checks.filter(function(c){ return c.ok; }).length;
-    var tiles = el('div', { class: 'ai-tiles' });
-    tiles.appendChild(el('div', { class: 'ai-tile' }, [ el('div', { class: 'ai-tile-label', text: 'Checks passed' }), el('div', { class: 'ai-tile-num', text: passed + ' of ' + checks.length }), el('div', { class: 'ai-tile-sub', text: S.issues ? S.issues + ' thing' + (S.issues === 1 ? '' : 's') + ' to fix, ' + S.high + ' of them important' : 'Nothing to fix' }) ]));
-    checks.slice(0, 5).forEach(function(c){
-      tiles.appendChild(el('div', { class: 'ai-tile' }, [ el('div', { class: 'ai-tile-label' }, [ c.label + ' ', el('span', { class: 'nap-chip ' + (c.ok ? 'ok' : 'bad'), text: c.ok ? 'Good' : 'Needs a fix' }) ]), el('div', { class: 'ai-tile-sub', text: c.sub }) ]));
-    });
-    root.appendChild(tiles);
+    var main = el('div', { class: 'ws-hero-main' }, [
+      el('div', { class: 'ws-eyebrow', text: 'Checks passed' }),
+      el('div', { class: 'ws-hero-num' }, [ wsCount(el('span'), passed, anim), el('small', { text: ' of ' + checks.length }) ]),
+      el('div', { class: 'np-meter', role: 'img', 'aria-label': passed + ' of ' + checks.length + ' checks passed' }, checks.map(function(c, i){ return el('i', { class: c.ok ? 'is-ok' : 'is-bad', style: '--i:' + i }); })),
+      el('div', { class: 'ws-vs' }, [ el('span', { text: S.issues ? S.issues + ' thing' + (S.issues === 1 ? '' : 's') + ' to fix, ' + S.high + ' of them important' : 'Nothing to fix' }) ]),
+      el('dl', { class: 'ws-facts' }, [
+        el('div', {}, [ el('dt', { text: 'Pages checked' }), wsCount(el('dd'), S.pagesScanned, anim) ]),
+        el('div', {}, [ el('dt', { text: 'Listings that match' }), el('dd', { 'data-role': 'np-match', text: '–' }) ])
+      ])
+    ]);
+    var rows = el('ul', { class: 'np-checks' }, checks.map(function(c, i){
+      return el('li', { class: c.ok ? 'is-ok' : 'is-bad', style: '--i:' + i }, [ el('span', { class: 'np-mark', 'aria-hidden': 'true' }, [ icon(c.ok ? I.check : DV_I.x, '2.8') ]),
+        el('div', {}, [ el('b', { text: c.label }), el('span', { text: c.sub }) ]), el('span', { class: 'nap-chip ' + (c.ok ? 'ok' : 'bad'), text: c.ok ? 'Good' : 'Needs a fix' }) ]);
+    }));
+    root.appendChild(el('section', { class: 'ws-card ws-hero' + (anim ? ' ws-first' : '') }, [ main, el('div', { class: 'ws-hero-chart' }, [
+      el('header', { class: 'ws-card-h' }, [ el('div', {}, [ el('h3', { text: 'The five checks' }), el('p', { text: 'Each one compares your pages with the official details below.' }) ]) ]), rows ]) ]));
 
-    // ---- source of truth ----
-    var truth = el('div', { class: 'nap-truth' });
-    [ ['Firm name', C.name], ['Short name (also fine)', C.brand], ['Phone', C.phone], ['Address', C.address], ['Website', C.website] ].forEach(function(r){
-      truth.appendChild(el('div', { class: 'nap-truth-row' }, [ el('div', {}, [ el('small', { text: r[0] }), el('b', { text: r[1] }) ]), el('button', { type: 'button', class: 'btn btn-sm', text: 'Copy', onclick: function(){ napCopy(r[1], r[0]); } }) ]));
-    });
-    root.appendChild(el('div', { class: 'card', style: 'margin-bottom:20px;' }, [
-      el('div', { class: 'ai-card-head' }, [ el('div', {}, [ el('h2', { text: 'Official name, address and phone' }), el('p', { text: 'This is the correct version. Everything on this page is compared with it, so use these exact words and numbers on every website and directory listing. (To change them, edit content/nap.json.)' }) ]),
-        el('button', { type: 'button', class: 'btn btn-primary', text: 'Copy all', onclick: function(){ napCopy(C.name + '\n' + C.address + '\n' + C.phone + '\n' + C.website, 'NAP'); } }) ]),
-      truth
+    // ---- official details + issues ----
+    var truth = el('div', { class: 'np-truth' }, [ [ 'Firm name', C.name, I.user ], [ 'Short name (also fine)', C.brand, I.type ], [ 'Phone', C.phone, WS_I.phone ], [ 'Address', C.address, ED_I.pin ], [ 'Website', C.website, NP_I.globe ] ].map(function(r){
+      return el('div', { class: 'np-truth-row' }, [ el('span', { class: 'ws-ico' }, [ icon(r[2], '2') ]), el('div', {}, [ el('small', { text: r[0] }), el('b', { text: r[1] }) ]),
+        el('button', { type: 'button', class: 'np-copy', title: 'Copy', 'aria-label': 'Copy ' + r[0].toLowerCase(), onclick: function(){ napCopy(r[1], r[0]); } }, [ icon(NP_I.copy, '2') ]) ]);
+    }));
+    var sevText = { high: 'Fix first', medium: 'Should fix', low: 'Minor' }, sevCls = { high: 'bad', medium: 'warn', low: 'none' };
+    var issues = !rep.issues.length ? el('div', { class: 'bl-empty np-clear' }, [ el('span', { class: 'ws-ico' }, [ icon(I.check, '2.4') ]), el('b', { text: 'Everything matches' }), el('p', { text: 'No page disagrees with your official details.' }) ])
+      : el('div', { class: 'np-issues' }, rep.issues.map(function(i, n){
+        var body = el('dl', { class: 'np-issue-body' }, [
+          el('div', {}, [ el('dt', { text: 'What we found' }), el('dd', { text: i.found || 'Not present' }) ]),
+          el('div', {}, [ el('dt', { text: 'What it should be' }), el('dd', { text: i.expected }) ]),
+          i.why ? el('div', {}, [ el('dt', { text: 'Why it matters' }), el('dd', { text: i.why }) ]) : null,
+          el('div', {}, [ el('dt', { text: 'How to fix it' }), el('dd', { text: i.fix }) ]),
+          i.pages && i.pages.length ? el('div', {}, [ el('dt', { text: 'Where (' + i.pages.length + ')' }), el('dd', {}, [ napPagesList(i.pages) ]) ]) : null
+        ]);
+        return el('details', { class: 'np-issue is-' + (sevCls[i.severity] || 'none'), style: '--i:' + n }, [
+          el('summary', {}, [ el('span', { class: 'nap-chip ' + (sevCls[i.severity] || 'none'), text: sevText[i.severity] || 'Minor' }), el('b', { text: i.title }), el('span', { class: 'np-kind', text: i.type }), icon(NP_I.chev, '2') ]), body ]);
+      }));
+    root.appendChild(el('div', { class: 'ws-grid' }, [
+      wsCard('Official details', 'The correct version. Use these exact words and numbers everywhere.', [ truth, el('p', { class: 'np-note', text: 'Everything on this page is compared with these. To change them, edit content/nap.json.' }) ],
+        { cls: 'ws-c5', tools: el('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: function(){ napCopy(C.name + '\n' + C.address + '\n' + C.phone + '\n' + C.website, 'Details'); } }, [ icon(NP_I.copy, '2'), 'Copy all' ]) }),
+      wsCard('Things to fix', rep.issues.length ? 'Most important first. Open one to see what to do.' : 'Nothing needs attention.', [ issues ], { cls: 'ws-c7', tools: el('span', { class: 'bx-count', text: rep.issues.length + (rep.issues.length === 1 ? ' item' : ' items') }) })
     ]));
 
-    // ---- issues ----
-    var issuesCard = el('div', { class: 'card', style: 'margin-bottom:20px;' }, [ el('div', { class: 'ai-card-head' }, [ el('div', {}, [ el('h2', { text: 'Issues to fix' }), el('p', { text: rep.issues.length ? 'Most important first. Click an item to see what we found, why it matters, how to fix it and which pages are affected.' : 'No mismatches found. Everything matches.' }) ]) ]) ]);
-    rep.issues.forEach(function(i){
-      var body = el('div', { class: 'nap-issue-body' }, [
-        el('div', {}, [ el('span', { class: 'k', text: 'What we found' }), i.found || 'Not present' ]),
-        el('div', {}, [ el('span', { class: 'k', text: 'What it should be' }), i.expected ]),
-        i.why ? el('div', {}, [ el('span', { class: 'k', text: 'Why it matters' }), i.why ]) : null,
-        el('div', {}, [ el('span', { class: 'k', text: 'How to fix it' }), i.fix ])
-      ]);
-      if(i.pages && i.pages.length){ body.appendChild(el('div', {}, [ el('span', { class: 'k', text: 'Where (' + i.pages.length + ')' }), napPagesList(i.pages) ])); }
-      issuesCard.appendChild(el('details', { class: 'nap-issue' }, [
-        el('summary', {}, [ el('span', { class: 'nap-chip ' + (i.severity === 'high' ? 'bad' : i.severity === 'medium' ? 'warn' : 'none'), text: i.severity === 'high' ? 'Fix first' : i.severity === 'medium' ? 'Should fix' : 'Minor' }), el('span', { class: 'nap-chip none', text: i.type }), el('b', { text: i.title }) ]),
-        body
-      ]));
-    });
-    root.appendChild(issuesCard);
-
-    // ---- what was found ----
-    function table(title, head, rows){
-      var t = el('table', { class: 'nap-tbl' }, [ el('thead', {}, [ el('tr', {}, head.map(function(h){ return el('th', { text: h }); })) ]) ]);
-      var tb = el('tbody'); t.appendChild(tb); rows.forEach(function(r){ tb.appendChild(r); });
-      return el('div', { style: 'margin-top:14px;' }, [ el('h3', { text: title, style: 'margin:0 0 4px;font-size:14px;' }), t ]);
+    // ---- what the site shows, one table at a time ----
+    var chip = function(cls, text){ return el('td', {}, [ el('span', { class: 'nap-chip ' + cls, text: text }) ]); };
+    var whereText = function(w){ return w === 'page text' ? 'on the page' : w === 'tel link' ? 'tap-to-call links' : w === 'schema' ? 'hidden business data' : w; };
+    var sc = rep.schema, tabs = [
+      [ 'phones', 'Phone numbers', rep.phones.length, function(){ return wsTable([ 'Number', 'Status', 'Where it is found', 'Pages' ], rep.phones.map(function(p){ return [ p.value, chip(p.ok ? 'ok' : 'bad', p.ok ? 'Correct' : 'Different'), p.where.map(whereText).join(', '), fmt(p.pages) ]; }), 'is-text'); } ],
+      [ 'names', 'Firm name', rep.names.length, function(){ return wsTable([ 'Wording used', 'Status', 'Pages' ], rep.names.map(function(n){ return [ n.text, chip(n.ok ? 'ok' : 'bad', n.ok ? 'Fine' : 'Spelled differently'), fmt(n.pages) ]; }), 'is-text'); } ],
+      [ 'addresses', 'Addresses', rep.addresses.length, function(){ return rep.addresses.length ? wsTable([ 'Address', 'Status', 'Pages' ], rep.addresses.map(function(a){ return [ a.text, chip(a.ok ? 'ok' : 'bad', a.ok ? 'Correct' : 'Different'), fmt(a.pages) ]; }), 'is-text') : el('p', { class: 'ws-empty', text: 'No street address found on any page.' }); } ],
+      [ 'schema', 'Data for Google', null, function(){ return wsTable([ 'Detail', 'Included on', 'Status' ], [ [ 'name', 'Firm name' ], [ 'url', 'Website' ], [ 'telephone', 'Phone' ], [ 'address', 'Address' ], [ 'sameAs', 'Links to your other profiles' ] ].map(function(f){
+        var n = sc[f[0]] || 0, ok = sc.pages > 0 && n === sc.pages; return [ f[1], n + ' of ' + sc.pages + ' pages', chip(ok ? 'ok' : n ? 'warn' : 'bad', ok ? 'Complete' : n ? 'Partly' : 'Missing') ]; }), 'is-text'); } ]
+    ];
+    if(cardN) tabs.push([ 'cards', 'Contact file', null, function(){ return el('div', {}, rep.cards.map(function(c){ return el('div', { class: 'np-file' }, [ el('small', { text: c.file }), wsTable([ 'Detail', 'What it says' ], [ [ 'Name', c.name ], [ 'Organization', c.org ], [ 'Phone', c.phone ], [ 'Address', c.address || '(none)' ], [ 'Website', c.url ] ], 'is-text') ]); })); } ]);
+    var tabNote = { phones: 'Every phone number found on your pages.', names: 'Every way the firm’s name is written.', addresses: 'Every street address found on your pages.', schema: 'Hidden code on a page that tells Google your name, phone and address directly. Also called schema or structured data.', cards: 'The file visitors download when they tap “Save our contact”.' };
+    var showBody = el('div', { class: 'np-show' }), showNote = el('p', { class: 'np-note np-note-top' }), seg = el('div', { class: 'seg np-tabs', role: 'group', 'aria-label': 'What to show' });
+    function showTab(k){
+      if(!tabs.some(function(t){ return t[0] === k; })) k = 'phones';
+      nap.tab = k; seg.innerHTML = '';
+      tabs.forEach(function(t){ seg.appendChild(el('button', { type: 'button', class: t[0] === k ? 'is-on' : '', 'aria-pressed': String(t[0] === k), onclick: function(){ if(nap.tab !== t[0]) showTab(t[0]); } }, [ t[1], t[2] != null ? el('small', { text: String(t[2]) }) : null ])); });
+      showNote.textContent = tabNote[k]; showBody.innerHTML = ''; showBody.appendChild(tabs.filter(function(t){ return t[0] === k; })[0][3]());
     }
-    var found = el('div', { class: 'card', style: 'margin-bottom:20px;' }, [ el('div', { class: 'ai-card-head' }, [ el('div', {}, [ el('h2', { text: 'What the site shows' }), el('p', { text: 'Every phone number, firm name and street address found on your pages, in page titles and in the hidden data Google reads. Use it to spot anything that doesn’t belong.' }) ]) ]) ]);
-    found.appendChild(table('Phone numbers', ['Number', 'Status', 'Where it’s found', 'Pages'], rep.phones.map(function(p){
-      return el('tr', {}, [ el('td', { text: p.value }), el('td', {}, [ el('span', { class: 'nap-chip ' + (p.ok ? 'ok' : 'bad'), text: p.ok ? 'Correct' : 'Different' }) ]), el('td', { text: p.where.map(function(w){ return w === 'page text' ? 'on the page' : w === 'tel link' ? 'tap-to-call links' : w === 'schema' ? 'hidden business data' : w; }).join(', ') }), el('td', { class: 'n', text: String(p.pages) }) ]);
-    })));
-    found.appendChild(table('How the firm’s name is written', ['Wording used', 'Status', 'Pages'], rep.names.map(function(n){
-      return el('tr', {}, [ el('td', { text: n.text }), el('td', {}, [ el('span', { class: 'nap-chip ' + (n.ok ? 'ok' : 'bad'), text: n.ok ? 'Fine' : 'Spelled differently' }) ]), el('td', { class: 'n', text: String(n.pages) }) ]);
-    })));
-    found.appendChild(table('Street addresses', ['Address', 'Status', 'Pages'], rep.addresses.length ? rep.addresses.map(function(a){
-      return el('tr', {}, [ el('td', { text: a.text }), el('td', {}, [ el('span', { class: 'nap-chip ' + (a.ok ? 'ok' : 'bad'), text: a.ok ? 'Correct' : 'Different' }) ]), el('td', { class: 'n', text: String(a.pages) }) ]);
-    }) : [ el('tr', {}, [ el('td', { text: 'No street address found on any page.' }), el('td'), el('td') ]) ]));
-    var sc = rep.schema;
-    found.appendChild(table('Hidden business data Google reads (called schema or structured data)', ['Detail', 'Included on', 'Status'], [ ['name', 'Firm name'], ['url', 'Website'], ['telephone', 'Phone'], ['address', 'Address'], ['sameAs', 'Links to your other profiles'] ].map(function(f){
-      var n = sc[f[0]] || 0, ok = sc.pages > 0 && n === sc.pages;
-      return el('tr', {}, [ el('td', { text: f[1] }), el('td', { text: n + ' of ' + sc.pages + ' pages' }), el('td', {}, [ el('span', { class: 'nap-chip ' + (ok ? 'ok' : n ? 'warn' : 'bad'), text: ok ? 'Complete' : n ? 'Partly' : 'Missing' }) ]) ]);
-    })));
-    (rep.cards || []).forEach(function(c){
-      found.appendChild(table('“Save our contact” file (' + c.file + ')', ['Detail', 'What it says'], [ ['Name', c.name], ['Organization', c.org], ['Phone', c.phone], ['Address', c.address || '(none)'], ['Website', c.url] ].map(function(r){ return el('tr', {}, [ el('td', { text: r[0] }), el('td', { text: r[1] }) ]); })));
-    });
-    root.appendChild(found);
+    showTab(nap.tab || 'phones');
+    root.appendChild(el('div', { class: 'ws-sec' }, [ wsCard('What the site shows', 'Use it to spot anything that doesn’t belong.', [ seg, showNote, showBody ]) ]));
 
-    root.appendChild(napCitationsCard(rep));
+    root.appendChild(el('div', { class: 'ws-sec' }, [ napCitationsCard(rep) ]));
+
+    root.appendChild(el('details', { class: 'np-guide' }, [ el('summary', {}, [ icon(I.info, '2'), 'New to this? A quick guide', icon(NP_I.chev, '2') ]),
+      el('ol', {}, [
+        el('li', { html: '<b>NAP</b> means <b>N</b>ame, <b>A</b>ddress and <b>P</b>hone number. It is how Google and local directories recognize your business.' }),
+        el('li', { html: '<b>Why it matters:</b> when your NAP is written the same way everywhere, search engines trust it and are more likely to show you in local search and on maps. Small differences can make them think it is a different business.' }),
+        el('li', { html: '<b>Data for Google</b> is hidden code on each page that tells Google your firm’s name, phone and address in a form it reads directly.' }),
+        el('li', { html: '<b>Listings</b> are your profiles on other sites, like Google Business Profile, Yelp and Avvo. Each should show your exact NAP.' }),
+        el('li', { html: '<b>What to do:</b> work through “Things to fix” from the top, then check your listings.' })
+      ]) ]));
+    root.appendChild(el('div', { class: 'bx-savebar' }, [ el('span', { text: 'Unsaved listings' }), el('button', { type: 'button', class: 'btn btn-primary', 'data-role': 'np-save', text: 'Save listings', onclick: function(){ napSave(); } }) ]));
+    if(nap.sync) nap.sync();
+    applySearch();
   }
 
   // ---- Listings on other sites: you paste what each directory shows; the
@@ -6551,57 +6613,69 @@
     var street = napAddr(String(canon).split('#')[0].split(',')[0]), suite = (String(canon).match(/#\s*([\w-]+)/) || [])[1], zip = (String(canon).match(/\b\d{5}\b/) || [])[0], city = napAddr(String(canon).split(',')[1] || '');
     return x.indexOf(street) > -1 && (!suite || x.indexOf(String(suite).toLowerCase()) > -1) && (!city || x.indexOf(city) > -1) && (!zip || x.indexOf(zip) > -1);
   }
+  function napSave(){
+    var user = currentUser(); if(!user){ toast('Sign in first.', true); return; }
+    if(nap.saving || !nap.list) return;
+    var rep = nap.report, list = nap.list;
+    nap.saving = true; if(nap.sync) nap.sync();
+    var entries = list.filter(function(e){ return e.listedName || e.listedAddress || e.listedPhone || (!(rep.citations || []).some(function(c){ return c.name === e.name; })); });
+    user.jwt().then(function(t){ return fetch('/.netlify/functions/nap-citations', { method: 'POST', cache: 'no-store', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ entries: entries }) }); })
+      .then(function(r){ return r.json().then(function(b){ if(!r.ok) throw new Error(b.error || ('Request failed (' + r.status + ')')); return b; }); })
+      .then(function(b){ nap.cites = b; nap.citesError = ''; nap.dirty = false; toast('Listings saved.'); })
+      .catch(function(e){ toast(e.message, true); })
+      .then(function(){ nap.saving = false; if(nap.sync) nap.sync(); });
+  }
   function napCitationsCard(rep){
     var C = rep.canonical;
     var byName = {}; ((nap.cites && nap.cites.entries) || []).forEach(function(e){ byName[e.name] = e; });
-    var list = (rep.citations || []).map(function(c){ return Object.assign({ name: c.name, url: c.url, listedName: '', listedAddress: '', listedPhone: '', checked: '' }, byName[c.name] || {}); });
-    ((nap.cites && nap.cites.entries) || []).forEach(function(e){ if(!(rep.citations || []).some(function(c){ return c.name === e.name; })) list.push(e); });
-    var card = el('div', { class: 'card', style: 'margin-bottom:20px;' });
-    var saveBtn = el('button', { type: 'button', class: 'btn btn-primary', text: 'Save listings' });
-    var note = el('span', { class: 'nap-cite-note', text: nap.citesError || (nap.cites && nap.cites.updated ? 'Saved ' + relTime(nap.cites.updated) + '.' : 'Nothing saved yet.') });
-    card.appendChild(el('div', { class: 'ai-card-head' }, [ el('div', {}, [ el('h2', { text: 'Listings on other sites (also called citations)' }), el('p', { text: 'Directories like Google, Yelp and Avvo each keep their own copy of your name, address and phone. Open each one, paste what it shows, and this checks it against the correct version. It has to be done by hand because those sites can’t be read automatically.' }) ]), el('div', { style: 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;' }, [ note, saveBtn ]) ]));
-    var wrap = el('div', { class: 'nap-cites' }); card.appendChild(wrap);
-    function chip(r){ return el('span', { class: 'nap-chip ' + (r === null ? 'none' : r ? 'ok' : 'bad'), text: r === null ? 'not entered' : r ? 'matches' : 'differs' }); }
-    function row(e, idx){
-      var statusBox = el('span', { style: 'display:inline-flex;gap:6px;flex-wrap:wrap;' });
+    // Keep what was typed when the page is redrawn before saving.
+    var list = nap.dirty && nap.list ? nap.list : (rep.citations || []).map(function(c){ return Object.assign({ name: c.name, url: c.url, listedName: '', listedAddress: '', listedPhone: '', checked: '' }, byName[c.name] || {}); });
+    if(!(nap.dirty && nap.list)) ((nap.cites && nap.cites.entries) || []).forEach(function(e){ if(!(rep.citations || []).some(function(c){ return c.name === e.name; })) list.push(Object.assign({}, e)); });
+    nap.list = list;
+    var saveBtn = el('button', { type: 'button', class: 'btn btn-primary btn-sm', text: 'Save listings', onclick: function(){ napSave(); } });
+    var note = el('span', { class: 'ws-range' }), sum = el('div', { class: 'np-sum', role: 'status' });
+    var wrap = el('div', { class: 'np-cites' });
+    function state(e){
+      var n = napCmp('name', e.listedName, C.name), a = napCmp('address', e.listedAddress, C.address), p = napCmp('phone', e.listedPhone, C.phone);
+      var entered = [ n, a, p ].filter(function(x){ return x !== null; });
+      return { n: n, a: a, p: p, all: !entered.length ? 'none' : !entered.every(Boolean) ? 'bad' : entered.length === 3 ? 'ok' : 'part' };
+    }
+    var LABEL = { ok: 'All match', bad: 'Mismatch', part: 'Partly checked', none: 'Not checked' }, CHIP = { ok: 'ok', bad: 'bad', part: 'warn', none: 'none' };
+    function sync(){
+      var c = { ok: 0, bad: 0, part: 0, none: 0 }; list.forEach(function(e){ c[state(e).all]++; });
+      sum.innerHTML = '';
+      [ 'ok', 'bad', 'part', 'none' ].forEach(function(k){ if(c[k] || k === 'ok') sum.appendChild(el('span', { class: 'np-sum-i is-' + k }, [ el('b', { text: String(c[k]) }), ' ' + LABEL[k].toLowerCase() ])); });
+      var m = nap.root.querySelector('[data-role="np-match"]'); if(m) m.textContent = c.ok + ' of ' + list.length;
+      note.textContent = nap.citesError || (nap.saving ? 'Saving…' : nap.dirty ? 'Unsaved changes' : nap.cites && nap.cites.updated ? 'Saved ' + relTime(nap.cites.updated) : 'Nothing saved yet');
+      nap.root.classList.toggle('is-dirty', !!nap.dirty);
+      [ saveBtn, nap.root.querySelector('[data-role="np-save"]') ].forEach(function(b){ if(b){ b.disabled = nap.saving || !nap.dirty; b.textContent = nap.saving ? 'Saving…' : 'Save listings'; } });
+    }
+    nap.sync = sync;
+    function row(e){
+      var box = el('div', { class: 'np-cite' }), pill = el('span', { class: 'nap-chip none' }), inputs = {};
       function status(){
-        statusBox.innerHTML = '';
-        var n = napCmp('name', e.listedName, C.name), a = napCmp('address', e.listedAddress, C.address), p = napCmp('phone', e.listedPhone, C.phone);
-        var all = [n, a, p], entered = all.filter(function(x){ return x !== null; });
-        var overall = !entered.length ? el('span', { class: 'nap-chip none', text: 'Not checked' }) : entered.every(Boolean) && entered.length === 3 ? el('span', { class: 'nap-chip ok', text: 'All match' }) : entered.every(Boolean) ? el('span', { class: 'nap-chip warn', text: 'Partly checked' }) : el('span', { class: 'nap-chip bad', text: 'Mismatch' });
-        statusBox.appendChild(overall);
-        statusBox.appendChild(el('span', { class: 'nap-cite-note', text: 'Name ' + (n === null ? '–' : n ? '✓' : '✕') + ' · Address ' + (a === null ? '–' : a ? '✓' : '✕') + ' · Phone ' + (p === null ? '–' : p ? '✓' : '✕') }));
+        var s = state(e); box.className = 'np-cite is-' + s.all; pill.className = 'nap-chip ' + CHIP[s.all]; pill.textContent = LABEL[s.all];
+        [ [ 'listedName', s.n ], [ 'listedAddress', s.a ], [ 'listedPhone', s.p ] ].forEach(function(f){ var w = inputs[f[0]]; if(w){ w.className = 'np-in' + (f[1] === null ? '' : f[1] ? ' is-ok' : ' is-bad'); w.querySelector('em').textContent = f[1] === null ? '' : f[1] ? 'Matches' : 'Differs'; } });
       }
       function field(label, key, ph){
-        var inp = el('input', { type: 'text', value: e[key] || '', placeholder: ph, 'aria-label': e.name + ' ' + label });
-        inp.addEventListener('input', function(){ e[key] = inp.value; e.checked = isoDay(new Date()); nap.dirty = true; status(); });
-        return el('label', {}, [ label, inp ]);
+        var inp = el('input', { type: 'text', value: e[key] || '', placeholder: ph, 'aria-label': e.name + ': ' + label.toLowerCase() });
+        inp.addEventListener('input', function(){ e[key] = inp.value; e.checked = isoDay(new Date()); nap.dirty = true; status(); sync(); });
+        return (inputs[key] = el('label', { class: 'np-in' }, [ el('span', { text: label }), el('em'), inp ]));
       }
+      box.appendChild(el('div', { class: 'np-cite-h' }, [ el('b', { text: e.name }), pill, el('span', { class: 'ws-bar-sp' }), e.checked ? el('small', { text: 'Checked ' + shortDate(e.checked) }) : null,
+        e.url ? el('a', { href: e.url, target: '_blank', rel: 'noopener', class: 'btn btn-ghost btn-sm', 'aria-label': 'Open ' + e.name }, [ 'Open', icon(WS_I.out, '2') ]) : null ]));
+      box.appendChild(el('div', { class: 'np-cite-f' }, [ field('Name shown', 'listedName', C.name), field('Address shown', 'listedAddress', C.address), field('Phone shown', 'listedPhone', C.phone) ]));
       status();
-      var head = el('div', { class: 'nap-cite-head' }, [ el('b', { text: e.name }), e.url ? el('a', { href: e.url, target: '_blank', rel: 'noopener', class: 'nap-cite-note', text: 'Open ↗' }) : null, statusBox ]);
-      return el('div', { class: 'nap-cite' }, [ head, el('div', { class: 'nap-cite-fields' }, [ field('Name shown', 'listedName', C.name), field('Address shown', 'listedAddress', C.address), field('Phone shown', 'listedPhone', C.phone) ]), e.checked ? el('div', { class: 'nap-cite-note', text: 'Last updated ' + shortDate(e.checked) }) : null ]);
+      return box;
     }
-    list.forEach(function(e, i){ wrap.appendChild(row(e, i)); });
-    var addName = el('input', { type: 'text', placeholder: 'Add another site (for example, a local directory)', style: 'height:36px;border:1px solid var(--line-strong);border-radius:8px;padding:0 10px;font:inherit;font-size:13.5px;flex:1;min-width:200px;' });
-    var addBtn = el('button', { type: 'button', class: 'btn', text: 'Add', onclick: function(){
-      var nm = addName.value.trim(); if(!nm) return;
-      var ne = { name: nm, url: '', listedName: '', listedAddress: '', listedPhone: '', checked: '' }; list.push(ne); wrap.appendChild(row(ne, list.length - 1)); addName.value = ''; nap.dirty = true;
-    } });
-    card.appendChild(el('div', { style: 'display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;' }, [ addName, addBtn ]));
-    saveBtn.addEventListener('click', function(){
-      var user = currentUser(); if(!user){ toast('Sign in first.', true); return; }
-      saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
-      var entries = list.filter(function(e){ return e.listedName || e.listedAddress || e.listedPhone || (!(rep.citations || []).some(function(c){ return c.name === e.name; })); });
-      user.jwt().then(function(t){ return fetch('/.netlify/functions/nap-citations', { method: 'POST', cache: 'no-store', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ entries: entries }) }); })
-        .then(function(r){ return r.json().then(function(b){ if(!r.ok) throw new Error(b.error || ('Request failed (' + r.status + ')')); return b; }); })
-        .then(function(b){ nap.cites = b; nap.citesError = ''; nap.dirty = false; note.textContent = 'Saved just now.'; toast('Listings saved.'); })
-        .catch(function(e){ toast(e.message, true); })
-        .then(function(){ saveBtn.disabled = false; saveBtn.textContent = 'Save listings'; });
-    });
-    return card;
+    list.forEach(function(e){ wrap.appendChild(row(e)); });
+    var addName = el('input', { type: 'text', placeholder: 'Add another site, for example a local directory', 'aria-label': 'Name of another site' });
+    function add(){ var nm = addName.value.trim(); if(!nm) return; var ne = { name: nm, url: '', listedName: '', listedAddress: '', listedPhone: '', checked: '' }; list.push(ne); var r = row(ne); r.classList.add('is-new'); wrap.appendChild(r); addName.value = ''; nap.dirty = true; sync(); var first = r.querySelector('input'); if(first) first.focus(); }
+    addName.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); add(); } });
+    return wsCard('Listings on other sites', 'Google, Yelp, Avvo and others each keep their own copy of your details. Open each one, type in what it shows, and this compares it with the official version. It is done by hand because those sites cannot be read automatically.',
+      [ sum, wrap, el('div', { class: 'np-add' }, [ addName, el('button', { type: 'button', class: 'btn btn-ghost', onclick: add }, [ icon(I.plus), 'Add' ]) ]) ],
+      { tools: el('div', { class: 'ws-card-tools' }, [ note, saveBtn ]) });
   }
-
-  // ---- Routing (hash) ----
 
   // ---- Short links: /go/<code> redirects, clicks counted by netlify/functions/go.js,
   // managed through netlify/functions/links.js. ----
