@@ -69,7 +69,7 @@ export default async (req) => {
     hours,
     recent: lately ? { minutes: 30, visitors: new Set(lately.map(h => h.v)).size, views: lately.filter(h => h.e === 'view').length } : null,
     actionPages: top(now.filter(h => h.e !== 'view'), 'p', 8),
-    pages: top(views, 'p', 12), sources: top(views, 's', 8), sites: top(views, 'h', 8),
+    pages: top(views, 'p', 12), blogs: top(views.filter(h => /^\/blog-/.test(h.p)), 'p', 10), sources: top(views, 's', 8), sites: top(views, 'h', 8),
     devices: top(firstOfVisitor, 'd', 4), cities: top(firstOfVisitor, 'c', 10),
     languages: top(views.map(h => ({ l: /-es\.html$/.test(h.p) ? 'Spanish' : 'English' })), 'l', 2)
   }, { headers: { 'cache-control': 'no-store' } });

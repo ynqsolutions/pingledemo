@@ -1394,8 +1394,6 @@
   .dv-x svg{ width:15px; height:15px; }
 
   /* On the site now */
-  .dv-now-banner{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 0 0; font-size:13px; color:var(--muted); }
-  .dv-now .ws-facts{ margin-top:18px; }
 
   /* Activity */
   .ws-card-tools{ display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap; justify-content:flex-end; }
@@ -1435,9 +1433,6 @@
   .bx-slide span.is-ph{ opacity:.6; }
   .bx-strip.is-phone .bx-slide{ padding:9px 14px; }
   .bx-strip.is-phone .bx-slide span{ font-size:12px; white-space:normal; }
-  .bx-strip.is-small{ border-radius:9px; }
-  .bx-strip.is-small .bx-slide{ padding:10px 16px; }
-  .bx-strip.is-small .bx-slide span{ font-size:14px; white-space:normal; }
 
   /* Banners: a small copy of the site with the strip on top */
   .bx-holder{ display:flex; justify-content:center; align-items:flex-start; overflow:hidden; border-radius:12px; background:var(--field); border:1px solid var(--line); }
@@ -2080,7 +2075,7 @@
   // chart, stat tiles, ranked rows and a table. Public numbers (banner,
   // consultation requests, articles) fill in as each source answers; the
   // signed-in ones (AI visits, content changes) load from route().
-  var overview = { aiLoaded: false, activityLoaded: false, range: 30, tab: 'changes', page: 0, q: '', counted: {} };
+  var overview = { aiLoaded: false, activityLoaded: false, range: 30, tab: 'changes', page: 0, q: '', blogs: {} };
   var DV_I = {
     book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
@@ -2182,11 +2177,9 @@
     var bar = $('#dvBar'); if(!bar) return; bar.innerHTML = '';
     var to = isoDay(new Date()), from = addDays(to, 1 - overview.range);
     bar.appendChild(el('div', { class: 'seg', role: 'group', 'aria-label': 'Period for AI visits' }, [ [7, '7 days'], [30, '30 days'] ].map(function(t){
-      return el('button', { type: 'button', class: overview.range === t[0] ? 'is-on' : '', 'aria-pressed': String(overview.range === t[0]), text: t[1], onclick: function(){ if(overview.range === t[0]) return; overview.range = t[0]; dashBar(); renderDashAi('again'); renderDashSide('again'); } });
+      return el('button', { type: 'button', class: overview.range === t[0] ? 'is-on' : '', 'aria-pressed': String(overview.range === t[0]), text: t[1], onclick: function(){ if(overview.range === t[0]) return; overview.range = t[0]; dashBar(); renderDashAi('again'); renderDashSide('again'); loadDashBlogs(); } });
     })));
-    bar.appendChild(el('span', { class: 'ws-range', text: 'AI visits, ' + shortDate(from) + ' to ' + shortDate(to) }));
-    bar.appendChild(el('span', { class: 'ws-bar-sp' }));
-    bar.appendChild(el('a', { class: 'btn btn-primary', href: '#blog/new' }, [ icon(I.plus, '2.2'), 'New Post' ]));
+    bar.appendChild(el('span', { class: 'ws-range', text: shortDate(from) + ' to ' + shortDate(to) }));
   }
   function loadOverviewActivity(){
     if(overview.activityLoaded) return;
@@ -2295,25 +2288,22 @@
       has ? wsRank(rows, { key: 'dashco', limit: 6, empty: 'No AI visits in these days.' }, function(){ renderDashSide(false); })
         : signed && !overview.aiError ? dvSk(196) : el('p', { class: 'ws-empty', text: signed ? 'Not available right now.' : 'Sign in to see AI visits.' })
     ], { cls: 'ws-c7', tools: el('a', { class: 'ws-card-link', href: '#ai-crawlers' }, [ 'AI Visibility', icon(DV_I.arrow, '2') ]) });
-    var msgs = overview.banners, strip = msgs && msgs.length ? bxStrip(msgs, { small: true }) : null;
-    // undefined: still loading. null: the source didn't answer.
-    var fact = function(key, label, value, note){
-      var dd = el('dd');
-      if(value === undefined) dd.appendChild(el('span', { class: 'ws-sk ws-sk-line' }));
-      else if(value == null) dd.textContent = '–';
-      else { wsCount(dd, value, anim || !overview.counted[key]); overview.counted[key] = true; }
-      return el('div', {}, [ el('dt', { text: label }), dd, note ]);
-    };
-    var now = wsCard('On the site now', 'What visitors see today', [
-      strip ? strip.node : msgs ? el('p', { class: 'ws-empty', text: 'No banner message.' }) : dvSk(41),
-      el('div', { class: 'dv-now-banner' }, [ el('span', { text: msgs && msgs.length ? 'Banner, ' + msgs.length + (msgs.length === 1 ? ' message' : ' messages taking turns') : 'Banner' }), el('a', { class: 'ws-card-link', href: '#banner' }, [ 'Edit', icon(DV_I.arrow, '2') ]) ]),
-      el('dl', { class: 'ws-facts' }, [
-        fact('consults', 'Consultation requests', overview.consults, el('small', { text: 'Total shown on the site' })),
-        fact('articles', 'Published articles', overview.articles, el('small', {}, [ el('a', { href: '#blog', text: 'Blog Posts' }) ]))
-      ])
-    ], { cls: 'ws-c5 dv-now' });
-    host.appendChild(el('div', { class: 'ws-grid' }, [ who, now ]));
-    if(strip && !aiReduced()) strip.play();
+    var B = overview.blogs[overview.range], rows2 = B && B.rows;
+    var posts = wsCard('Most viewed blog posts', 'Page views in these ' + overview.range + ' days', [
+      rows2 ? wsRank(rows2, { key: 'dashblog', limit: 6, empty: 'No blog post views in these days.', name: function(p){ return wsPage(p).replace(/^Blog: /, '').replace(/^./, function(c){ return c.toUpperCase(); }); }, href: function(p){ return 'https://www.pinglelaw.com' + p; } }, function(){ renderDashSide(false); })
+        : !signed ? el('p', { class: 'ws-empty', text: 'Sign in to see blog views.' })
+        : B && B.error ? el('div', {}, [ el('p', { class: 'ws-empty', text: 'Not available right now.' }), el('button', { type: 'button', class: 'ws-more', text: 'Try again', onclick: function(){ delete overview.blogs[overview.range]; loadDashBlogs(); } }) ])
+        : dvSk(196)
+    ], { cls: 'ws-c5', tools: el('a', { class: 'ws-card-link', href: '#stats' }, [ 'Website Stats', icon(DV_I.arrow, '2') ]) });
+    host.appendChild(el('div', { class: 'ws-grid' }, [ who, posts ]));
+  }
+  // Blog post views for the chosen days, from the site's own counter. Asked once per period.
+  function loadDashBlogs(){
+    var R = overview.range; if(overview.blogs[R] || !currentUser()) return;
+    overview.blogs[R] = {}; renderDashSide();
+    var to = isoDay(new Date());
+    wsGet(wsUrls(addDays(to, 1 - R), to)[0]).then(function(d){ overview.blogs[R] = { rows: d.blogs || (d.pages || []).filter(function(x){ return /^\/blog-/.test(x[0]); }) }; }, function(){ overview.blogs[R] = { error: true }; })
+      .then(function(){ if(overview.range === R) renderDashSide(true); });
   }
   // Activity table: content changes (from git) or AI visits, searchable, paged.
   function changeKind(msg){ return /^upload/i.test(msg) ? ['Uploaded', 'blue'] : /^(remove|delete)/i.test(msg) ? ['Removed', 'red'] : /draft/i.test(msg) ? ['Draft', 'amber'] : /publish|post/i.test(msg) ? ['Published', 'green'] : ['Saved', 'green']; }
@@ -2384,12 +2374,7 @@
     ]));
   }
   (function stats(){
-    function getJSON(url){ return fetch(url, { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
     renderDash();
-    getJSON('/.netlify/functions/consult-count').then(function(d){ overview.consults = d.count; }, function(){ overview.consults = null; }).then(function(){ renderDashSide(); });
-    getJSON('/content/announcement.json').then(function(d){ overview.banners = (d.messages_en || []).map(function(m){ return m && m.message; }).filter(Boolean); }, function(){ overview.banners = []; }).then(function(){ renderDashSide(); });
-    fetch('/sitemap.xml', { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
-      .then(function(xml){ overview.articles = (xml.match(/<loc>[^<]*\/blog-[^<]*<\/loc>/g) || []).length; }, function(){ overview.articles = null; }).then(function(){ renderDashSide(); });
   })();
 
   // ---- The gold message strip, as the public site shows it: one message at a
@@ -6333,7 +6318,7 @@
       route.enterTimer = setTimeout(function(){ document.querySelectorAll('.view.is-entering').forEach(function(v){ v.classList.remove('is-entering'); }); }, 1600);
     }
     document.body.setAttribute('data-view', key);
-    if(key === 'overview'){ loadOverviewActivity(); loadOverviewAi(); loadReminders(); }
+    if(key === 'overview'){ loadOverviewActivity(); loadOverviewAi(); loadReminders(); loadDashBlogs(); }
     document.querySelectorAll('#nav a').forEach(function(a){ a.classList.toggle('is-current', a.getAttribute('data-view') === key); });
     $('#crumbCurrent').textContent = VIEW_TITLES[key];
     searchInput.value = '';
