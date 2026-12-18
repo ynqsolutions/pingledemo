@@ -415,8 +415,8 @@
     const consentHtml = `
       <label class="cr-consent">
         <input type="checkbox" id="crConsent">
-        <span>${L('I have reviewed the <a href="terms-of-use.html" target="_blank" rel="noopener">Terms of Use</a> and <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>, understand this does not create an attorney-client relationship, and want to move forward.',
-          'He revisado los <a href="terms-of-use-es.html" target="_blank" rel="noopener">Términos de uso</a> y la <a href="privacy-policy-es.html" target="_blank" rel="noopener">Política de privacidad</a>, entiendo que esto no crea una relación abogado-cliente y deseo continuar.')}</span>
+        <span>${L('I have reviewed the <a href="terms-of-use.html" target="_blank" rel="noopener">Terms of Use</a> and <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a> and want to move forward. I understand that this is not a legal opinion, that only a licensed attorney reviewing my full situation can tell me whether I have a case, and that this does not create an attorney-client relationship.',
+          'He revisado los <a href="terms-of-use-es.html" target="_blank" rel="noopener">Términos de uso</a> y la <a href="privacy-policy-es.html" target="_blank" rel="noopener">Política de privacidad</a> y deseo continuar. Entiendo que esto no es una opinión legal, que solo un abogado con licencia que revise toda mi situación puede decirme si tengo un caso y que esto no crea una relación abogado-cliente.')}</span>
       </label>
     `;
 
@@ -431,7 +431,7 @@
         <button type="button" class="btn btn-gold" id="crRequestConsult" disabled>${L('Request a Consultation', 'Solicitar una consulta')}</button>
         <button type="button" class="cr-restart-link" id="crRestart">${L('Restart Review', 'Reiniciar evaluación')}</button>
       </div>
-      <p class="fine">${L('This is not a legal opinion. Only a licensed attorney reviewing your full situation can tell you whether you have a case.', 'Esto no es una opinión legal. Solo un abogado con licencia que revise toda su situación puede decirle si tiene un caso.')}</p>
+      <p class="fine" role="alert"></p>
     `;
 
     const maybeHtml = `
@@ -443,7 +443,7 @@
         <button type="button" class="btn btn-gold" id="crRequestConsult" disabled>${L('Request a Consultation', 'Solicitar una consulta')}</button>
         <button type="button" class="cr-restart-link" id="crRestart">${L('Restart Review', 'Reiniciar evaluación')}</button>
       </div>
-      <p class="fine">${L('This is not a legal opinion. Only a licensed attorney reviewing your full situation can tell you whether you have a case.', 'Esto no es una opinión legal. Solo un abogado con licencia que revise toda su situación puede decirle si tiene un caso.')}</p>
+      <p class="fine" role="alert"></p>
     `;
 
     resultContent.innerHTML = outcome === 'strong' ? strongHtml : maybeHtml;
