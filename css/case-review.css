@@ -429,43 +429,14 @@
   line-height:1.15;
 }
 .cr-result h2 em{ color:var(--gold-500); font-style:italic; }
+.cr-result h2.cr-head-strong em{ color:#1E6B47; }
+.cr-result h2.cr-head-maybe em{ color:#C99A00; }
 .cr-result p{
   margin-top:14px;
   font-size:16px;
   color:var(--ink-soft);
   line-height:1.65;
   max-width:560px;
-}
-.cr-badge-row{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:18px;
-}
-.cr-result-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:9px 18px;
-  border-radius:999px;
-  font-family:var(--font-cond);
-  font-size:13px;
-  letter-spacing:0.07em;
-  text-transform:uppercase;
-  font-weight:700;
-  box-shadow:0 8px 20px -8px rgba(30,107,71,0.45);
-}
-.cr-result-badge::before{
-  content:"";
-  width:8px; height:8px;
-  border-radius:50%;
-  background:currentColor;
-}
-.cr-result-badge.cr-badge-strong,
-.cr-result-badge.cr-badge-maybe{
-  background:#1E6B47;
-  color:#fff;
 }
 .cr-consent{
   display:flex;

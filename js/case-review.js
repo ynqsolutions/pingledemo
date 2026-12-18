@@ -80,12 +80,13 @@
       seg.classList.toggle('done', i < current);
       seg.classList.toggle('current', i === current);
     });
+    // The results screen has no label or progress bar.
+    progressLabel.parentElement.style.display = current === 'result' ? 'none' : '';
     if(current <= totalQuestionSteps){
       progressLabel.textContent = L('Step ', 'Paso ') + current + L(' of ', ' de ') + totalQuestionSteps;
       stepNum.textContent = String(current).padStart(2, '0');
       stepNum.style.display = '';
     } else {
-      progressLabel.textContent = L('Your Results', 'Sus resultados');
       stepNum.style.display = 'none';
     }
   }
@@ -422,10 +423,7 @@
     const responseNote = `<p class="cr-response-note" style="font-size:14px; color:var(--ink-soft); margin-top:14px;">${L('We aim to respond within one business day.', 'Procuramos responder en un día hábil.')}</p>`;
 
     const strongHtml = `
-      <div class="cr-badge-row">
-        <span class="cr-result-badge cr-badge-strong">${L('Likely a strong case', 'Probablemente un caso sólido')}</span>
-      </div>
-      <h2>${L('Based on your answers, <em>this looks worth pursuing.</em>', 'Según sus respuestas, <em>vale la pena seguir adelante.</em>')}</h2>
+      <h2 class="cr-head-strong">${L('Based on your answers, <em>this looks worth pursuing.</em>', 'Según sus respuestas, <em>vale la pena seguir adelante.</em>')}</h2>
       <p>${L('Nothing here rules your case out, and several of your answers are exactly the kind of thing employment attorneys look for. The next step is a free, no-obligation conversation with our office to go over the details and what your options actually look like.', 'Nada aquí descarta su caso, y varias de sus respuestas son justo lo que buscan los abogados laborales. El siguiente paso es una conversación gratuita y sin compromiso con nuestra oficina para revisar los detalles y cuáles son sus opciones reales.')}</p>
       ${consentHtml}
       ${responseNote}
@@ -437,10 +435,7 @@
     `;
 
     const maybeHtml = `
-      <div class="cr-badge-row">
-        <span class="cr-result-badge cr-badge-maybe">${L('Worth a conversation', 'Vale la pena hablarlo')}</span>
-      </div>
-      <h2>${L("Your situation has <em>some complicating factors</em>, but that doesn't rule it out.", 'Su situación tiene <em>algunos factores que la complican</em>, pero eso no la descarta.')}</h2>
+      <h2 class="cr-head-maybe">${L("Your situation has <em>some complicating factors</em>, but that doesn't rule it out.", 'Su situación tiene <em>algunos factores que la complican</em>, pero eso no la descarta.')}</h2>
       <p>${L("One or more of your answers can change your options or timeline. That doesn't mean there's no case. It just means an attorney needs to look at the specifics before anyone can say for sure.", 'Una o más de sus respuestas pueden cambiar sus opciones o plazos. Eso no significa que no haya un caso. Solo significa que un abogado debe revisar los detalles antes de poder decirlo con certeza.')}</p>
       ${consentHtml}
       ${responseNote}
