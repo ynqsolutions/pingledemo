@@ -2,7 +2,8 @@
 // per call / case review / consultation / form action. No IP address or cookie
 // is stored; "visitor" is a one-way hash of IP + browser + day. Two more kinds
 // describe how a page was used: 'leave' (seconds on the page, how far down,
-// last heading reached) and 'click' (name and destination of a link or button).
+// last heading reached), 'click' (name and destination of a link or button)
+// and 'step' (furthest step reached in the case review form, never an answer).
 //
 // Each hit is one empty-bodied blob whose KEY holds the data, so the stats
 // function only has to list keys, never open them:
@@ -13,7 +14,7 @@ import { getStore } from '@netlify/blobs';
 import { createHash } from 'node:crypto';
 
 const BOT_RE = /bot|crawl|spider|slurp|preview|facebookexternalhit|headless|lighthouse|monitor|uptime|curl|wget|python/i;
-const EVENTS = new Set(['view', 'call', 'case', 'consult', 'form', 'leave', 'click']);
+const EVENTS = new Set(['view', 'call', 'case', 'consult', 'form', 'leave', 'click', 'step']);
 const text = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const whole = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(v)) || 0));
 
@@ -51,6 +52,7 @@ export default async (req, context) => {
   };
   // Usage events stay small (no source or city) so their keys stay short.
   if(body.e === 'leave') Object.assign(rec, { s: undefined, h: undefined, c: undefined, n: text(body.n, 8), t: whole(body.t, 0, 1800), x: whole(body.s, 0, 100), g: text(body.g, 40) });
+  else if(body.e === 'step') Object.assign(rec, { s: undefined, h: undefined, c: undefined, n: text(body.n, 8), k: whole(body.k, 0, 14) });
   else if(body.e === 'click'){
     if(!text(body.l, 40) && !text(body.u, 60)) return done;
     Object.assign(rec, { s: undefined, h: undefined, c: undefined, l: text(body.l, 40), u: text(body.u, 60) });

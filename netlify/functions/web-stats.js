@@ -83,6 +83,16 @@ function behavior(all, from){
   return { visits: sum(cur), prev: sum(prev), pages, clicks, tracked: lv.length, entries: Object.entries(entries).sort((a, b) => b[1] - a[1]).slice(0, 8) };
 }
 
+// The case review form: of the people who opened it, how many got as far as
+// each step. Each attempt counts once, at the furthest step it reported.
+function funnel(all){
+  const far = new Map();
+  all.filter(h => h.e === 'step').forEach(h => { const k = h.v + '|' + h.n; far.set(k, Math.max(far.get(k) || 0, h.k)); });
+  const got = k => [...far.values()].filter(x => x >= k).length;
+  // reached[0] is step 1 (everyone who opened it) ... reached[12] is the results.
+  return { opened: far.size, started: got(1), reached: [far.size, ...Array.from({ length: 12 }, (_, i) => got(i + 2))], sent: got(14) };
+}
+
 export default async (req) => {
   if(!(await verifyUser(req))) return Response.json({ error: 'Sign in required.' }, { status: 401 });
   const q = new URL(req.url).searchParams;
@@ -130,6 +140,7 @@ export default async (req) => {
     pages: top(views, 'p', 12), blogs: top(views.filter(h => /^\/blog-/.test(h.p)), 'p', 10), sources: top(views, 's', 8), sites: top(views, 'h', 8),
     devices: top(firstOfVisitor, 'd', 4), cities: top(firstOfVisitor, 'c', 10),
     behavior: behavior(all, from),
+    form: funnel(all.filter(h => h.ms >= from)),
     languages: top(views.map(h => ({ l: /-es\.html$/.test(h.p) ? 'Spanish' : 'English' })), 'l', 2)
   }, { headers: { 'cache-control': 'no-store' } });
 };

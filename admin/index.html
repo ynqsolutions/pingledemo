@@ -593,6 +593,7 @@
   .ws-sub{ margin:20px 0 10px; font-size:13px; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; gap:10px; }
   .ws-sub small{ font-weight:400; color:var(--muted); font-size:12.5px; }
   .ws-note{ margin:12px 2px 0; font-size:13px; color:var(--muted); max-width:720px; }
+  .ws-fun{ display:block; height:5px; min-width:2px; margin-top:6px; border-radius:3px; background:var(--accent); }
   .ws-tbl-wrap:has(.ws-beh){ max-height:none; }
   .ws-tbl.ws-beh td:first-child{ white-space:normal; min-width:150px; }
   .ws-tbl.ws-beh th.ws-txt, .ws-tbl.ws-beh td.ws-txt{ text-align:left; }
@@ -4198,7 +4199,7 @@
         if(seq !== WS.seq) return;
         var how = !WS[key] || WS[key].error ? 'first' : 'again'; // sections rise in once; later loads only redraw the charts
         WS[key] = v; WS[key + 'R'] = r; WS[key + 'Busy'] = false; wsBusy();
-        if(key === 'web'){ wsHead(); wsWeb(how); wsBeh(how); } else wsGsc(how);
+        if(key === 'web'){ wsHead(); wsWeb(how); wsBeh(how); wsForm(how); } else wsGsc(how);
       };
       wsGet(u[i]).then(done, function(e){ done({ error: e.message }); });
     });
@@ -4458,6 +4459,7 @@
   }
   function wsBusy(){
     var bar = $('#wsBar'), web = $('#wsWeb'), gsc = $('#wsGsc'), beh = $('#wsBeh');
+    var fm = $('#wsForm'); if(fm) fm.classList.toggle('is-stale', WS.webBusy && !!WS.web);
     if(beh){ beh.classList.toggle('is-stale', WS.webBusy && !!WS.web); beh.setAttribute('aria-busy', String(WS.webBusy)); }
     if(bar) bar.classList.toggle('is-busy', WS.webBusy || WS.gscBusy);
     if(web){ web.classList.toggle('is-stale', WS.webBusy && !!WS.web); web.setAttribute('aria-busy', String(WS.webBusy)); }
@@ -4469,9 +4471,9 @@
     var root = $('#statsView'); if(!root) return;
     if(!$('#wsBar')){
       root.innerHTML = ''; root.classList.add('ai-root');
-      [ [ 'ws-head', 'wsHead' ], [ 'ws-bar', 'wsBar' ], [ 'ws-sec', 'wsWeb' ], [ 'ws-sec', 'wsBeh' ], [ 'ws-sec', 'wsGsc' ] ].forEach(function(x){ root.appendChild(el('div', { class: x[0], id: x[1] })); });
+      [ [ 'ws-head', 'wsHead' ], [ 'ws-bar', 'wsBar' ], [ 'ws-sec', 'wsWeb' ], [ 'ws-sec', 'wsBeh' ], [ 'ws-sec', 'wsForm' ], [ 'ws-sec', 'wsGsc' ] ].forEach(function(x){ root.appendChild(el('div', { class: x[0], id: x[1] })); });
       root.appendChild(el('p', { class: 'ws-foot', text: 'These numbers count people, not search engine or AI crawlers. Visits from this browser are left out so the office does not count itself. Cities are approximate.' }));
-      wsHead(); wsBar(); wsWeb(false); wsBeh(false); wsGsc(false);
+      wsHead(); wsBar(); wsWeb(false); wsBeh(false); wsForm(false); wsGsc(false);
     }
     wsBusy();
   }
@@ -4638,6 +4640,29 @@
         b.clicks.map(function(x){ return [ x.l || '(no name)', el('td', { class: 'ws-hide-sm ws-txt', text: x.u || '–' }), el('td', { class: 'ws-hide-sm ws-txt', text: wsPage(x.p) }), fmt(x.n) ]; }), 'ws-beh')
         : el('p', { class: 'ws-empty', text: 'No link or button presses recorded for these dates yet.' }) ], { cls: 'ws-c12' })
     ]));
+  }
+  // Where people stop in the case review form (web-stats.js `form`).
+  var WS_STEPS = ['What happened', 'Employment status', 'Timing', 'Location', 'The company', 'Your job', 'Your pay', 'Filings', 'Representation', 'Documentation', 'Anything else', 'Contact details', 'Results screen'];
+  function wsForm(anim){
+    var host = $('#wsForm'); if(!host) return; host.innerHTML = '';
+    host.className = 'ws-sec' + (anim ? ' ws-anim' : '') + (WS.webBusy && WS.web ? ' is-stale' : '');
+    var f = WS.web && WS.web.form; if(!f) return;
+    host.appendChild(el('div', { class: 'ws-sec-h' }, [ el('div', {}, [ el('h2', { text: 'Case review form' }),
+      el('p', { text: 'How far people get, and where they stop or leave. Only the step is recorded, never an answer. English and Spanish together.' }) ]) ]));
+    if(!f.opened){ host.appendChild(el('p', { class: 'ws-note', text: 'Nothing recorded for these dates yet. Tracking was added recently, so this fills in as new visitors open the form.' })); return; }
+    var of = function(n){ return wsPct(n / f.opened) + ' of those who opened it'; };
+    host.appendChild(el('div', { class: 'ws-tiles' }, [ [ 'Opened the form', WS_I.eye, f.opened, 'Once per page load' ], [ 'Started', WS_I.click, f.started, of(f.started) ],
+      [ 'Saw their result', I.doc, f.reached[12], of(f.reached[12]) ], [ 'Sent the request', I.check || I.doc, f.sent, of(f.sent) ] ].map(function(t, i){
+      var num = el('div', { class: 'ws-tile-num' }); wsCount(num, t[2], anim, function(v){ return fmt(Math.round(v)); });
+      return el('div', { class: 'ws-tile no-spark', style: '--i:' + i }, [ el('div', { class: 'ws-tile-top' }, [ el('span', { class: 'ws-ico' }, [ icon(t[1], '2') ]), el('span', { class: 'ws-tile-label', text: t[0] }) ]), num, el('div', { class: 'ws-tile-hint', text: t[3] }) ]);
+    })));
+    var rows = f.reached.map(function(n, i){
+      var left = n - (i < 12 ? f.reached[i + 1] : f.sent);
+      return [ el('td', { class: 'ws-txt' }, [ (i < 12 ? (i + 1) + '. ' : '') + WS_STEPS[i], el('span', { class: 'ws-fun', style: 'width:' + Math.round(n / f.opened * 100) + '%' }) ]),
+        fmt(n), fmt(left), n ? wsPct(left / n) : '–' ];
+    });
+    host.appendChild(el('div', { class: 'ws-grid' }, [ wsCard('Step by step', '“Stopped here” means they got to this step and no further. On the results screen it means they did not send the request.',
+      [ wsTable([ { t: 'Step', cls: 'ws-txt' }, 'Reached', 'Stopped here', 'Share who stopped' ], rows, 'ws-beh') ], { cls: 'ws-c12' }) ]));
   }
   var WS_GM = [ ['clicks', 'Clicks from Google', WS_I.click, 'Visits from search results'], ['impressions', 'Times shown', WS_I.eye, 'Your pages in search results'],
     ['ctr', 'Click rate', WS_I.pct, 'Clicks out of times shown'], ['position', 'Average position', WS_I.rank, 'Lower is better'] ];

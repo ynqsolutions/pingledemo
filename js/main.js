@@ -1908,6 +1908,7 @@ document.querySelectorAll('.insta-grid').forEach(row => {
     fetch('/api/hit', { method: 'POST', keepalive: true, body: JSON.stringify(Object.assign({ e: event, p: location.pathname, r: document.referrer, q: tag }, extra)) }).catch(function(){});
   }
   send('view');
+  window.plStat = send; // case-review.js reports how far people get in the form
 
   // How people use each page: seconds they were really here, how far down they
   // got, the last heading they scrolled to, and which links and buttons they

@@ -34,6 +34,21 @@
 
   let current = 1;
 
+  // ---- Website stats: only the furthest step reached, never an answer.
+  // 0 opened, 1 answered something, 2-12 reached that step, 13 saw the
+  // results, 14 sent the request. ----
+  const attempt = Math.random().toString(36).slice(2, 8);
+  let furthest = -1;
+  function track(k){
+    if(k <= furthest || !window.plStat) return;
+    furthest = k;
+    window.plStat('step', { n: attempt, k: k });
+  }
+  track(0);
+  ['click', 'input', 'change'].forEach(t => card.addEventListener(t, e => {
+    if(e.target.closest('.cr-opt, input, select, textarea')) track(1);
+  }));
+
   // ---- Browser back button steps back through the quiz instead of
   // leaving the page ----
   // Every forward move (Continue, See My Results, Restart) pushes a
@@ -141,6 +156,7 @@
   function showStep(target){
     steps.forEach(s => s.classList.toggle('active', s.dataset.step === String(target)));
     current = target;
+    if(target !== 1) track(target === 'result' ? 13 : Number(target));
     updateProgress();
     scrollCardIntoViewSettled(target);
   }
@@ -415,8 +431,8 @@
     const consentHtml = `
       <label class="cr-consent">
         <input type="checkbox" id="crConsent">
-        <span>${L('I have reviewed the <a href="terms-of-use.html" target="_blank" rel="noopener">Terms of Use</a> and <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a> and want to move forward. I understand that this is not a legal opinion, that only a licensed attorney reviewing my full situation can tell me whether I have a case, and that this does not create an attorney-client relationship.',
-          'He revisado los <a href="terms-of-use-es.html" target="_blank" rel="noopener">Términos de uso</a> y la <a href="privacy-policy-es.html" target="_blank" rel="noopener">Política de privacidad</a> y deseo continuar. Entiendo que esto no es una opinión legal, que solo un abogado con licencia que revise toda mi situación puede decirme si tengo un caso y que esto no crea una relación abogado-cliente.')}</span>
+        <span>${L('I have reviewed the <a href="terms-of-use.html" target="_blank" rel="noopener">Terms of Use</a> and <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a> and want to move forward. I understand that this is not a legal opinion and does not create an attorney-client relationship. Only a licensed attorney who reviews my full situation can tell me whether I have a case.',
+          'He revisado los <a href="terms-of-use-es.html" target="_blank" rel="noopener">Términos de uso</a> y la <a href="privacy-policy-es.html" target="_blank" rel="noopener">Política de privacidad</a> y deseo continuar. Entiendo que esto no es una opinión legal y que no crea una relación abogado-cliente. Solo un abogado con licencia que revise toda mi situación puede decirme si tengo un caso.')}</span>
       </label>
     `;
 
@@ -616,6 +632,7 @@
     })
       .then(() => {
         if(window.bumpConsultCounter) window.bumpConsultCounter();
+        track(14);
         resultContent.innerHTML = `
           <h2>${L('Thank you, ', 'Gracias, ')}${escapeHtml(answers.fullName.split(' ')[0] || '')}. <em>${L("We've got your details.", 'Recibimos sus datos.')}</em></h2>
           <p>${IS_ES
