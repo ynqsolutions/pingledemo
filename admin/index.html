@@ -1472,6 +1472,44 @@
   @media (prefers-reduced-motion: reduce){
     #statsView *, #statsView *::before, #statsView *::after, .ws-root *, .ws-root *::before, .ws-root *::after{ animation:none !important; transition:none !important; }
   }
+
+  /* ---- Revealer (added after a skeleton loader is replaced) ---- */
+  .rv-in{ animation:rvIn .55s cubic-bezier(.2,.8,.2,1) backwards; }
+  @keyframes rvIn{ from{ opacity:0; transform:translateY(12px); clip-path:inset(0 0 100% 0); } to{ opacity:1; transform:none; clip-path:inset(-40px); } }
+
+  /* ---- Card stack hover: two more cards peek out underneath ---- */
+  .ws-tile, .sv-tile, .tm-card.is-staff{ transition:transform .28s cubic-bezier(.2,.9,.25,1), box-shadow .28s cubic-bezier(.2,.9,.25,1), border-color .2s ease; }
+  @media (hover:hover){
+    .ws-tile:hover, button.ws-tile.is-on:hover, .sv-tile:hover, .tm-card.is-staff:hover{ transform:translateY(-6px); box-shadow:0 7px 0 -4px #fff, 0 7px 0 -3px #C9CFD8, 0 14px 0 -8px #fff, 0 14px 0 -7px #DDE1E7, 0 24px 30px -18px rgba(16,24,40,.35); }
+  }
+
+  /* ---- Menus morph out of the button that opens them ---- */
+  .pop{ clip-path:inset(-60px round 16px); transition:clip-path .34s cubic-bezier(.2,.9,.25,1), opacity .2s ease, transform .34s cubic-bezier(.2,.9,.25,1), display .34s allow-discrete; }
+  .pop[hidden]{ opacity:0; transform:translateY(-8px); clip-path:inset(0 0 calc(100% - 40px) calc(100% - 40px) round 20px); }
+  @starting-style{ .pop:not([hidden]){ opacity:0; transform:translateY(-8px); clip-path:inset(0 0 calc(100% - 40px) calc(100% - 40px) round 20px); } }
+  .side-user .pop[hidden]{ transform:translateY(8px); clip-path:inset(calc(100% - 40px) 0 0 0 round 20px); }
+  @starting-style{ .side-user .pop:not([hidden]){ transform:translateY(8px); clip-path:inset(calc(100% - 40px) 0 0 0 round 20px); } }
+  .ai-pop{ animation:popMorph .3s cubic-bezier(.2,.9,.25,1) both; }
+  @keyframes popMorph{ from{ opacity:0; clip-path:inset(40% 40% 40% 40% round 20px); } to{ opacity:1; clip-path:inset(-60px round 12px); } }
+  /* Drop-down lists, where the browser can style them (others keep their own menu). */
+  @supports (appearance: base-select){
+    select, select::picker(select){ appearance:base-select !important; }
+    select{ align-items:center; min-height:0; }
+    select::picker-icon{ display:none; }
+    select::picker(select){ background:#fff; border:1px solid var(--line); border-radius:12px; padding:6px; margin:6px 0; min-width:anchor-size(width); max-height:320px; box-shadow:0 18px 40px -16px rgba(16,24,40,.35);
+      opacity:0; transform:translateY(-6px); clip-path:inset(0 0 100% 0 round 12px);
+      transition:clip-path .32s cubic-bezier(.2,.9,.25,1), transform .32s cubic-bezier(.2,.9,.25,1), opacity .2s ease, display .32s allow-discrete, overlay .32s allow-discrete; }
+    select:open::picker(select){ opacity:1; transform:none; clip-path:inset(-60px round 12px); }
+    @starting-style{ select:open::picker(select){ opacity:0; transform:translateY(-6px); clip-path:inset(0 0 100% 0 round 12px); } }
+    select option{ display:flex; align-items:center; gap:8px; min-height:34px; padding:6px 10px; border-radius:8px; font-size:13.5px; white-space:nowrap; cursor:pointer; }
+    select option:hover, select option:focus-visible{ background:var(--field); outline:none; }
+    select option:checked{ background:var(--accent-100); font-weight:600; }
+    select option::checkmark{ order:1; margin-left:auto; font-size:11px; color:var(--accent); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .rv-in, .ai-pop{ animation:none; }
+    .pop, .ws-tile, .sv-tile, .tm-card.is-staff, select::picker(select){ transition:none; }
+  }
 </style>
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
@@ -1594,7 +1632,7 @@
         </button>
         <div class="pop" id="bellPop" hidden>
           <div class="pop-title">Recent changes</div>
-          <div id="bellList"><div class="pop-empty">Loading…</div></div>
+          <div id="bellList"></div>
         </div>
       </div>
     </header>
@@ -1954,7 +1992,7 @@
   // chart, stat tiles, ranked rows and a table. Public numbers (banner,
   // consultation requests, articles) fill in as each source answers; the
   // signed-in ones (AI visits, content changes) load from route().
-  var overview = { aiLoaded: false, activityLoaded: false, range: 30, tab: 'changes', page: 0, q: '', blogs: {} };
+  var overview = { aiLoaded: false, activityLoaded: false, range: 1, tab: 'changes', page: 0, q: '', blogs: {} };
   var DV_I = {
     book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
@@ -2055,10 +2093,10 @@
   function dashBar(){
     var bar = $('#dvBar'); if(!bar) return; bar.innerHTML = '';
     var to = isoDay(new Date()), from = addDays(to, 1 - overview.range);
-    bar.appendChild(el('div', { class: 'seg', role: 'group', 'aria-label': 'Period for AI visits' }, [ [7, '7 days'], [30, '30 days'] ].map(function(t){
+    bar.appendChild(el('div', { class: 'seg', role: 'group', 'aria-label': 'Period for AI visits' }, [ [1, 'Today'], [7, '7 days'], [30, '30 days'] ].map(function(t){
       return el('button', { type: 'button', class: overview.range === t[0] ? 'is-on' : '', 'aria-pressed': String(overview.range === t[0]), text: t[1], onclick: function(){ if(overview.range === t[0]) return; overview.range = t[0]; dashBar(); renderDashAi('again'); renderDashSide('again'); loadDashBlogs(); } });
     })));
-    bar.appendChild(el('span', { class: 'ws-range', text: shortDate(from) + ' to ' + shortDate(to) }));
+    bar.appendChild(el('span', { class: 'ws-range', text: overview.range === 1 ? wsLongDay(to) : shortDate(from) + ' to ' + shortDate(to) }));
   }
   function loadOverviewActivity(){
     if(overview.activityLoaded) return;
@@ -2124,33 +2162,36 @@
       else { host.appendChild(dvSk(330)); host.appendChild(el('div', { style: 'height:16px' })); host.appendChild(el('div', { class: 'ws-tiles' }, [ dvSk(168), dvSk(168), dvSk(168) ])); }
       return;
     }
-    var R = overview.range, cur = D.cur, prev = D.prev, today = isoDay(new Date()), vs = 'vs. the ' + R + ' days before';
+    var R = overview.range, cur = D.cur, prev = D.prev, today = isoDay(new Date()), vs = R === 1 ? 'vs. all of yesterday' : 'vs. the ' + R + ' days before';
+    // One day makes no line, so "Today" still charts the last 7 days.
+    var one = R === 1, span = one ? overview.aiDaily.slice(-7).map(function(x){ var t = aiDayTypes(x.counts); t.date = x.date; t.total = t.training + t.search + t.live; return t; }) : cur;
+    var period = one ? 'Today' : 'Last ' + R + ' days';
     var total = dashSum(cur, 'total'), best = cur.reduce(function(m, x){ return x.total > m.total ? x : m; }, cur[0]);
     var kinds = [ [ 'training', DV_I.book, 'Collecting pages to train AI' ], [ 'search', DV_I.search, 'Saving pages so AI search can show them' ], [ 'live', I.user, 'People asking an AI about you' ] ];
     var main = el('div', { class: 'ws-hero-main' }, [
       el('div', { class: 'ws-eyebrow', text: 'AI visits' }),
       wsCount(el('div', { class: 'ws-hero-num' }), total, anim),
-      el('div', { class: 'ws-vs' }, [ prev ? wsDelta(total, dashSum(prev, 'total')) : null, el('span', { text: prev ? vs : 'Last ' + R + ' days' }) ]),
+      el('div', { class: 'ws-vs' }, [ prev ? wsDelta(total, dashSum(prev, 'total')) : null, el('span', { text: prev ? vs : period }) ]),
       el('dl', { class: 'ws-facts' }, [
-        el('div', {}, [ el('dt', { text: 'Average per day' }), wsCount(el('dd'), Math.round(total / cur.length), anim) ]),
-        el('div', {}, [ el('dt', { text: 'Busiest day' }), wsCount(el('dd'), best.total, anim), total ? el('small', { text: wsLongDay(best.date) }) : null ])
+        el('div', {}, [ el('dt', { text: one ? 'Yesterday' : 'Average per day' }), wsCount(el('dd'), one ? dashSum(prev || [], 'total') : Math.round(total / cur.length), anim) ]),
+        el('div', {}, [ el('dt', { text: one ? 'Last 7 days' : 'Busiest day' }), wsCount(el('dd'), one ? dashSum(span, 'total') : best.total, anim), !one && total ? el('small', { text: wsLongDay(best.date) }) : null ])
       ])
     ]);
-    var series = AI_TYPE_ORDER.map(function(k){ return { label: AI_TYPES[k].label, color: AI_TYPES[k].hex, vals: cur.map(function(x){ return x[k]; }) }; });
-    var chart = [ el('header', { class: 'ws-card-h' }, [ el('div', {}, [ el('h3', { text: 'AI visits by day' }), WS.tbl.dash ? null : wsLegend(series) ]), wsToggle('dash', function(){ renderDashAi(false); }) ]),
-      WS.tbl.dash ? wsTable([ 'Day' ].concat(series.map(function(s){ return s.label; }), [ 'All' ]), cur.map(function(x){ return [ wsLongDay(x.date), fmt(x.training), fmt(x.search), fmt(x.live), fmt(x.total) ]; }))
-        : wsLine({ series: series, heads: cur.map(function(x){ return wsLongDay(x.date) + (x.date === today ? ' (so far)' : ''); }), ticks: cur.map(function(x){ return shortDate(x.date); }), none: 'No AI visits in these days',
-            aria: 'Line chart of AI visits for each of the last ' + R + ' days, by kind of visit',
-            tipRows: function(i){ return series.map(function(s){ return [ s.color, s.label, fmt(s.vals[i]) ]; }).concat([ [ '', 'All', fmt(cur[i].total) ] ]); } }) ];
+    var series = AI_TYPE_ORDER.map(function(k){ return { label: AI_TYPES[k].label, color: AI_TYPES[k].hex, vals: span.map(function(x){ return x[k]; }) }; });
+    var chart = [ el('header', { class: 'ws-card-h' }, [ el('div', {}, [ el('h3', { text: one ? 'AI visits, last 7 days' : 'AI visits by day' }), WS.tbl.dash ? null : wsLegend(series) ]), wsToggle('dash', function(){ renderDashAi(false); }) ]),
+      WS.tbl.dash ? wsTable([ 'Day' ].concat(series.map(function(s){ return s.label; }), [ 'All' ]), span.map(function(x){ return [ wsLongDay(x.date), fmt(x.training), fmt(x.search), fmt(x.live), fmt(x.total) ]; }))
+        : wsLine({ series: series, heads: span.map(function(x){ return wsLongDay(x.date) + (x.date === today ? ' (so far)' : ''); }), ticks: span.map(function(x){ return shortDate(x.date); }), none: 'No AI visits in these days',
+            aria: 'Line chart of AI visits for each of the last ' + span.length + ' days, by kind of visit',
+            tipRows: function(i){ return series.map(function(s){ return [ s.color, s.label, fmt(s.vals[i]) ]; }).concat([ [ '', 'All', fmt(span[i].total) ] ]); } }) ];
     host.appendChild(el('section', { class: 'ws-card ws-hero' }, [ main, el('div', { class: 'ws-hero-chart' }, chart) ]));
     host.appendChild(el('div', { class: 'ws-tiles' }, kinds.map(function(k, i){
       var n = dashSum(cur, k[0]);
       return el('a', { class: 'ws-tile', href: '#ai-crawlers', style: '--i:' + i }, [
         el('div', { class: 'ws-tile-top' }, [ el('span', { class: 'ws-ico' }, [ icon(k[1], '2') ]), el('span', { class: 'ws-tile-label' }, [ el('i', { style: 'background:' + AI_TYPES[k[0]].hex }), AI_TYPES[k[0]].label ]) ]),
         wsCount(el('div', { class: 'ws-tile-num' }), n, anim),
-        el('div', { class: 'ws-vs' }, [ prev ? wsDelta(n, dashSum(prev, k[0])) : null, el('span', { text: prev ? vs : 'Last ' + R + ' days' }) ]),
+        el('div', { class: 'ws-vs' }, [ prev ? wsDelta(n, dashSum(prev, k[0])) : null, el('span', { text: prev ? vs : period }) ]),
         el('div', { class: 'ws-tile-hint', text: k[2] }),
-        wsSpark(cur.map(function(x){ return x[k[0]]; }), AI_TYPES[k[0]].hex)
+        wsSpark(span.map(function(x){ return x[k[0]]; }), AI_TYPES[k[0]].hex)
       ]);
     })));
   }
@@ -2163,12 +2204,12 @@
       Object.keys(x.counts || {}).forEach(function(bot){ var name = aiPlatform((overview.aiLabels || {})[bot] || bot); by[name] = (by[name] || 0) + x.counts[bot]; });
     });
     var rows = Object.keys(by).map(function(k){ return [ k, by[k] ]; }).filter(function(x){ return x[1]; }).sort(function(a, b){ return b[1] - a[1]; });
-    var who = wsCard('Which AI companies visited', 'Share of AI visits in these ' + overview.range + ' days', [
+    var who = wsCard('Which AI companies visited', overview.range === 1 ? 'Share of today’s AI visits' : 'Share of AI visits in these ' + overview.range + ' days', [
       has ? wsRank(rows, { key: 'dashco', limit: 6, empty: 'No AI visits in these days.' }, function(){ renderDashSide(false); })
         : signed && !overview.aiError ? dvSk(196) : el('p', { class: 'ws-empty', text: signed ? 'Not available right now.' : 'Sign in to see AI visits.' })
     ], { cls: 'ws-c7', tools: el('a', { class: 'ws-card-link', href: '#ai-crawlers' }, [ 'AI Visibility', icon(DV_I.arrow, '2') ]) });
     var B = overview.blogs[overview.range], rows2 = B && B.rows;
-    var posts = wsCard('Most viewed blog posts', 'Page views in these ' + overview.range + ' days', [
+    var posts = wsCard('Most viewed blog posts', overview.range === 1 ? 'Page views today' : 'Page views in these ' + overview.range + ' days', [
       rows2 ? wsRank(rows2, { key: 'dashblog', limit: 6, empty: 'No blog post views in these days.', name: function(p){ return wsPage(p).replace(/^Blog: /, '').replace(/^./, function(c){ return c.toUpperCase(); }); }, href: function(p){ return 'https://www.pinglelaw.com' + p; } }, function(){ renderDashSide(false); })
         : !signed ? el('p', { class: 'ws-empty', text: 'Sign in to see blog views.' })
         : B && B.error ? el('div', {}, [ el('p', { class: 'ws-empty', text: 'Not available right now.' }), el('button', { type: 'button', class: 'ws-more', text: 'Try again', onclick: function(){ delete overview.blogs[overview.range]; loadDashBlogs(); } }) ])
@@ -2526,7 +2567,7 @@
     if(open) loadRecent();
   });
   function loadRecent(){
-    var list = $('#bellList'); list.innerHTML = ''; list.appendChild(el('div', { class: 'pop-empty', text: 'Loading…' }));
+    var list = $('#bellList'); list.innerHTML = ''; list.appendChild(el('div', { class: 'dv-sk-rows', 'aria-busy': 'true' }, [ dvSk(30), dvSk(30), dvSk(30), dvSk(30) ]));
     repoRecentCommits().then(function(commits){
       list.innerHTML = '';
       if(!commits || !commits.length){ list.appendChild(el('div', { class: 'pop-empty', text: 'No content changes yet.' })); return; }
@@ -6221,6 +6262,18 @@
   }
 
   var VIEW_TITLES = { stats: 'Website Stats', overview: 'Dashboard', banner: 'Banners', settlements: 'Settlements', reviews: 'Reviews & Rating', instagram: 'Instagram', team: 'Legal Team', blog: 'Blog Posts', 'ai-crawlers': 'AI Visibility', 'search-updates': 'Search Updates', 'google-ads': 'Google Ads', links: 'Short Links', 'nap': 'NAP Checker' };
+  // Revealer: when a skeleton loader is swapped for real content, that content
+  // wipes into view. One watcher covers every page.
+  new MutationObserver(function(list){
+    var swapped = [];
+    list.forEach(function(m){ Array.prototype.forEach.call(m.removedNodes, function(n){ if(n.nodeType === 1 && (n.classList.contains('ws-sk') || n.querySelector('.ws-sk'))) swapped.push(m.target); }); });
+    if(!swapped.length) return;
+    list.forEach(function(m){ if(swapped.indexOf(m.target) !== -1) Array.prototype.forEach.call(m.addedNodes, function(n){
+      if(n.nodeType !== 1 || n.classList.contains('ws-sk') || n.querySelector('.ws-sk')) return;
+      n.classList.add('rv-in'); n.addEventListener('animationend', function done(e){ if(e.target === n){ n.classList.remove('rv-in'); n.removeEventListener('animationend', done); } });
+    }); });
+  }).observe(document.body, { childList: true, subtree: true });
+
   var currentView = null, currentHash = null;
   function route(){
     var raw = (location.hash || '#overview').slice(1), parts = raw.split('/'), key = parts[0], sub = parts.slice(1).join('/');
@@ -6245,6 +6298,7 @@
       route.enterTimer = setTimeout(function(){ document.querySelectorAll('.view.is-entering').forEach(function(v){ v.classList.remove('is-entering'); }); }, 1600);
     }
     document.body.setAttribute('data-view', key);
+    if(key === 'overview' && switching){ overview.range = 1; overview.blogs = {}; overview.aiLoaded = false; renderDash(); }
     if(key === 'overview'){ loadOverviewActivity(); loadOverviewAi(); loadReminders(); loadDashBlogs(); }
     document.querySelectorAll('#nav a').forEach(function(a){ a.classList.toggle('is-current', a.getAttribute('data-view') === key); });
     $('#crumbCurrent').textContent = VIEW_TITLES[key];
